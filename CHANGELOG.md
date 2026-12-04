@@ -1,6 +1,19 @@
 # LycheeUI 变更记录
 
-## 未发布
+## V1.0.2
+
+版本号为 `1.0.2`（嵌入排序 `10002`）。
+
+### 新增
+
+- `C.List` 支持 `changedKeys` 增量刷新（Keyed Reconciliation）：`list:SetItems(ids, render, changedKeys)` 与 `list:Refresh(positionOnly, changedKeys)` 在固定行高、`render` 未变化且未配置 `rowElementKey` 时，已显示且未重绑的可见行仅在 `changedKeys[key]` 为真时重绘；新显示行、重绑行、变高列表、`rowElementKey` 映射或切换 `render` 时自动回退全量渲染；不传 `changedKeys` 时完全保持既有行为。
+
+### 维护
+
+- 增加 `tests/list_changed_keys.lua` 离线 Lua 5.1 单元测试，覆盖命中跳过、脏键重绘、新显/重绑必绘、切换 `render` 与变高/`rowElementKey` 自动回退全量等边界。
+- 升级 `Core.lua` 嵌入加载排序版本至 `10002`、`Menu.lua` 公开版本字符串至 `"1.0.2"`、`LycheeUI.toc` 至 `1.0.2`，并重算 `.lock` 运行文件与 `Media/*` 的 SHA-256 冻结校验。
+
+## 1.0.1（开发候选）
 
 开发候选版本为 1.0.1（嵌入排序 10001）；最新已发布标签仍为 v1.0.0。
 
