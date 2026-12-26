@@ -11,7 +11,8 @@ const root=realpathSync(tmpdir()),tmp=mkdtempSync(join(root,'lychee-starter-'))
 const run=(exe,...args)=>execFileSync(exe,args,{encoding:'utf8',windowsHide:true})
 const node=(...args)=>run(process.execPath,...args)
 const command='skills/lycheeui-addon/scripts/new-addon.mjs'
-const output='dist/visuals/emulator-20104/starter/'
+const {loadVersion}=JSON.parse(readFileSync('.lock'))
+const output='dist/visuals/emulator-'+loadVersion+'/starter/'
 const reports={}
 const slug='TrailKit'
 function exercise(addon,mode,locale) {
@@ -40,7 +41,7 @@ function exercise(addon,mode,locale) {
   }
   s.lua(use)
   snap('initial')
-  test('p:IsShown() and not b.active and LycheeUI2.version==20104')
+  test('p:IsShown() and not b.active and LycheeUI2.version=='+loadVersion)
   const xy=point('b')
   s.actions(move(...xy));snap('hover')
   s.actions(mouse('down',...xy));snap('press')
@@ -79,7 +80,8 @@ try {
   assert.deepEqual(readFileSync(join(variants[mode],'Main.lua')),readFileSync(join(source,'Main.lua')))
  }
  for(const locale of ['zhCN','enUS'])for(const [mode,path] of Object.entries(variants)) exercise(path,mode,locale)
- writeFileSync('docs/experiments/20104/starter.json',JSON.stringify(reports,null,2)+'\n')
+ mkdirSync('docs/experiments/'+loadVersion,{recursive:true})
+ writeFileSync('docs/experiments/'+loadVersion+'/starter.json',JSON.stringify(reports,null,2)+'\n')
 } finally {
  assert.equal(dirname(realpathSync(tmp)),root)
  assert.equal(realpathSync(tmp),tmp)

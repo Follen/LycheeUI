@@ -1,6 +1,6 @@
 # 在宿主插件里用 LycheeUI
 
-LycheeUI 2.0.0 · Build 20104
+LycheeUI 2.0.1 · Build 20105
 
 ## 1. 接入与项目边界
 
@@ -99,3 +99,7 @@ ui:ResetTokens()
 ```
 
 用 `ui:BindTokens(host,{"controlGap"},writer)` 处理自绘几何，清理时 `ui:UnbindTokens(host)`。显式尺寸保持固定。组合控件先查 `materials VirtualList`，把行材质交给 ListRow。材质从默认、插件、类型到实例逐层覆盖。同状态传 nil 恢复继承。遮罩、九宫格、圆环和发光要按 `docs/materials.md` 的格式。先注册宿主图集再引用私有名称。复用时校验清除和状态退出。先记录原始 Token 和画面，切换尺寸或材质后执行复位。主色随宿主主题变化，不能把 StudioKit 的主色写成所有插件的期望值。
+
+## 输入框
+
+用 `field:SetValue(text)` 回填搜索、数字或普通输入框。通过搜索框自己的 `onChange` 筛选。点击清空只通知一次。无需按客户端加分支、直接切换占位文字、手动调用事件脚本或逐帧检查。原生输入使用 `C.NativeInput` 时由原控件保管文本。

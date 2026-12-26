@@ -1,10 +1,10 @@
 # LycheeUI 样式与材质编译器 · Style and material compiler
 
-LycheeUI 2.0.0 · Build 20104　|　[本版验收与性能 / Audit and performance](compiler-audit.md)
+LycheeUI 2.0.1 · Build 20105　|　[本版验收与性能 / Audit and performance](compiler-audit.md)
 
 ## 从哪里运行 · Getting started
 
-在源码仓库或 `LycheeUI-2.0.0-sdk.zip` 解压后的 `LycheeUI-SDK/` 中运行。开发机需要 Node.js 24.2+ 和 Lua 5.1，普通编译无需安装 npm 依赖。确认当前目录能看到 [tools/build.mjs](../tools/build.mjs)、[tools/compiler.lua](../tools/compiler.lua) 和 `embeds.xml`。独立运行包、嵌入包和单独的 Agent 技能包均不包含编译器。已有源库可执行 `node tools/release.mjs --sdk` 生成同版开发包。
+在源码仓库或 `LycheeUI-2.0.1-sdk.zip` 解压后的 `LycheeUI-SDK/` 中运行。开发机需要 Node.js 24.2+ 和 Lua 5.1，普通编译无需安装 npm 依赖。确认当前目录能看到 [tools/build.mjs](../tools/build.mjs)、[tools/compiler.lua](../tools/compiler.lua) 和 `embeds.xml`。独立运行包、嵌入包和单独的 Agent 技能包均不包含编译器。已有源库可执行 `node tools/release.mjs --sdk` 生成同版开发包。
 
 Run from the source root or the extracted `LycheeUI-SDK/` directory. The standalone, embedded and agent skill archives omit the compiler. Use `node tools/release.mjs --sdk` in the repository to build the matching SDK. Install Node.js 24.2+ and Lua 5.1 on the development machine. No npm install is needed for these commands.
 

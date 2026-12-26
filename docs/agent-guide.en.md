@@ -2,11 +2,11 @@
 
 [中文](agent-guide.md) · **English**　|　[Developer guide](../README.en.md) · [Visual inventory](emulator.md) · [Compiler](compiler.md) · [Signatures and options](api-index.md)
 
-Use this guide with **LycheeUI 2.0.0, build 20104**. Check older copies against [migration notes](v2.md). The [roadmap](upgrade-plan.md) contains proposals. Verify the implementation in the installed version before calling it.
+Use this guide with **LycheeUI 2.0.1, build 20105**. Check older copies against [migration notes](v2.md). The [roadmap](upgrade-plan.md) contains proposals. Verify the implementation in the installed version before calling it.
 
 ## From an empty folder to an interactive add-on
 
-Run these commands from the **library source root** or `LycheeUI-SDK/` extracted from `LycheeUI-2.0.0-sdk.zip`. Use Node 24.2+ for scaffolding and Lua 5.1 for checks and builds. Pick a fresh destination. For an existing project keep its entry point. The player only needs the game and add-on files. Compilation is optional.
+Run these commands from the **library source root** or `LycheeUI-SDK/` extracted from `LycheeUI-2.0.1-sdk.zip`. Use Node 24.2+ for scaffolding and Lua 5.1 for checks and builds. Pick a fresh destination. For an existing project keep its entry point. The player only needs the game and add-on files. Compilation is optional.
 
 **Before compiling**, check for `tools/build.mjs` and `tools/compiler.lua`. Use the matching SDK if you only have a runtime or skill archive. Inspect `compiled` for styles and `materials.compiled` for materials. See the [worked examples and output checks](compiler.md).
 
@@ -42,7 +42,7 @@ Supply a native `parent` and anchor the result. `options` is optional. Check `co
 | --- | --- | --- |
 | `C.Button(parent,text,width,action,options)` | Native Button with `buttonWidth` and `buttonHeight` | `action(button,…)`, `:SetActive(bool)` and `:SetAvailable(bool)`. The selection dot is opt-in |
 | `C.Check(parent,label,onChange)` | Switch Button, initially off | User toggle calls `onChange(bool)`. `:SetValue(bool,animate)` is silent |
-| `C.Edit(parent,width,height,multiline,search,variant)` | Single-line shell with no autofocus | `field.box:HookScript("OnTextChanged",fn)`. Distinguish user edits from programmatic fills |
+| `C.Edit(parent,width,height,multiline,search,variant)` | Single-line shell with no autofocus | Use `field:SetValue(text)` for silent fills. Native timing varies by client. See [input events](input-events.md) |
 | `C.Tag(parent,text,options)` | Same factory as Badge. Text neutral/soft, numbers brand/solid, cap 99 | Display Frame with `:SetText`, `:SetCount` and `:SetTone`. Use ChipGroup for interactive choices |
 | `C.VirtualList(parent,width,height,rowHeight,onSelect,onHover,options)` | Recycled rows with default `listRowHeight` | `:SetItems(keys,render)`, fully refresh `render(row,key)` and sync using `:Select(key,true)` |
 | `C.ProgressBar(parent,options)` | Frame, default range 0 to 1 | `:SetValue(n)`, `:SetTexture(source)`. Use [TimerBar](timers.md) for time |
@@ -92,7 +92,7 @@ node tools/agent.mts snippets --out dist/lycheeui.code-snippets --addon examples
 | Progress and charts | `C.ProgressBar`, `C.ProgressRing`, `C.Meter`, `C.SegmentedBar`, `C.StackedBar`, `C.Heatmap`, `C.RangePlot`, `C.ColumnChart` or `C.Timeline` for intervals. |
 | Time | `ctx:CreateTimerSet()` with `C.TimerBar`, `C.TimerRing`, `C.TimerIcon`, `C.CooldownOverlay`, `C.TimerStack` and `C.EventTimeline`. See [timers](timers.md). |
 | Icons and feedback | [`C.IconSlot`, `C.ActionSlot`, `C.IconStrip` and meter layers](layers.md), [`C.Glow`](glow.md), `C.Notice`, `C.StateView`, `C.Tooltip`, `C.Modal` and `C.Popover`. |
-| Data entry | `C.SearchBox`, `C.Slider`, `C.NumberStepper`, `C.ValidatedInput` or `C.FormRow`. Use `C.KeyRecorder` for hotkeys. |
+| Data entry | `C.SearchBox` uses `:SetValue(text)` for silent fills. Clear sends one change and updates the button automatically. Also see `C.Slider`, `C.NumberStepper`, `C.ValidatedInput` or `C.FormRow`. Use `C.KeyRecorder` for hotkeys. |
 | Settings | `C.Tabs`, `C.Disclosure` and `C.Pagination` organize pages. Use `C.ColorPicker`, `C.ColorWheel`, `C.GradientPicker`, `C.SwatchGroup` and `C.ReorderList` for editing. |
 | Quick actions | `C.IconToggle` and `C.ToggleButton` hold a choice. `C.ConfirmDialog` handles confirmation. |
 | Live data | `C.TableHeader` coordinates widths. `C.EmptyState`, `C.Skeleton` and `C.StatusDot` convey missing, loading and live data. Use `C.Stat` with `C.Delta` for a value and change. |
@@ -112,7 +112,7 @@ Load [this file](../examples/teams.lua) after the library. The sample owns a sma
 ```lua
 local addon, ns = ...
 local LycheeUI = assert(ns.LycheeUI)
-assert(LycheeUI.version >= 20104)
+assert(LycheeUI.version >= 20105)
 local window = CreateFrame("Frame", nil, UIParent)
 window:SetSize(380, 240)
 window:SetPoint("CENTER")
@@ -189,7 +189,7 @@ node tests/verify_snapshot.mjs
 node tools/release.mjs
 ```
 
-`Runtime` contains library sources. `embeds.xml` controls order. `Assets` builds `Media` and `Runtime/Generated`. See [asset prerequisites](../Assets/build.mjs). `tools`, `tests`, `examples`, `docs` and `dist` hold development utilities, tests, sample consumers, references and local output respectively. Never edit generated data or hash entries by hand. Snapshot checks deliberately reject runtime drift. Only for an authorized local freeze, run `node tools/release.mjs --freeze` after tests and repeat the last two commands. For a release, pass the matching tag, such as `--tag v2.0.0`, when freezing the untagged snapshot. This records the tag in the manifest. It does not run Git or publish anything. Use a new version and a higher load priority for the next release.
+`Runtime` contains library sources. `embeds.xml` controls order. `Assets` builds `Media` and `Runtime/Generated`. See [asset prerequisites](../Assets/build.mjs). `tools`, `tests`, `examples`, `docs` and `dist` hold development utilities, tests, sample consumers, references and local output respectively. Never edit generated data or hash entries by hand. Snapshot checks deliberately reject runtime drift. Only for an authorized local freeze, run `node tools/release.mjs --freeze` after tests and repeat the last two commands. For a release, pass the matching tag, such as `--tag v2.0.1`, when freezing the untagged snapshot. This records the tag in the manifest. It does not run Git or publish anything. Use a new version and a higher load priority for the next release.
 
 1. Inspect actual-size views in [Lychee Emulator](emulator.md) at normal and fractional scale. Check long Chinese and English labels, corners, focus, disabled, empty, active + hover, active + pressed and icon edges. Exercise search clearing, scroll reuse during press, closing during drag, canceling an overlay, programmatic assignment and reopening.
 2. Extract the standalone ZIP and repeat `node tests/verify_snapshot.mjs <dir>`. Run `lua tests/consumer_atlas.lua <dir>`, `lua tests/client_capabilities.lua <dir>`, `lua tests/style_runtime.lua <dir>` and `lua tests/scenarios.lua <dir>`. For coexistence run `lua tests/embedded_upgrade.lua <older-dir> <new-dir>`.

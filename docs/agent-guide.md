@@ -2,11 +2,11 @@
 
 **中文** · [English](agent-guide.en.md)　|　[开发者首页](../README.md) · [目录与画面](emulator.md) · [编译器](compiler.md) · [签名与选项](api-index.md)
 
-适用于 **LycheeUI 2.0.0，加载序号 20104**。先看[场景与接口](v21.md)和[迁移手册](v2.md)。[路线图](upgrade-plan.md)中没有对应代码的名字仍是规划。
+适用于 **LycheeUI 2.0.1，加载序号 20105**。先看[场景与接口](v21.md)和[迁移手册](v2.md)。[路线图](upgrade-plan.md)中没有对应代码的名字仍是规划。
 
 ## 从空目录到可点击的插件
 
-在**完整源库根目录**或 `LycheeUI-2.0.0-sdk.zip` 解压出的 `LycheeUI-SDK/` 目录执行。脚本需要 Node 24.2+，检查与打包另需 Lua 5.1。目标目录必须是新的，已有插件直接沿用原入口。玩家只需游戏和插件文件。无需编译即可运行。
+在**完整源库根目录**或 `LycheeUI-2.0.1-sdk.zip` 解压出的 `LycheeUI-SDK/` 目录执行。脚本需要 Node 24.2+，检查与打包另需 Lua 5.1。目标目录必须是新的，已有插件直接沿用原入口。玩家只需游戏和插件文件。无需编译即可运行。
 
 **编译前先确认**当前目录有 `tools/build.mjs` 和 `tools/compiler.lua`。仅有运行包或 Agent 技能包时，使用同版本 SDK。分别看 `compiled` 和 `materials.compiled` 判断样式、材质是否生成。详见[编译器示例与结果检查](compiler.md)。
 
@@ -42,7 +42,7 @@ node tools/agent.mts skin examples/StudioKit
 | --- | --- | --- |
 | `C.Button(parent,text,width,action,options)` | 原生 Button。默认 `buttonWidth`、`buttonHeight` | `action(button,…)`，调用 `:SetActive(bool)`、`:SetAvailable(bool)`。选中点需显式开启 |
 | `C.Check(parent,label,onChange)` | 关闭的开关 Button | 用户操作调用 `onChange(bool)`。`:SetValue(bool,animate)` 静默更新 |
-| `C.Edit(parent,width,height,multiline,search,variant)` | 输入外壳，默认单行且不抢焦点 | `field.box:HookScript("OnTextChanged",fn)`，区分用户输入与回填 |
+| `C.Edit(parent,width,height,multiline,search,variant)` | 输入外壳，默认单行且不抢焦点 | 回填用 `field:SetValue(text)`。原生 `OnTextChanged` 的时序因客户端而异，见[输入事件](input-events.md) |
 | `C.Tag(parent,text,options)` | 与 Badge 同一工厂。文字 neutral/soft，数字 brand/solid，上限 99 | 展示用 Frame，`:SetText`、`:SetCount`、`:SetTone`。筛选交互用 ChipGroup |
 | `C.VirtualList(parent,width,height,rowHeight,onSelect,onHover,options)` | 默认 `listRowHeight`、回收可见行 | `:SetItems(keys,render)`，用 `render(row,key)` 覆写完整内容。`:Select(key,true)` 静默同步 |
 | `C.ProgressBar(parent,options)` | Frame，默认取值 0 到 1 | `:SetValue(n)`、`:SetTexture(source)`。按时间推进用 [TimerBar](timers.md) |
@@ -93,7 +93,7 @@ node tools/agent.mts snippets --out dist/lycheeui.code-snippets --addon examples
 | 借用已有原生对象 | `C.NativeFrame`、`C.NativeInput`、`C.NativeButton`。保存租约，失去归属后停止写入，结束时归还 |
 | 进度与序列 | 普通可计算数值用 `C.ProgressBar`、`C.ProgressRing`、`C.SegmentedBar` 或 `C.StackedBar`。受限值保留在客户端明确允许的原生路径。 |
 | 图标与图集 | 用 `ctx:GetSpriteInfo(name)` 查询当前插件可用的切片，内置图标见[图集目录](../Runtime/Generated/AtlasData.lua)。默认用 `C.Sprite`，同槽切图用 `:SetSprite`，可染色符号加 `mono-`。游戏贴图仍走 `C.GameIcon`。 |
-| 表单与反馈 | `C.SearchBox`、`C.NumberStepper`、`C.IconToggle`、`C.ToggleButton`、`C.Badge`、`C.Stat`、`C.EmptyState`、`C.IconStrip`、`C.IconSlot`。 |
+| 表单与反馈 | `C.SearchBox` 用 `:SetValue(text)` 静默回填，点击清空时只通知一次。无需手动刷新清空按钮。另有 `C.NumberStepper`、`C.IconToggle`、`C.ToggleButton`、`C.Badge`、`C.Stat`、`C.EmptyState`、`C.IconStrip`、`C.IconSlot`。 |
 | 大量数据 | 等高网格用 `C.VirtualGrid`，列宽联动用 `C.DataTable`，展开分组用 `C.Tree`，命令检索用 `C.CommandPalette`，限长记录用 `C.LogView` |
 | 设置和编辑 | `C.Tabs`、`C.Disclosure`、`C.Pagination`、`C.FormRow`、`C.ValidatedInput`、`C.ChipGroup`、`C.SwatchGroup` |
 | 预览和反馈 | `C.Image`、`C.Avatar`、`C.ActionSlot`、`C.StatusDot`、`C.Skeleton`、`C.StateView`、`C.ConfirmDialog` |
@@ -122,7 +122,7 @@ node tools/agent.mts snippets --out dist/lycheeui.code-snippets --addon examples
 ```lua
 local addon, ns = ...
 local LycheeUI = assert(ns.LycheeUI)
-assert(LycheeUI.version >= 20104)
+assert(LycheeUI.version >= 20105)
 local window = CreateFrame("Frame", nil, UIParent)
 window:SetSize(380, 240)
 window:SetPoint("CENTER")
@@ -216,7 +216,7 @@ node tests/verify_snapshot.mjs
 node tools/release.mjs
 ```
 
-消费方只需运行自己的测试及打包检查。改库时在 `Runtime` 改源码，`embeds.xml` 决定加载顺序。`Assets` 生成 `Media` 和 `Runtime/Generated`，素材依赖见[构建说明](../Assets/build.mjs)。`tools`、`tests`、`examples`、`docs`、`dist` 分别存开发工具、测试、消费样例、文档和本地输出。不要手改生成表或锁文件。冻结校验会拒绝未记录的运行库变化。只有明确要更新本地冻结包时才在测试后执行 `node tools/release.mjs --freeze`，再复核最后两条。准备正式版本时可在首次冻结命令中加 `--tag v2.0.0`，标签必须与公开版本相符。该选项仅记录清单，不会执行 Git 操作。已标记的版本不可原地重冻。
+消费方只需运行自己的测试及打包检查。改库时在 `Runtime` 改源码，`embeds.xml` 决定加载顺序。`Assets` 生成 `Media` 和 `Runtime/Generated`，素材依赖见[构建说明](../Assets/build.mjs)。`tools`、`tests`、`examples`、`docs`、`dist` 分别存开发工具、测试、消费样例、文档和本地输出。不要手改生成表或锁文件。冻结校验会拒绝未记录的运行库变化。只有明确要更新本地冻结包时才在测试后执行 `node tools/release.mjs --freeze`，再复核最后两条。准备正式版本时可在首次冻结命令中加 `--tag v2.0.1`，标签必须与公开版本相符。该选项仅记录清单，不会执行 Git 操作。已标记的版本不可原地重冻。
 
 - **外观**　实际尺寸检查正常、悬停、按下、选中、焦点、禁用、空值、长中文和长英文。至少覆盖当前用户缩放与一个分数缩放。调圆角时一起看焦点层、图标裁边和选中底。
 - **交互**　走通主任务。清空搜索、滚动换绑、按下后换行、隐藏重开、拖动中关闭、取消弹层和程序赋值都要保持数据正确。检查菜单、焦点和回调归属。

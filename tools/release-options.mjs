@@ -13,7 +13,7 @@ export function parseRelease(args) {
   if (targets.filter(name=>values[name]).length>1 || (values.check||values.preflight)&&values.freeze)
     throw Error('Choose one release target. --check and --preflight are read-only.')
   if (values.tag!==undefined && (!values.freeze || !/^v\d+\.\d+\.\d+$/.test(values.tag)))
-    throw Error('--tag requires --freeze and an exact release tag such as v2.0.0')
+    throw Error('--tag requires --freeze and an exact release tag such as v2.0.1')
   for (const field of ['out','installed-skill']) {
     if (values[field]!==undefined && !values[field].trim()) throw Error('Expected a directory for --'+field)
   }

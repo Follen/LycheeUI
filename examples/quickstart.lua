@@ -1,6 +1,6 @@
 local addon, ns = ...
 local L = assert(ns.LycheeUI or _G.LycheeUI2)
-assert(L.version >= 20104)
+assert(L.version >= 20105)
 local ui = L:CreateContext({
     addon = addon,
     media = not ns.LycheeUI and L.media or nil,

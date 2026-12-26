@@ -5,7 +5,7 @@ description: 用 LycheeUI 2.x 为魔兽世界创建、改造和调试第三方 L
 
 # LycheeUI 插件开发
 
-LycheeUI 2.0.0 · Build 20104 · [MIT](LICENSE)
+LycheeUI 2.0.1 · Build 20105 · [MIT](LICENSE)
 
 For English requests, use the [end-to-end English workflow](references/english.md). It includes the same starter, compiler modes and verification steps.
 
@@ -30,7 +30,7 @@ For English requests, use the [end-to-end English workflow](references/english.m
 
 ## 新插件最快路径
 
-把 `lycheeui-addon-2.0.0.zip` 和 `LycheeUI-2.0.0-sdk.zip` 解压在同一空目录，得到并列的 `lycheeui-addon/` 与 `LycheeUI-SDK/`。在它们的上一级目录运行以下 PowerShell。预检只读，成功时标准输出是单个 JSON 对象。自动化先检查退出码，再读取 `docs.build` 和 `installedSkill`。若版本不一致，先保留本地定制，重新选择同一构建。示例用正式服 12.1.7 的 `120107`。
+把 `lycheeui-addon-2.0.1.zip` 和 `LycheeUI-2.0.1-sdk.zip` 解压在同一空目录，得到并列的 `lycheeui-addon/` 与 `LycheeUI-SDK/`。在它们的上一级目录运行以下 PowerShell。预检只读，成功时标准输出是单个 JSON 对象。自动化先检查退出码，再读取 `docs.build` 和 `installedSkill`。若版本不一致，先保留本地定制，重新选择同一构建。示例用正式服 12.1.7 的 `120107`。
 
 ```powershell
 $Skill = (Resolve-Path -LiteralPath './lycheeui-addon').Path

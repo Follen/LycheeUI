@@ -1,6 +1,12 @@
 # 编译器、SDK 和接入验收 · Compiler and integration audit
 
-LycheeUI 2.0.0 · Build 20104
+LycheeUI 2.0.1 · Build 20105
+
+[2.0.1 输入框回归与性能 / Input event tests and measurements](input-events.md) · [2.0.1 安装包验收记录 / Package checks](experiments/20105/packages-final.json)
+
+2.0.1 的独立包、嵌入包和两种编译模式的示例解压后均通过五种事件用例。七个旧版分别验证了两种加载顺序。八个 Interface 做了静态检查，画面对照使用 12.1.7 模拟器。下面的编译器基准保留 **2.0.0 · Build 20104** 的原始测量。
+
+All four unpacked runtime variants passed five input event cases. Seven older builds passed in both load orders. Eight interface targets received static checks. Rendering was tested on the 12.1.7 emulator. The compiler benchmarks below compare builds 20103 and 20104.
 
 [使用编译器](compiler.md) · [API 索引](api-index.md) · [中文接入](agent-guide.md) · [English guide](agent-guide.en.md) · [上次测量 20103](performance-final.md)
 
@@ -12,12 +18,12 @@ LycheeUI 2.0.0 · Build 20104
 
 | 文件 / Archive | 用途 / Use |
 | --- | --- |
-| `LycheeUI-2.0.0-sdk.zip` | 解压到开发目录。`LycheeUI-SDK/tools/build.mjs` 编译样式、私有材质和插件包。Includes tools, tests, examples and offline manuals. |
-| `lycheeui-addon-2.0.0.zip` | 与 SDK 并排解压，从 [SKILL.md](../skills/lycheeui-addon/SKILL.md) 开始。Use its own generator and template. |
-| `LycheeUI-2.0.0.zip` | 独立依赖模式。Install the contained LycheeUI folder in AddOns. |
-| `LycheeUI-2.0.0-embed.zip` | 手工内嵌。Load `Libs\LycheeUI\embeds.xml` before your own entry. |
+| `LycheeUI-2.0.1-sdk.zip` | 解压到开发目录。`LycheeUI-SDK/tools/build.mjs` 编译样式、私有材质和插件包。Includes tools, tests, examples and offline manuals. |
+| `lycheeui-addon-2.0.1.zip` | 与 SDK 并排解压，从 [SKILL.md](../skills/lycheeui-addon/SKILL.md) 开始。Use its own generator and template. |
+| `LycheeUI-2.0.1.zip` | 独立依赖模式。Install the contained LycheeUI folder in AddOns. |
+| `LycheeUI-2.0.1-embed.zip` | 手工内嵌。Load `Libs\LycheeUI\embeds.xml` before your own entry. |
 
-公开版本保持 2.0.0，内部加载序号从 20103 升到 20104，供多插件混装时选择更新的运行库。[GitHub 发布页](https://github.com/Follen/LycheeUI/releases/tag/v2.0.0)另附可直接安装的 `LycheeGallery.zip` 和文件校验和。运行包不含编译工具或测试数据。
+2.0.1 的加载序号为 20105，混装时优先于 2.0.0 的 20104。已打开的界面沿用创建时的 Context。需要新行为时，用新库重新创建 Context 或重新加载界面。运行包不含编译工具或测试数据。
 
 ## 大插件 · Large addon
 
@@ -121,10 +127,12 @@ node tools/build.mjs examples/LycheeDemo --mode static --strict
 node tools/build.mjs examples/LycheeDemo --mode dynamic --out dist/demo-dev.zip
 node tools/build.mjs examples/StudioKit --mode auto --strict
 node tools/build.mjs examples/LycheeGallery --mode dynamic --strict
-node tools/verify-release.mjs --clients --emulator
+node tools/verify-release.mjs --clients --emulator --bundle
 ```
 
-用仓库源码运行 `node docs/experiments/consumer.mjs` 重建接入证据。在 Windows 上，用 [21 轮驱动](experiments/recheck-lists.mjs)和 [41 组配对驱动](experiments/paired-lists.lua)复跑列表。两者默认读取 `dist/before-20103/LycheeUI`。系统 Lua 5.1 需有 `alien` 模块以访问高精度计时器。重新录制会更新实验记录，避免在要做原样对比的 SDK 上覆盖记录。
+加上 `--bundle` 会在检查成功后打出完整套件，并在临时目录重新解包核算每个文件。套件内的校验表覆盖五个 ZIP 和许可证，发布页的校验表额外覆盖整个套件。去掉该参数仍可独立验收四包与示例。
+
+用仓库源码运行 `node docs/experiments/consumer.mjs` 重建接入证据。复跑 20104 的历史列表数据时，使用对应版本源码和 [21 轮驱动](experiments/recheck-lists.mjs)、[41 组配对驱动](experiments/paired-lists.lua)。两者默认读取 `dist/before-20103/LycheeUI`。系统 Lua 5.1 需有 `alien` 模块以访问高精度计时器。重新录制会更新实验记录，避免在要做原样对比的 SDK 上覆盖记录。
 
 **边界**　静态检查识别明确声明与可证明的字面表达式，无法穷举间接回调、跨文件别名、动态路径或执行顺序。动态表达式保留给 Lua。只有确定是专用资源目录时才设置 `exclusiveDir`。离线契约和模拟器没有覆盖实机战斗保护、受限值行为、其他插件干扰、输入法、实际 GPU 时间、显存或游戏帧率。客户端清单检查、模拟器操作和实机验证应分别记录。
 

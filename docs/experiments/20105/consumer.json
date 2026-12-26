@@ -1,0 +1,210 @@
+{
+  "version": "2.0.1",
+  "loadVersion": 20105,
+  "viewport": "660x380",
+  "locale": "zhCN",
+  "adapter": "warp",
+  "builds": {
+    "dynamic": {
+      "manifest": [
+        "Libs/LycheeUI/embeds.xml",
+        "Materials.lua",
+        "Main.lua"
+      ],
+      "styles": 0,
+      "pooledMaterials": 0
+    },
+    "auto": {
+      "manifest": [
+        "Libs/LycheeUI/embeds.xml",
+        "Materials.lua",
+        "Main.lua"
+      ],
+      "styles": 0,
+      "pooledMaterials": 0
+    },
+    "static": {
+      "manifest": [
+        "Libs/LycheeUI/embeds.xml",
+        "Generated/Styles.lua",
+        "Materials.lua",
+        "Main.lua"
+      ],
+      "styles": 3,
+      "pooledMaterials": 2
+    }
+  },
+  "objects": {
+    "source": {
+      "initial": 45,
+      "afterTenCycles": 76
+    },
+    "dynamic": {
+      "initial": 45,
+      "afterTenCycles": 76
+    },
+    "auto": {
+      "initial": 45,
+      "afterTenCycles": 76
+    },
+    "static": {
+      "initial": 45,
+      "afterTenCycles": 76
+    }
+  },
+  "frames": {
+    "source": {
+      "initial": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "33fe2cbe2a98b0c59d6d759f0b884518c19f836d965c1ed62a846f5aa757df8e"
+      },
+      "hover": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "cc4b2f359e631c39c94a9fd0520cb8fa0459ec25487691b0ecfd7ab7bd05b600"
+      },
+      "pressed": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "c98a15f412e8d70d31a4fd9ff0acc670500303c4e8ebcd5c238271571bbff441"
+      },
+      "ready": {
+        "value": "撤销确认/40/0.835/mist",
+        "hash": "e6bf36b20b30ae1b460928cc8e162960d52a812c9a9f24b6ce052d0e189fdd65"
+      },
+      "theme": {
+        "value": "撤销确认/52/0.035/mist",
+        "hash": "67e221d1c514b6db9111b48b3f75beb86d3dd970a20069650b7c6fe709429f8f"
+      },
+      "texture": {
+        "value": "撤销确认/52/0.035/rock",
+        "hash": "2068d671879fc5c0cf35aa1f9faef226f338ccd7bf8e703f288e99d4b06b588c"
+      },
+      "reopen": {
+        "value": "撤销确认/52/0.035/rock",
+        "hash": "2068d671879fc5c0cf35aa1f9faef226f338ccd7bf8e703f288e99d4b06b588c"
+      },
+      "clear": {
+        "value": "撤销确认/52/0.035/mist",
+        "hash": "67e221d1c514b6db9111b48b3f75beb86d3dd970a20069650b7c6fe709429f8f"
+      },
+      "reset": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "33fe2cbe2a98b0c59d6d759f0b884518c19f836d965c1ed62a846f5aa757df8e"
+      }
+    },
+    "dynamic": {
+      "initial": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "33fe2cbe2a98b0c59d6d759f0b884518c19f836d965c1ed62a846f5aa757df8e"
+      },
+      "hover": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "cc4b2f359e631c39c94a9fd0520cb8fa0459ec25487691b0ecfd7ab7bd05b600"
+      },
+      "pressed": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "c98a15f412e8d70d31a4fd9ff0acc670500303c4e8ebcd5c238271571bbff441"
+      },
+      "ready": {
+        "value": "撤销确认/40/0.835/mist",
+        "hash": "e6bf36b20b30ae1b460928cc8e162960d52a812c9a9f24b6ce052d0e189fdd65"
+      },
+      "theme": {
+        "value": "撤销确认/52/0.035/mist",
+        "hash": "67e221d1c514b6db9111b48b3f75beb86d3dd970a20069650b7c6fe709429f8f"
+      },
+      "texture": {
+        "value": "撤销确认/52/0.035/rock",
+        "hash": "2068d671879fc5c0cf35aa1f9faef226f338ccd7bf8e703f288e99d4b06b588c"
+      },
+      "reopen": {
+        "value": "撤销确认/52/0.035/rock",
+        "hash": "2068d671879fc5c0cf35aa1f9faef226f338ccd7bf8e703f288e99d4b06b588c"
+      },
+      "clear": {
+        "value": "撤销确认/52/0.035/mist",
+        "hash": "67e221d1c514b6db9111b48b3f75beb86d3dd970a20069650b7c6fe709429f8f"
+      },
+      "reset": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "33fe2cbe2a98b0c59d6d759f0b884518c19f836d965c1ed62a846f5aa757df8e"
+      }
+    },
+    "auto": {
+      "initial": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "33fe2cbe2a98b0c59d6d759f0b884518c19f836d965c1ed62a846f5aa757df8e"
+      },
+      "hover": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "cc4b2f359e631c39c94a9fd0520cb8fa0459ec25487691b0ecfd7ab7bd05b600"
+      },
+      "pressed": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "c98a15f412e8d70d31a4fd9ff0acc670500303c4e8ebcd5c238271571bbff441"
+      },
+      "ready": {
+        "value": "撤销确认/40/0.835/mist",
+        "hash": "e6bf36b20b30ae1b460928cc8e162960d52a812c9a9f24b6ce052d0e189fdd65"
+      },
+      "theme": {
+        "value": "撤销确认/52/0.035/mist",
+        "hash": "67e221d1c514b6db9111b48b3f75beb86d3dd970a20069650b7c6fe709429f8f"
+      },
+      "texture": {
+        "value": "撤销确认/52/0.035/rock",
+        "hash": "2068d671879fc5c0cf35aa1f9faef226f338ccd7bf8e703f288e99d4b06b588c"
+      },
+      "reopen": {
+        "value": "撤销确认/52/0.035/rock",
+        "hash": "2068d671879fc5c0cf35aa1f9faef226f338ccd7bf8e703f288e99d4b06b588c"
+      },
+      "clear": {
+        "value": "撤销确认/52/0.035/mist",
+        "hash": "67e221d1c514b6db9111b48b3f75beb86d3dd970a20069650b7c6fe709429f8f"
+      },
+      "reset": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "33fe2cbe2a98b0c59d6d759f0b884518c19f836d965c1ed62a846f5aa757df8e"
+      }
+    },
+    "static": {
+      "initial": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "33fe2cbe2a98b0c59d6d759f0b884518c19f836d965c1ed62a846f5aa757df8e"
+      },
+      "hover": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "cc4b2f359e631c39c94a9fd0520cb8fa0459ec25487691b0ecfd7ab7bd05b600"
+      },
+      "pressed": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "c98a15f412e8d70d31a4fd9ff0acc670500303c4e8ebcd5c238271571bbff441"
+      },
+      "ready": {
+        "value": "撤销确认/40/0.835/mist",
+        "hash": "e6bf36b20b30ae1b460928cc8e162960d52a812c9a9f24b6ce052d0e189fdd65"
+      },
+      "theme": {
+        "value": "撤销确认/52/0.035/mist",
+        "hash": "67e221d1c514b6db9111b48b3f75beb86d3dd970a20069650b7c6fe709429f8f"
+      },
+      "texture": {
+        "value": "撤销确认/52/0.035/rock",
+        "hash": "2068d671879fc5c0cf35aa1f9faef226f338ccd7bf8e703f288e99d4b06b588c"
+      },
+      "reopen": {
+        "value": "撤销确认/52/0.035/rock",
+        "hash": "2068d671879fc5c0cf35aa1f9faef226f338ccd7bf8e703f288e99d4b06b588c"
+      },
+      "clear": {
+        "value": "撤销确认/52/0.035/mist",
+        "hash": "67e221d1c514b6db9111b48b3f75beb86d3dd970a20069650b7c6fe709429f8f"
+      },
+      "reset": {
+        "value": "标记就绪/40/0.835/mist",
+        "hash": "33fe2cbe2a98b0c59d6d759f0b884518c19f836d965c1ed62a846f5aa757df8e"
+      }
+    }
+  },
+  "slash": "/moonwatch"
+}

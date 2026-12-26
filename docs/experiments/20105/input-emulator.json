@@ -1,0 +1,283 @@
+[
+  {
+    "version": "2.0.0",
+    "loadVersion": 20104,
+    "mode": "dynamic",
+    "viewport": "800x440",
+    "frames": {
+      "empty": "e234b2174808cfc93a9e0d5fdc44602fa5706cf1d6cfded25c3d7a02a3571fa7",
+      "filled": "ebb921453e38d57585583414f333b09214816d0d7ca616d1c14155e15b6ebc38",
+      "cleared": "e234b2174808cfc93a9e0d5fdc44602fa5706cf1d6cfded25c3d7a02a3571fa7"
+    },
+    "states": {
+      "empty": {
+        "value": "",
+        "hint": true,
+        "clear": false,
+        "program": 0,
+        "user": 0,
+        "calls": 0,
+        "last": "-"
+      },
+      "inline": {
+        "value": "preset",
+        "hint": true,
+        "clear": false,
+        "program": 0,
+        "user": 0,
+        "calls": 0,
+        "last": "-"
+      },
+      "delivered": {
+        "value": "preset",
+        "hint": false,
+        "clear": true,
+        "program": 1,
+        "user": 0,
+        "calls": 1,
+        "last": "preset"
+      },
+      "cleared": {
+        "value": "",
+        "hint": true,
+        "clear": false,
+        "program": 2,
+        "user": 0,
+        "calls": 2,
+        "last": ""
+      },
+      "typed": {
+        "value": "a",
+        "hint": false,
+        "clear": true,
+        "program": 2,
+        "user": 1,
+        "calls": 3,
+        "last": "a"
+      },
+      "clearedAgain": {
+        "value": "",
+        "hint": true,
+        "clear": false,
+        "program": 3,
+        "user": 1,
+        "calls": 4,
+        "last": ""
+      }
+    },
+    "client": "12.1.7/71586/120107",
+    "errors": 0
+  },
+  {
+    "version": "2.0.1",
+    "loadVersion": 20105,
+    "mode": "dynamic",
+    "viewport": "800x440",
+    "frames": {
+      "empty": "e234b2174808cfc93a9e0d5fdc44602fa5706cf1d6cfded25c3d7a02a3571fa7",
+      "filled": "ebb921453e38d57585583414f333b09214816d0d7ca616d1c14155e15b6ebc38",
+      "cleared": "e234b2174808cfc93a9e0d5fdc44602fa5706cf1d6cfded25c3d7a02a3571fa7"
+    },
+    "states": {
+      "empty": {
+        "value": "",
+        "hint": true,
+        "clear": false,
+        "program": 0,
+        "user": 0,
+        "calls": 0,
+        "last": "-"
+      },
+      "inline": {
+        "value": "preset",
+        "hint": false,
+        "clear": true,
+        "program": 0,
+        "user": 0,
+        "calls": 0,
+        "last": "-"
+      },
+      "delivered": {
+        "value": "preset",
+        "hint": false,
+        "clear": true,
+        "program": 1,
+        "user": 0,
+        "calls": 0,
+        "last": "-"
+      },
+      "cleared": {
+        "value": "",
+        "hint": true,
+        "clear": false,
+        "program": 2,
+        "user": 0,
+        "calls": 1,
+        "last": ""
+      },
+      "typed": {
+        "value": "a",
+        "hint": false,
+        "clear": true,
+        "program": 2,
+        "user": 1,
+        "calls": 2,
+        "last": "a"
+      },
+      "clearedAgain": {
+        "value": "",
+        "hint": true,
+        "clear": false,
+        "program": 3,
+        "user": 1,
+        "calls": 3,
+        "last": ""
+      },
+      "rapid": {
+        "value": "next",
+        "hint": false,
+        "clear": true,
+        "program": 3,
+        "user": 1,
+        "calls": 3,
+        "last": ""
+      },
+      "direct": {
+        "value": "manual",
+        "hint": false,
+        "clear": true,
+        "program": 3,
+        "user": 1,
+        "calls": 4,
+        "last": "manual"
+      },
+      "settled": {
+        "value": "manual",
+        "hint": false,
+        "clear": true,
+        "program": 4,
+        "user": 1,
+        "calls": 4,
+        "last": "manual"
+      },
+      "limit": {
+        "value": "long",
+        "hint": false,
+        "clear": true,
+        "program": 4,
+        "user": 1,
+        "calls": 4,
+        "last": "manual"
+      }
+    },
+    "client": "12.1.7/71586/120107",
+    "nativeLimit": "long",
+    "errors": 0
+  },
+  {
+    "version": "2.0.1",
+    "loadVersion": 20105,
+    "mode": "static",
+    "viewport": "800x440",
+    "frames": {
+      "empty": "e234b2174808cfc93a9e0d5fdc44602fa5706cf1d6cfded25c3d7a02a3571fa7",
+      "filled": "ebb921453e38d57585583414f333b09214816d0d7ca616d1c14155e15b6ebc38",
+      "cleared": "e234b2174808cfc93a9e0d5fdc44602fa5706cf1d6cfded25c3d7a02a3571fa7"
+    },
+    "states": {
+      "empty": {
+        "value": "",
+        "hint": true,
+        "clear": false,
+        "program": 0,
+        "user": 0,
+        "calls": 0,
+        "last": "-"
+      },
+      "inline": {
+        "value": "preset",
+        "hint": false,
+        "clear": true,
+        "program": 0,
+        "user": 0,
+        "calls": 0,
+        "last": "-"
+      },
+      "delivered": {
+        "value": "preset",
+        "hint": false,
+        "clear": true,
+        "program": 1,
+        "user": 0,
+        "calls": 0,
+        "last": "-"
+      },
+      "cleared": {
+        "value": "",
+        "hint": true,
+        "clear": false,
+        "program": 2,
+        "user": 0,
+        "calls": 1,
+        "last": ""
+      },
+      "typed": {
+        "value": "a",
+        "hint": false,
+        "clear": true,
+        "program": 2,
+        "user": 1,
+        "calls": 2,
+        "last": "a"
+      },
+      "clearedAgain": {
+        "value": "",
+        "hint": true,
+        "clear": false,
+        "program": 3,
+        "user": 1,
+        "calls": 3,
+        "last": ""
+      },
+      "rapid": {
+        "value": "next",
+        "hint": false,
+        "clear": true,
+        "program": 3,
+        "user": 1,
+        "calls": 3,
+        "last": ""
+      },
+      "direct": {
+        "value": "manual",
+        "hint": false,
+        "clear": true,
+        "program": 3,
+        "user": 1,
+        "calls": 4,
+        "last": "manual"
+      },
+      "settled": {
+        "value": "manual",
+        "hint": false,
+        "clear": true,
+        "program": 4,
+        "user": 1,
+        "calls": 4,
+        "last": "manual"
+      },
+      "limit": {
+        "value": "long",
+        "hint": false,
+        "clear": true,
+        "program": 4,
+        "user": 1,
+        "calls": 4,
+        "last": "manual"
+      }
+    },
+    "client": "12.1.7/71586/120107",
+    "nativeLimit": "long",
+    "errors": 0
+  }
+]

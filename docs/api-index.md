@@ -1,6 +1,6 @@
-# LycheeUI 2.0.0 · API 索引 / API index
+# LycheeUI 2.0.1 · API 索引 / API index
 
-加载序号 / Build `20104` · 138 个 C 入口 / C entries · 140 个方法 / methods · 822 个选项 / options
+加载序号 / Build `20105` · 138 个 C 入口 / C entries · 140 个方法 / methods · 822 个选项 / options
 
 从 [接入指南](agent-guide.md) 或 [English guide](agent-guide.en.md) 开始。点击签名查看实现。`L` 表示库，`ui` 表示 Context，`C` 表示 `ui.C`。用点调用工厂，用冒号调用实例方法。参数顺序来自 Lua 声明，是否可省略、回调及返回值见 [API](../API.md)。
 
@@ -14,63 +14,63 @@ Select a signature to open its definition. Use `node tools/agent.mts component B
 | --- | --- |
 | [`C.Badge(parent, text, options)`](../Runtime/Widgets/Badges.lua#L233) | `background` · `classes` · `color` · `font` · `height` · `icon` · `iconGap` · `iconSize` · `inset` · `materials` · `max` · `maxWidth` · `point` · `radius` · `showZero` · `tone` (neutral / brand / success / warning / danger / info / violet / cyan) · `variant` (soft / solid / outline) · `width` · `x` · `y` |
 | [`C.BadgeGroup(parent, items, options)`](../Runtime/Widgets/Badges.lua#L309) | `font` · `gap` · `height` · `iconGap` · `iconSize` · `inset` · `materials` · `maxWidth` · `radius` · `rowGap` · `tone` (neutral / brand / success / warning / danger / info / violet / cyan) · `variant` (soft / solid / outline) · `width` |
-| [`C.Button(parent, text, width, action, options)`](../Runtime/Widgets/Components.lua#L896) | `backed` · `classes` · `fontSize` · `height` · `hoverColor` · `hoverTextColor` · `lineHeight` · `materials` · `pressedColor` · `radius` · `recipe` · `selectedTextColor` · `selectionColor` · `selectionFill` · `selectionMark` · `surfaceColors` · `textColor` · `variant` (compact / ghost / primary / text / tonal) |
-| [`C.Check(parent, label, onChange)`](../Runtime/Widgets/Components.lua#L1130) | — |
-| [`C.CheckMark(parent, color)`](../Runtime/Widgets/Components.lua#L934) | — |
-| [`C.Checkbox(parent, onChange, options)`](../Runtime/Widgets/Components.lua#L953) | `boxSize` · `materials` · `radius` · `size` |
+| [`C.Button(parent, text, width, action, options)`](../Runtime/Widgets/Components.lua#L931) | `backed` · `classes` · `fontSize` · `height` · `hoverColor` · `hoverTextColor` · `lineHeight` · `materials` · `pressedColor` · `radius` · `recipe` · `selectedTextColor` · `selectionColor` · `selectionFill` · `selectionMark` · `surfaceColors` · `textColor` · `variant` (compact / ghost / primary / text / tonal) |
+| [`C.Check(parent, label, onChange)`](../Runtime/Widgets/Components.lua#L1180) | — |
+| [`C.CheckMark(parent, color)`](../Runtime/Widgets/Components.lua#L969) | — |
+| [`C.Checkbox(parent, onChange, options)`](../Runtime/Widgets/Components.lua#L988) | `boxSize` · `materials` · `radius` · `size` |
 | [`C.ChipGroup(parent, items, options)`](../Runtime/Widgets/Choices.lua#L109) | `button` · `columns` · `gap` · `height` · `minWidth` · `multiple` · `onChange` · `value` · `width` |
-| [`C.Choice(parent, width, entries, onChange)`](../Runtime/Widgets/Components.lua#L1125) | — |
-| [`C.ChoiceTrigger(parent, width, action, options)`](../Runtime/Widgets/Components.lua#L1109) | `backed` · `fontSize` · `height` · `hoverColor` · `hoverTextColor` · `lineHeight` · `materials` · `pressedColor` · `radius` · `selectedTextColor` · `selectionColor` · `selectionFill` · `selectionMark` · `surfaceColors` · `textColor` · `variant` (compact / ghost / primary / text / tonal) |
-| [`C.Columns(list, columns, titleWidth)`](../Runtime/Widgets/Components.lua#L2213) | — |
-| [`C.DefaultFont(label, size, flags, preserve)`](../Runtime/Widgets/Components.lua#L39) | — |
-| [`C.DefaultLineHeight(label, height, singleLine, preserve)`](../Runtime/Widgets/Components.lua#L79) | — |
+| [`C.Choice(parent, width, entries, onChange)`](../Runtime/Widgets/Components.lua#L1175) | — |
+| [`C.ChoiceTrigger(parent, width, action, options)`](../Runtime/Widgets/Components.lua#L1159) | `backed` · `fontSize` · `height` · `hoverColor` · `hoverTextColor` · `lineHeight` · `materials` · `pressedColor` · `radius` · `selectedTextColor` · `selectionColor` · `selectionFill` · `selectionMark` · `surfaceColors` · `textColor` · `variant` (compact / ghost / primary / text / tonal) |
+| [`C.Columns(list, columns, titleWidth)`](../Runtime/Widgets/Components.lua#L2263) | — |
+| [`C.DefaultFont(label, size, flags, preserve)`](../Runtime/Widgets/Components.lua#L74) | — |
+| [`C.DefaultLineHeight(label, height, singleLine, preserve)`](../Runtime/Widgets/Components.lua#L114) | — |
 | [`C.Disclosure(parent, title, options)`](../Runtime/Widgets/Choices.lua#L200) | `arrow` · `bodyHeight` · `build` · `button` · `expanded` · `gap` · `height` · `onChange` · `width` |
-| [`C.Draggable(frame, options)`](../Runtime/Widgets/Components.lua#L127) | `onStart` · `onStop` |
-| [`C.Edit(parent, width, height, multiline, search, variant)`](../Runtime/Widgets/Components.lua#L1058) | — |
-| [`C.EmptyState(parent, title, detail, options)`](../Runtime/Widgets/Widgets.lua#L1119) | `height` · `icon` · `width` |
-| [`C.Field(parent, width, height, search, variant)`](../Runtime/Widgets/Components.lua#L1044) | — |
-| [`C.Fill(parent, color, layer)`](../Runtime/Widgets/Components.lua#L120) | — |
-| [`C.GameIcon(parent, size)`](../Runtime/Widgets/Components.lua#L2424) | — |
-| [`C.Glyph(parent, kind, size, color)`](../Runtime/Widgets/Components.lua#L2429) | — |
-| [`C.Header(parent, label, x, y, width, align)`](../Runtime/Widgets/Components.lua#L2414) | — |
-| [`C.Icon(parent, size)`](../Runtime/Widgets/Components.lua#L2421) | — |
-| [`C.IconButton(parent, icon, size, action, options)`](../Runtime/Widgets/Components.lua#L898) | `backed` · `classes` · `fontSize` · `height` · `hoverColor` · `hoverTextColor` · `iconSize` · `lineHeight` · `materials` · `pressedColor` · `radius` · `recipe` · `selectedTextColor` · `selectionColor` · `selectionFill` · `selectionMark` · `surfaceColors` · `textColor` · `variant` (compact / ghost / primary / text / tonal) |
-| [`C.IconSlot(parent, name, options)`](../Runtime/Widgets/Widgets.lua#L1093) | `badge` · `badgeColor` · `badgePoint` · `cooldown` · `count` · `countPoint` · `glow` · `mask` · `materials` · `round` · `size` · `style` |
-| [`C.IconStrip(parent, capacity, options)`](../Runtime/Widgets/Widgets.lua#L988) | `badgeColor` · `badgePoint` · `countPoint` · `direction` (left / right / up / down) · `gap` · `items` · `materials` · `overflow` · `overflowBackground` · `overflowColor` · `overflowFormat` · `size` · `styles` |
+| [`C.Draggable(frame, options)`](../Runtime/Widgets/Components.lua#L162) | `onStart` · `onStop` |
+| [`C.Edit(parent, width, height, multiline, search, variant)`](../Runtime/Widgets/Components.lua#L1117) | — |
+| [`C.EmptyState(parent, title, detail, options)`](../Runtime/Widgets/Widgets.lua#L1106) | `height` · `icon` · `width` |
+| [`C.Field(parent, width, height, search, variant)`](../Runtime/Widgets/Components.lua#L1079) | — |
+| [`C.Fill(parent, color, layer)`](../Runtime/Widgets/Components.lua#L155) | — |
+| [`C.GameIcon(parent, size)`](../Runtime/Widgets/Components.lua#L2474) | — |
+| [`C.Glyph(parent, kind, size, color)`](../Runtime/Widgets/Components.lua#L2479) | — |
+| [`C.Header(parent, label, x, y, width, align)`](../Runtime/Widgets/Components.lua#L2464) | — |
+| [`C.Icon(parent, size)`](../Runtime/Widgets/Components.lua#L2471) | — |
+| [`C.IconButton(parent, icon, size, action, options)`](../Runtime/Widgets/Components.lua#L933) | `backed` · `classes` · `fontSize` · `height` · `hoverColor` · `hoverTextColor` · `iconSize` · `lineHeight` · `materials` · `pressedColor` · `radius` · `recipe` · `selectedTextColor` · `selectionColor` · `selectionFill` · `selectionMark` · `surfaceColors` · `textColor` · `variant` (compact / ghost / primary / text / tonal) |
+| [`C.IconSlot(parent, name, options)`](../Runtime/Widgets/Widgets.lua#L1080) | `badge` · `badgeColor` · `badgePoint` · `cooldown` · `count` · `countPoint` · `glow` · `mask` · `materials` · `round` · `size` · `style` |
+| [`C.IconStrip(parent, capacity, options)`](../Runtime/Widgets/Widgets.lua#L975) | `badgeColor` · `badgePoint` · `countPoint` · `direction` (left / right / up / down) · `gap` · `items` · `materials` · `overflow` · `overflowBackground` · `overflowColor` · `overflowFormat` · `size` · `styles` |
 | [`C.IconToggle(parent, off, on, onChange, options)`](../Runtime/Widgets/Widgets.lua#L536) | `backed` · `classes` · `fontSize` · `height` · `hoverColor` · `hoverTextColor` · `iconSize` · `lineHeight` · `materials` · `pressedColor` · `radius` · `recipe` · `selectedTextColor` · `selectionColor` · `selectionFill` · `selectionMark` · `size` · `surfaceColors` · `textColor` · `value` · `variant` (compact / ghost / primary / text / tonal) |
-| [`C.List(parent, width, height, rowHeight, onSelect, onHover, options)`](../Runtime/Widgets/Components.lua#L1434) | `batchSize` · `flowText` · `initializeRow` · `materials` · `onGeometryChanged` · `onRowRelease` · `recipe` · `recycleRows` · `rowTextResolver` · `timeBudgetMs` |
-| [`C.Modal(parent, width, height, title, onClose)`](../Runtime/Widgets/Components.lua#L2650) | — |
-| [`C.Navigation(parent, text, width, action, iconName, options)`](../Runtime/Widgets/Components.lua#L2609) | `backed` · `classes` · `fontSize` · `height` · `hoverColor` · `hoverTextColor` · `lineHeight` · `materials` · `pressedColor` · `radius` · `recipe` · `selectedTextColor` · `selectionColor` · `selectionFill` · `selectionMark` · `surfaceColors` · `textColor` · `variant` |
-| [`C.Notice(parent, width, onClose)`](../Runtime/Widgets/Components.lua#L985) | — |
-| [`C.Number(parent, width, height, onChange)`](../Runtime/Widgets/Components.lua#L1101) | — |
+| [`C.List(parent, width, height, rowHeight, onSelect, onHover, options)`](../Runtime/Widgets/Components.lua#L1484) | `batchSize` · `flowText` · `initializeRow` · `materials` · `onGeometryChanged` · `onRowRelease` · `recipe` · `recycleRows` · `rowTextResolver` · `timeBudgetMs` |
+| [`C.Modal(parent, width, height, title, onClose)`](../Runtime/Widgets/Components.lua#L2700) | — |
+| [`C.Navigation(parent, text, width, action, iconName, options)`](../Runtime/Widgets/Components.lua#L2659) | `backed` · `classes` · `fontSize` · `height` · `hoverColor` · `hoverTextColor` · `lineHeight` · `materials` · `pressedColor` · `radius` · `recipe` · `selectedTextColor` · `selectionColor` · `selectionFill` · `selectionMark` · `surfaceColors` · `textColor` · `variant` |
+| [`C.Notice(parent, width, onClose)`](../Runtime/Widgets/Components.lua#L1020) | — |
+| [`C.Number(parent, width, height, onChange)`](../Runtime/Widgets/Components.lua#L1151) | — |
 | [`C.NumberStepper(parent, options)`](../Runtime/Widgets/Widgets.lua#L561) | `buttonWidth` · `format` · `materials` · `max` · `min` · `onChange` · `step` · `value` · `width` |
 | [`C.Pagination(parent, options)`](../Runtime/Widgets/Choices.lua#L236) | `height` · `onChange` · `pages` · `value` · `width` |
-| [`C.Panel(parent, color, radius, inset, layer)`](../Runtime/Widgets/Components.lua#L403) | — |
+| [`C.Panel(parent, color, radius, inset, layer)`](../Runtime/Widgets/Components.lua#L438) | — |
 | [`C.ProgressBar(parent, options)`](../Runtime/Widgets/Widgets.lua#L201) | `color` · `height` · `materials` · `max` · `round` · `texture` · `track` · `trackTexture` · `value` · `width` |
 | [`C.ProgressRing(parent, options)`](../Runtime/Widgets/Widgets.lua#L282) | `color` · `materials` · `max` · `round` · `size` · `track` · `value` |
-| [`C.RefreshFonts()`](../Runtime/Widgets/Components.lua#L96) | — |
-| [`C.ScrollBar(parent)`](../Runtime/Widgets/Components.lua#L1179) | — |
-| [`C.SearchBox(parent, width, placeholder, onChange)`](../Runtime/Widgets/Widgets.lua#L604) | — |
-| [`C.Segmented(parent, width, entries, onChange, options)`](../Runtime/Widgets/Components.lua#L2558) | `fontSize` · `gap` · `height` · `lineHeight` · `materials` · `padding` · `radius` · `selectedTextColor` · `selectionColor` · `selectionMotion` · `textInset` · `wordWrap` |
+| [`C.RefreshFonts()`](../Runtime/Widgets/Components.lua#L131) | — |
+| [`C.ScrollBar(parent)`](../Runtime/Widgets/Components.lua#L1229) | — |
+| [`C.SearchBox(parent, width, placeholder, onChange)`](../Runtime/Widgets/Widgets.lua#L591) | — |
+| [`C.Segmented(parent, width, entries, onChange, options)`](../Runtime/Widgets/Components.lua#L2608) | `fontSize` · `gap` · `height` · `lineHeight` · `materials` · `padding` · `radius` · `selectedTextColor` · `selectionColor` · `selectionMotion` · `textInset` · `wordWrap` |
 | [`C.SegmentedBar(parent, count, options)`](../Runtime/Widgets/Widgets.lua#L436) | `color` · `direction` (left / right / up / down) · `gap` · `height` · `materials` · `reverse` · `round` · `thresholds` · `track` · `value` · `vertical` · `width` |
-| [`C.Selection(parent, options)`](../Runtime/Widgets/Components.lua#L1210) | `color` · `mark` · `materials` · `radius` |
-| [`C.SetFont(label, size, flags)`](../Runtime/Widgets/Components.lua#L87) | — |
-| [`C.SetLineHeight(label, height, singleLine)`](../Runtime/Widgets/Components.lua#L88) | — |
-| [`C.SetTextStyle(label, role, singleLine)`](../Runtime/Widgets/Components.lua#L89) | — |
-| [`C.Shadow(parent, radius)`](../Runtime/Widgets/Components.lua#L483) | — |
-| [`C.Slider(parent, width, min, max, step, onChange, options)`](../Runtime/Widgets/Components.lua#L2454) | `commitOnRelease` · `materials` · `onPreview` |
+| [`C.Selection(parent, options)`](../Runtime/Widgets/Components.lua#L1260) | `color` · `mark` · `materials` · `radius` |
+| [`C.SetFont(label, size, flags)`](../Runtime/Widgets/Components.lua#L122) | — |
+| [`C.SetLineHeight(label, height, singleLine)`](../Runtime/Widgets/Components.lua#L123) | — |
+| [`C.SetTextStyle(label, role, singleLine)`](../Runtime/Widgets/Components.lua#L124) | — |
+| [`C.Shadow(parent, radius)`](../Runtime/Widgets/Components.lua#L518) | — |
+| [`C.Slider(parent, width, min, max, step, onChange, options)`](../Runtime/Widgets/Components.lua#L2504) | `commitOnRelease` · `materials` · `onPreview` |
 | [`C.Sprite(parent, name, width, height, tint)`](../Runtime/Widgets/Widgets.lua#L116) | — |
 | [`C.StackedBar(parent, colors, options)`](../Runtime/Widgets/Widgets.lua#L501) | `height` · `materials` · `round` · `values` · `width` |
-| [`C.Stat(parent, title, value, options)`](../Runtime/Widgets/Widgets.lua#L626) | `color` · `format` · `height` · `width` |
-| [`C.Surface(parent, options)`](../Runtime/Widgets/Components.lua#L913) | `color` · `hoverColor` · `materials` · `radius` · `variant` (floating) |
+| [`C.Stat(parent, title, value, options)`](../Runtime/Widgets/Widgets.lua#L613) | `color` · `format` · `height` · `width` |
+| [`C.Surface(parent, options)`](../Runtime/Widgets/Components.lua#L948) | `color` · `hoverColor` · `materials` · `radius` · `variant` (floating) |
 | [`C.SwatchGroup(parent, items, options)`](../Runtime/Widgets/Choices.lua#L110) | `button` · `columns` · `gap` · `height` · `minWidth` · `multiple` · `onChange` · `value` · `width` |
-| [`C.TableHeader(parent, definitions, options)`](../Runtime/Widgets/Components.lua#L2228) | `onDragStart` · `onLayout` · `onPreferenceChanged` · `onSort` · `onTablePreferenceChanged` |
+| [`C.TableHeader(parent, definitions, options)`](../Runtime/Widgets/Components.lua#L2278) | `onDragStart` · `onLayout` · `onPreferenceChanged` · `onSort` · `onTablePreferenceChanged` |
 | [`C.Tabs(parent, items, options)`](../Runtime/Widgets/Choices.lua#L151) | `button` · `gap` · `height` · `onChange` · `value` · `width` |
 | [`C.Tag(parent, text, options)`](../Runtime/Widgets/Badges.lua#L233) | `background` · `classes` · `color` · `font` · `height` · `icon` · `iconGap` · `iconSize` · `inset` · `materials` · `max` · `maxWidth` · `point` · `radius` · `showZero` · `tone` (neutral / brand / success / warning / danger / info / violet / cyan) · `variant` (soft / solid / outline) · `width` · `x` · `y` |
-| [`C.Text(parent, text, size, color, width, lineHeight)`](../Runtime/Widgets/Components.lua#L112) | — |
+| [`C.Text(parent, text, size, color, width, lineHeight)`](../Runtime/Widgets/Components.lua#L147) | — |
 | [`C.ToggleButton(parent, text, onChange, options)`](../Runtime/Widgets/Widgets.lua#L529) | `backed` · `classes` · `fontSize` · `height` · `hoverColor` · `hoverTextColor` · `lineHeight` · `materials` · `pressedColor` · `radius` · `recipe` · `selectedTextColor` · `selectionColor` · `selectionFill` · `selectionMark` · `surfaceColors` · `textColor` · `value` · `variant` (compact / ghost / primary / text / tonal) · `width` |
-| [`C.Tooltip(parent, width)`](../Runtime/Widgets/Components.lua#L2627) | — |
-| [`C.VirtualList(parent, width, height, rowHeight, onSelect, onHover, options)`](../Runtime/Widgets/Components.lua#L2203) | `batchSize` · `flowText` · `initializeRow` · `materials` · `onGeometryChanged` · `onRowRelease` · `recipe` · `recycleRows` · `rowTextResolver` · `timeBudgetMs` |
+| [`C.Tooltip(parent, width)`](../Runtime/Widgets/Components.lua#L2677) | — |
+| [`C.VirtualList(parent, width, height, rowHeight, onSelect, onHover, options)`](../Runtime/Widgets/Components.lua#L2253) | `batchSize` · `flowText` · `initializeRow` · `materials` · `onGeometryChanged` · `onRowRelease` · `recipe` · `recycleRows` · `rowTextResolver` · `timeBudgetMs` |
 
 ## 布局与样式 · Layout and styling
 
@@ -152,9 +152,9 @@ Select a signature to open its definition. Use `node tools/agent.mts component B
 | --- | --- |
 | [`C.ColorPicker(parent, options)`](../Runtime/Widgets/Settings.lua#L544) | `alpha` · `brightnessLabel` · `materials` · `mode` (wheel / channels) · `onChange` · `onInput` · `opacityLabel` · `round` · `value` · `width` |
 | [`C.ColorWheel(parent, options)`](../Runtime/Widgets/ColorWheel.lua#L113) | `materials` · `onChange` · `onInput` · `size` · `value` |
-| [`C.ConfirmDialog(parent, options)`](../Runtime/Widgets/Feedback.lua#L141) | `accept` · `buttonWidth` · `cancel` · `height` · `width` |
-| [`C.Delta(parent, options)`](../Runtime/Widgets/Feedback.lua#L112) | `align` · `baseline` · `down` · `flat` · `font` · `format` · `height` · `inverse` · `up` · `value` · `width` |
-| [`C.FormRow(parent, title, control, options)`](../Runtime/Widgets/Feedback.lua#L85) | `detail` · `gap` · `height` · `width` |
+| [`C.ConfirmDialog(parent, options)`](../Runtime/Widgets/Feedback.lua#L140) | `accept` · `buttonWidth` · `cancel` · `height` · `width` |
+| [`C.Delta(parent, options)`](../Runtime/Widgets/Feedback.lua#L111) | `align` · `baseline` · `down` · `flat` · `font` · `format` · `height` · `inverse` · `up` · `value` · `width` |
+| [`C.FormRow(parent, title, control, options)`](../Runtime/Widgets/Feedback.lua#L84) | `detail` · `gap` · `height` · `width` |
 | [`C.GradientPicker(parent, options)`](../Runtime/Widgets/Settings.lua#L691) | `alpha` · `axis` (HORIZONTAL / VERTICAL) · `brightnessLabel` · `first` · `from` · `last` · `materials` · `mode` (wheel / channels) · `onChange` · `onInput` · `opacityLabel` · `round` · `swap` · `to` · `width` |
 | [`C.IconPicker(parent, items, options)`](../Runtime/Widgets/Settings.lua#L255) | `empty` · `onChange` · `placeholder` · `rows` · `search` · `value` · `width` |
 | [`C.KeyRecorder(parent, options)`](../Runtime/Widgets/Settings.lua#L331) | `onChange` · `placeholder` · `prompt` · `value` · `width` |
@@ -163,10 +163,10 @@ Select a signature to open its definition. Use `node tools/agent.mts component B
 | [`C.Popover(anchor, options)`](../Runtime/Widgets/Overlays.lua#L78) | `align` · `dismissOutside` · `gap` · `height` · `materials` · `onClose` · `padding` · `side` · `width` |
 | [`C.RadialLayout(parent, items, options)`](../Runtime/Widgets/Settings.lua#L957) | `clockwise` · `radius` · `start` · `sweep` |
 | [`C.ReorderList(parent, groups, options)`](../Runtime/Widgets/Settings.lua#L914) | `height` · `onMove` · `rowHeight` · `width` |
-| [`C.Skeleton(parent, options)`](../Runtime/Widgets/Feedback.lua#L211) | `color` · `gap` · `height` · `materials` · `width` · `widths` |
+| [`C.Skeleton(parent, options)`](../Runtime/Widgets/Feedback.lua#L210) | `color` · `gap` · `height` · `materials` · `width` · `widths` |
 | [`C.Snap(value, step, tolerance, origin)`](../Runtime/Widgets/Settings.lua#L948) | — |
-| [`C.StateView(parent, options)`](../Runtime/Widgets/Feedback.lua#L188) | `buttonWidth` · `height` · `size` · `width` |
-| [`C.ValidatedInput(parent, options)`](../Runtime/Widgets/Feedback.lua#L58) | `hint` · `live` · `onCommit` · `placeholder` · `validate` · `value` · `width` |
+| [`C.StateView(parent, options)`](../Runtime/Widgets/Feedback.lua#L187) | `buttonWidth` · `height` · `size` · `width` |
+| [`C.ValidatedInput(parent, options)`](../Runtime/Widgets/Feedback.lua#L56) | `hint` · `live` · `onCommit` · `placeholder` · `validate` · `value` · `width` |
 
 ## 原生控件 · Native controls
 
@@ -219,12 +219,12 @@ Select a signature to open its definition. Use `node tools/agent.mts component B
 - [`ui:BindMaterials(host, kind, parts, overrides, writer)`](../Runtime/Graphics/Materials.lua#L644)
 - [`ui:BindTokens(host, keys, write)`](../Runtime/Styles/Tokens.lua#L45)
 - [`ui:CancelUpdate(key)`](../Runtime/Layout/Responsive.lua#L174)
-- [`ui:ClearFocus()`](../Runtime/Core/Core.lua#L124)
+- [`ui:ClearFocus()`](../Runtime/Core/Core.lua#L137)
 - [`ui:ClearMaterials(host)`](../Runtime/Graphics/Materials.lua#L543)
 - [`ui:ClearUpdates()`](../Runtime/Layout/Responsive.lua#L188)
 - [`ui:CloseMenu()`](../Runtime/Widgets/Menu.lua#L193)
 - [`ui:CloseMenuFor(anchor)`](../Runtime/Widgets/Menu.lua#L194)
-- [`ui:Color(region, color)`](../Runtime/Core/Core.lua#L114)
+- [`ui:Color(region, color)`](../Runtime/Core/Core.lua#L127)
 - [`ui:CreateTimerSet()`](../Runtime/Widgets/Timers.lua#L324)
 - [`ui:FlushLayouts()`](../Runtime/Layout/Responsive.lua#L395)
 - [`ui:FlushUpdates()`](../Runtime/Layout/Responsive.lua#L228)
@@ -234,7 +234,7 @@ Select a signature to open its definition. Use `node tools/agent.mts component B
 - [`ui:GetElementValue(id, slot, key, fallback, businessKey, variant)`](../Runtime/Styles/Elements.lua#L1021)
 - [`ui:GetFontSize(value)`](../Runtime/Core/Core.lua#L68)
 - [`ui:GetLineHeight(value)`](../Runtime/Core/Core.lua#L74)
-- [`ui:GetMaskPath(r)`](../Runtime/Widgets/Components.lua#L2690)
+- [`ui:GetMaskPath(r)`](../Runtime/Widgets/Components.lua#L2740)
 - [`ui:GetMaterial(host, slot)`](../Runtime/Graphics/Materials.lua#L678)
 - [`ui:GetMenu()`](../Runtime/Widgets/Menu.lua#L195)
 - [`ui:GetMenuAnchor()`](../Runtime/Widgets/Menu.lua#L196)
@@ -244,13 +244,13 @@ Select a signature to open its definition. Use `node tools/agent.mts component B
 - [`ui:GetStyleStats()`](../Runtime/Styles/Elements.lua#L210)
 - [`ui:GetThemeField(key)`](../Runtime/Styles/Theme.lua#L296)
 - [`ui:GetToken(key)`](../Runtime/Core/Core.lua#L66)
-- [`ui:Hex(color)`](../Runtime/Core/Core.lua#L120)
-- [`ui:Hide()`](../Runtime/Core/Core.lua#L130)
+- [`ui:Hex(color)`](../Runtime/Core/Core.lua#L133)
+- [`ui:Hide()`](../Runtime/Core/Core.lua#L143)
 - [`ui:IsHiding()`](../Runtime/Core/Core.lua#L103)
 - [`ui:IsMenuHovered(anchor)`](../Runtime/Widgets/Menu.lua#L198)
 - [`ui:IsMenuOpen(anchor)`](../Runtime/Widgets/Menu.lua#L197)
 - [`ui:IsReducedMotion()`](../Runtime/Core/Core.lua#L99)
-- [`ui:LeaveRow(row)`](../Runtime/Core/Core.lua#L158)
+- [`ui:LeaveRow(row)`](../Runtime/Core/Core.lua#L171)
 - [`ui:OpenMenu(anchor, items, onPick, options)`](../Runtime/Widgets/Menu.lua#L147)
 - [`ui:QueueUpdate(key, writer, a, b, c)`](../Runtime/Layout/Responsive.lua#L156)
 - [`ui:RefreshFontRules()`](../Runtime/Styles/Styles.lua#L1504)
@@ -258,26 +258,26 @@ Select a signature to open its definition. Use `node tools/agent.mts component B
 - [`ui:RegisterComponent(name, build)`](../Runtime/Widgets/Widgets.lua#L20)
 - [`ui:ReleaseGlows(host)`](../Runtime/Graphics/Glow.lua#L741)
 - [`ui:ReleaseNativeControls()`](../Runtime/Widgets/Native.lua#L379)
-- [`ui:ReleaseRow(row)`](../Runtime/Core/Core.lua#L154)
+- [`ui:ReleaseRow(row)`](../Runtime/Core/Core.lua#L167)
 - [`ui:ResetColors()`](../Runtime/Styles/Theme.lua#L551)
 - [`ui:ResetTokens()`](../Runtime/Styles/Tokens.lua#L309)
 - [`ui:ResolveElementValue(id, slot, key, fallback, businessKey, variant)`](../Runtime/Styles/Elements.lua#L1022)
 - [`ui:ResolveListElementHeight(list, key, fallback, row, index)`](../Runtime/Styles/Elements.lua#L731)
 - [`ui:ResolveValue(value)`](../Runtime/Core/Core.lua#L67)
-- [`ui:Resume()`](../Runtime/Core/Core.lua#L141)
-- [`ui:RoundIcon(icon, texture)`](../Runtime/Widgets/Components.lua#L2694)
+- [`ui:Resume()`](../Runtime/Core/Core.lua#L154)
+- [`ui:RoundIcon(icon, texture)`](../Runtime/Widgets/Components.lua#L2744)
 - [`ui:SetColors(changes)`](../Runtime/Styles/Theme.lua#L550)
 - [`ui:SetFont(path, scale)`](../Runtime/Core/Core.lua#L82)
-- [`ui:SetGameAtlas(icon, name, fallback)`](../Runtime/Widgets/Components.lua#L2726)
-- [`ui:SetGameTexture(icon, file, left, right, top, bottom)`](../Runtime/Widgets/Components.lua#L2721)
-- [`ui:SetIconState(icon, selected, hovered)`](../Runtime/Widgets/Components.lua#L2743)
+- [`ui:SetGameAtlas(icon, name, fallback)`](../Runtime/Widgets/Components.lua#L2776)
+- [`ui:SetGameTexture(icon, file, left, right, top, bottom)`](../Runtime/Widgets/Components.lua#L2771)
+- [`ui:SetIconState(icon, selected, hovered)`](../Runtime/Widgets/Components.lua#L2793)
 - [`ui:SetMaterial(host, slot, source, state)`](../Runtime/Graphics/Materials.lua#L670)
 - [`ui:SetMaterialState(host, state)`](../Runtime/Graphics/Materials.lua#L536)
 - [`ui:SetMaterials(patch)`](../Runtime/Graphics/Materials.lua#L563)
 - [`ui:SetSprite(texture, name, force)`](../Runtime/Graphics/Atlas.lua#L71)
-- [`ui:SetText(region, value)`](../Runtime/Core/Core.lua#L107)
+- [`ui:SetText(region, value)`](../Runtime/Core/Core.lua#L108)
 - [`ui:SetTokens(patch)`](../Runtime/Styles/Tokens.lua#L238)
-- [`ui:SetWindow(frame)`](../Runtime/Core/Core.lua#L148)
+- [`ui:SetWindow(frame)`](../Runtime/Core/Core.lua#L161)
 - [`ui:UnbindColor(target)`](../Runtime/Styles/Theme.lua#L439)
 - [`ui:UnbindMaterials(host)`](../Runtime/Graphics/Materials.lua#L550)
 - [`ui:UnbindTokens(host)`](../Runtime/Styles/Tokens.lua#L59)
@@ -310,20 +310,20 @@ Select a signature to open its definition. Use `node tools/agent.mts component B
 
 ## 客户端 · Client Gate
 
-- [`ui.Client:Animation(group, kind, target)`](../Runtime/Core/ClientGate.lua#L74)
-- [`ui.Client:AtlasInfo(name)`](../Runtime/Core/ClientGate.lua#L141)
+- [`ui.Client:Animation(group, kind, target)`](../Runtime/Core/ClientGate.lua#L138)
+- [`ui.Client:AtlasInfo(name)`](../Runtime/Core/ClientGate.lua#L205)
 - [`ui.Client:ConfirmLabels()`](../Runtime/Core/ClientGate.lua#L33)
-- [`ui.Client:Cursor()`](../Runtime/Core/ClientGate.lua#L124)
-- [`ui.Client:Desaturate(icon, value)`](../Runtime/Core/ClientGate.lua#L150)
-- [`ui.Client:Desaturated(icon)`](../Runtime/Core/ClientGate.lua#L147)
-- [`ui.Client:Has(capability, target)`](../Runtime/Core/ClientGate.lua#L37)
-- [`ui.Client:MouseDown(button)`](../Runtime/Core/ClientGate.lua#L128)
-- [`ui.Client:Now()`](../Runtime/Core/ClientGate.lua#L136)
-- [`ui.Client:ProbeTextureAlpha(texture)`](../Runtime/Core/ClientGate.lua#L120)
-- [`ui.Client:ProfileClock()`](../Runtime/Core/ClientGate.lua#L140)
-- [`ui.Client:Rate(plan, group, rate)`](../Runtime/Core/ClientGate.lua#L105)
-- [`ui.Client:RunTrack(region, slot, plan, configure, ...)`](../Runtime/Core/ClientGate.lua#L112)
-- [`ui.Client:ScreenSize()`](../Runtime/Core/ClientGate.lua#L132)
-- [`ui.Client:Slice(texture, cut, top, right, bottom)`](../Runtime/Core/ClientGate.lua#L64)
-- [`ui.Client:Track(region, slot, first, second, third)`](../Runtime/Core/ClientGate.lua#L93)
-- [`ui.Client:Unsnap(texture)`](../Runtime/Core/ClientGate.lua#L69)
+- [`ui.Client:Cursor()`](../Runtime/Core/ClientGate.lua#L188)
+- [`ui.Client:Desaturate(icon, value)`](../Runtime/Core/ClientGate.lua#L214)
+- [`ui.Client:Desaturated(icon)`](../Runtime/Core/ClientGate.lua#L211)
+- [`ui.Client:Has(capability, target)`](../Runtime/Core/ClientGate.lua#L101)
+- [`ui.Client:MouseDown(button)`](../Runtime/Core/ClientGate.lua#L192)
+- [`ui.Client:Now()`](../Runtime/Core/ClientGate.lua#L200)
+- [`ui.Client:ProbeTextureAlpha(texture)`](../Runtime/Core/ClientGate.lua#L184)
+- [`ui.Client:ProfileClock()`](../Runtime/Core/ClientGate.lua#L204)
+- [`ui.Client:Rate(plan, group, rate)`](../Runtime/Core/ClientGate.lua#L169)
+- [`ui.Client:RunTrack(region, slot, plan, configure, ...)`](../Runtime/Core/ClientGate.lua#L176)
+- [`ui.Client:ScreenSize()`](../Runtime/Core/ClientGate.lua#L196)
+- [`ui.Client:Slice(texture, cut, top, right, bottom)`](../Runtime/Core/ClientGate.lua#L128)
+- [`ui.Client:Track(region, slot, first, second, third)`](../Runtime/Core/ClientGate.lua#L157)
+- [`ui.Client:Unsnap(texture)`](../Runtime/Core/ClientGate.lua#L133)

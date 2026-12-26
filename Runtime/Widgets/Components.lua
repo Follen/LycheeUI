@@ -3,6 +3,41 @@ local Library=private.LycheeUILoad
 if not Library then return end
 local SolidColor,VertexColor=Library._SolidColor,Library._VertexColor
 local attachStyles=Library.AttachStyles
+local SetEditValue=Library._SetEditValue
+local function SyncText(box,field,text,user,notify)
+ local changed=box._lycheeChanged
+ local empty=text==""
+ if changed then
+  if text==box._lycheeText then return end
+  box._lycheeText=text
+ end
+ local toggled=box._lycheeEmpty~=empty
+ if toggled then
+  box._lycheeEmpty=empty
+  if field.placeholder then field.placeholder:SetShown(empty) end
+ end
+ if changed then changed(field,text,user,notify,toggled) end
+end
+local function EditFocus(box)
+ local field=box._lycheeEdit
+ if field then field:SetFocused(true) end
+end
+local function EditBlur(box)
+ local field=box._lycheeEdit
+ if field then field:SetFocused(false) end
+end
+local function EditEnter(box)
+ local field=box._lycheeEdit
+ if field and not box:HasFocus() then field:SetFocused(false,true) end
+end
+local function EditLeave(box)
+ if not box:HasFocus() then EditBlur(box) end
+end
+local function EditEscape(box) box:ClearFocus() end
+local function EditHide(box)
+ box:ClearFocus()
+ EditBlur(box)
+end
 function Library.CreateComponents(UI,C)
 local T,client=UI._tokens,UI.Client
 C=C or {}
@@ -1042,23 +1077,46 @@ local function Field(parent,width,height,search,variant,deferStyle)
  return shell
 end
 function C.Field(parent,width,height,search,variant) return Field(parent,width,height,search,variant,false) end
+function C._ObserveEdit(field,changed)
+ local box=field._editBox
+ local text=box:GetText() or ""
+ -- A multiline input with only a placeholder need not retain the full text.
+ box._lycheeEmpty=text==""
+ box._lycheeText=changed and text or nil
+ box._lycheeChanged=changed
+ client:_ObserveEdit(field,SyncText)
+end
 local function ReleaseEdit(self)
  if self.released then return end
  self.released=true
+ client:_ReleaseEdit(self)
  self._onQuery,self._onNumber=nil,nil
- self.box:ClearFocus()
+ self._editBox._lycheeChanged,self._editBox._lycheeText=nil,nil
+ self._editBox:ClearFocus()
  for i=#UI.inputs,1,-1 do
-  if UI.inputs[i]==self.box then table.remove(UI.inputs,i);break end
+  if UI.inputs[i]==self._editBox then table.remove(UI.inputs,i);break end
  end
  if self._lycheeElementContext then C.ReleaseElement(self) end
  local controller=self._lycheeStyleController
  if controller and controller.context==UI then controller:Release() end
  self:Hide();UI:_ReleaseColors(self)
 end
+local function EditPlaceholder(self,text)
+ if self.released then return end
+ if not self.placeholder then
+  local box,multiline=self._editBox,self.scroll~=nil
+  self.placeholder=C.Text(box,"","font14","muted",math.max(1,self:GetWidth()-T.editInset*2))
+  C.DefaultLineHeight(self.placeholder,"line20",not multiline)
+  self.placeholder:SetPoint(multiline and "TOPLEFT" or "LEFT",0,0)
+  self.placeholder:SetWordWrap(multiline)
+  if not box._lycheeSync then C._ObserveEdit(self) end
+ end
+ UI:SetText(self.placeholder,text)
+ self.placeholder:SetShown(self._editBox._lycheeEmpty)
+end
 function C.Edit(parent,width,height,multiline,search,variant)
  local shell=Field(parent,width,height,search,variant,true)
  width,height=shell:GetWidth(),shell:GetHeight()
- local function Surface(focused,hovered) shell:SetFocused(focused,hovered) end
  local scroll=multiline and CreateFrame("ScrollFrame",nil,shell) or nil
  local box=CreateFrame("EditBox",nil,scroll or shell)
  C.DefaultFont(box,"font14");box:SetShadowOffset(0,0);UI:Color(box,T.text);box:SetAutoFocus(false)
@@ -1073,36 +1131,28 @@ function C.Edit(parent,width,height,multiline,search,variant)
   end)
   scroll:EnableMouseWheel(true);scroll:SetScript("OnMouseWheel",function(self,delta) self:SetVerticalScroll(math.max(0,math.min(self:GetVerticalScrollRange(),self:GetVerticalScroll()-delta*T.editScrollStep))) end)
  else box:SetPoint("TOPLEFT",T.editInset,-T.editVerticalInset);box:SetPoint("BOTTOMRIGHT",-T.editInset,T.editVerticalInset) end
- box:SetScript("OnEditFocusGained",function() Surface(true) end)
- box:SetScript("OnEditFocusLost",function() Surface(false) end)
- box:SetScript("OnEnter",function() if not box:HasFocus() then Surface(false,true) end end)
- box:SetScript("OnLeave",function() if not box:HasFocus() then Surface(false) end end)
- box:SetScript("OnEscapePressed",function(self) self:ClearFocus() end)
- box:SetScript("OnHide",function(self) self:ClearFocus();Surface(false) end)
- shell.box=box;shell.scroll=scroll
- function shell:SetPlaceholder(text)
-  if not self.placeholder then
-   self.placeholder=C.Text(box,"","font14","muted",math.max(1,self:GetWidth()-T.editInset*2));C.DefaultLineHeight(self.placeholder,"line20",not multiline);self.placeholder:SetPoint(multiline and "TOPLEFT" or "LEFT",0,0);self.placeholder:SetWordWrap(multiline==true)
-   Hook(box,"OnTextChanged",function() self.placeholder:SetShown(box:GetText()=="") end)
-  end
-  UI:SetText(self.placeholder,text);self.placeholder:SetShown(box:GetText()=="")
- end
+ box._lycheeEdit=shell
+ box:SetScript("OnEditFocusGained",EditFocus)
+ box:SetScript("OnEditFocusLost",EditBlur)
+ box:SetScript("OnEnter",EditEnter)
+ box:SetScript("OnLeave",EditLeave)
+ box:SetScript("OnEscapePressed",EditEscape)
+ box:SetScript("OnHide",EditHide)
+ shell.box,shell._editBox,shell.scroll,shell.SetValue=box,box,scroll,SetEditValue
+ shell.SetPlaceholder=EditPlaceholder
  UI.inputs[#UI.inputs+1]=box
  shell.Release=ReleaseEdit
- UI:Color(box,T.text)
-
  C.Style(shell,{recipe="edit",legacy=true,trackNative=true,slots={root=shell,surface=shell.fill,outline=shell.focus,input=box}})
  return shell
 end
-local function NumberChanged(box)
- local notify=box:GetParent()._onNumber
- if notify then notify(box:GetText()) end
+local function NumberChanged(field,text,user,notify)
+ if notify and field._onNumber then field._onNumber(text) end
 end
 function C.Number(parent,width,height,onChange)
  local shell=C.Edit(parent,width,height or "fieldHeight")
  shell.box:SetNumeric(true)
  shell._onNumber=onChange
- shell.box:SetScript("OnTextChanged",NumberChanged)
+ C._ObserveEdit(shell,NumberChanged)
  shell:SetPlaceholder("")
  return shell
 end

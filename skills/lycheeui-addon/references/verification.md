@@ -1,6 +1,6 @@
 # 验收真实插件和交付包
 
-LycheeUI 2.0.0 · Build 20104
+LycheeUI 2.0.1 · Build 20105
 
 ## 检查加载与资源
 

@@ -1,13 +1,13 @@
 # LycheeUI 样式编译与打包
 
-LycheeUI 2.0.0 · Build 20104
+LycheeUI 2.0.1 · Build 20105
 
 ## 1. 先分清输入、工具和输出
 
 `$Addon` 指向包含 TOC 的消费插件源码目录。`$Lib` 是匹配版本的完整 LycheeUI 源库。`$Out` 是源码目录之外的独立产物目录。`tools/build.mjs` 扫描消费插件，用项目内的 Lua 5.1 样式编译器生成静态数据，组装整包 ZIP。业务 Lua 仍以源码交给客户端执行。
 
 - 开发机使用 Node.js 24.2+ 与 Lua 5.1。默认找 `lua`，也可用 `LUA51` 指向解释器可执行文件。不要把工具目录、Node 或桌面 Lua 发给玩家。
-- 独立运行包、嵌入包与技能包均不带编译器。需要预编译时使用对应版本源库，或将下方 `$Lib` 指向 `LycheeUI-2.0.0-sdk.zip` 解压后的 `LycheeUI-SDK`。看 `compiled` 判断静态样式数量，看 `materials.compiled` 判断材质是否已编译。
+- 独立运行包、嵌入包与技能包均不带编译器。需要预编译时使用对应版本源库，或将下方 `$Lib` 指向 `LycheeUI-2.0.1-sdk.zip` 解压后的 `LycheeUI-SDK`。看 `compiled` 判断静态样式数量，看 `materials.compiled` 判断材质是否已编译。
 - 检查选定版本的 `docs/compiler.md`、`tools/agent.mts help` 和 `tools/build.mjs`。以下命令从包含 `LycheeUI-SDK` 和 `TrailKit` 的同级目录运行。其他系统直接替换变量路径即可。
 
 ```powershell

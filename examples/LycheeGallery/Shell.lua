@@ -55,7 +55,7 @@ logo:SetTexture("Interface\\AddOns\\"..addon.."\\Media\\Logo.tga")
 logo:SetSize(60,60);at(logo,9,6)
 label(window,"Lychee UI",67,22,145,"heading")
 local title=label(window,"",238,24,600,"heading")
-local version=hint(window,"2.0.0",1030,30,55)
+local version=hint(window,L.versionString,1030,30,55)
 local close=C.IconButton(window,"dismiss",38,function() screen:Hide() end)
 at(close,1098,18)
 local pages,index={},{}

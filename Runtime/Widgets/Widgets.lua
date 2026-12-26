@@ -579,24 +579,11 @@ function factories.NumberStepper(ui,parent,options)
  f:SetValue(o.value or low)
  return f
 end
-local function SetSearch(self,value)
- if value==self.box:GetText() then return false end
- self._silent=true
- self.box:SetText(value)
- self._silent=nil
- return true
-end
-local function ClearSearch(button)
- local self=button:GetParent()
- self.box:SetText("")
-end
-local function SearchChange(box,user)
- local shell=box:GetParent()
- local text=box:GetText()
- if text==shell._query then return end
- shell._query=text
- shell.clear:SetShown(text~="")
- if not shell._silent and shell._onQuery then shell._onQuery(text,shell,user) end
+local ClearEdit=Library._ClearEdit
+local function ClearSearch(button) ClearEdit(button:GetParent()) end
+local function SearchChange(shell,text,user,notify,toggled)
+ if toggled then shell.clear:SetShown(text~="") end
+ if notify and shell._onQuery then shell._onQuery(text,shell,user) end
 end
 local function SearchWidth(self,width)
  self.placeholder:SetWidth(mathMax(1,width-self._reserve))
@@ -605,7 +592,8 @@ function factories.SearchBox(ui,parent,width,placeholder,onChange)
  local C,T=ui.C,ui._tokens
  width=Positive(ui:ResolveValue(width or "viewportWidth"))
  local f=C.Edit(parent,width,T.fieldHeight,false,true)
- f._onQuery=onChange;f._query="";f.SetValue=SetSearch
+ f._onQuery=onChange
+ C._ObserveEdit(f,SearchChange)
  f.clear=C.IconButton(f,"dismiss",T.compactHeight,ClearSearch,{iconSize=T.railIconSize})
  f.clear:SetPoint("RIGHT",-T.editInset,0);f.clear:Hide()
  f.box:ClearAllPoints()
@@ -614,7 +602,6 @@ function factories.SearchBox(ui,parent,width,placeholder,onChange)
  f:SetPlaceholder(placeholder or "")
  f._reserve=T.editInset*2+T.compactHeight
  SearchWidth(f,width);f:HookScript("OnSizeChanged",SearchWidth)
- f.box:HookScript("OnTextChanged",SearchChange)
  return f
 end
 local function SetStat(self,value)

@@ -7,7 +7,10 @@ import {join,dirname} from "node:path"
 import {execFileSync,spawnSync} from "node:child_process"
 import assert from "node:assert/strict"
 const parent=realpathSync(tmpdir()),work=mkdtempSync(join(parent,"lui-materials-"))
-const source="examples/StudioKit",results={},out="dist/visuals/emulator-20104/studio"
+const {loadVersion}=JSON.parse(readFileSync(".lock"))
+const source="examples/StudioKit",results={},out="dist/visuals/emulator-"+loadVersion+"/studio"
+const data="docs/experiments/"+loadVersion
+mkdirSync(data,{recursive:true})
 const modes=["source","dynamic","auto","static"]
 const clicks=(x,y)=>[move(x,y),wait(2),mouse("down",x,y),wait(2),mouse("up",x,y),wait(3)]
 const run=(exe,args)=>execFileSync(exe,args,{windowsHide:true,encoding:"utf8"})
@@ -86,9 +89,9 @@ try {
    const lines=run(process.env.LUA51||"lua",["docs/experiments/studio.lua",join(work,mode,"StudioKit")])
    for(const line of lines.trim().split(/\r?\n/))rows.push(mode+","+round+","+line)
   }
-  writeFileSync("docs/experiments/20104/studio.csv",rows.join("\n")+"\n")
+  writeFileSync(data+"/studio.csv",rows.join("\n")+"\n")
  }
- if(!process.argv.includes("--bench-only"))writeFileSync("docs/experiments/20104/studio.json",JSON.stringify(results,null,2)+"\n")
+ if(!process.argv.includes("--bench-only"))writeFileSync(data+"/studio.json",JSON.stringify(results,null,2)+"\n")
 }finally{
  assert.equal(dirname(realpathSync(work)),parent)
  assert.equal(realpathSync(work),work)

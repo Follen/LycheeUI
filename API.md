@@ -4,7 +4,7 @@
 
 Every context owns a [Client Gate](docs/v21.md#客户端隔离). Use `ui.Client:Has(name, target)` for optional features, and `ui.Client.interface` and `ui.Client.product` for diagnostics. `clientAPI` replaces the optional API environment for a single context. The gate never changes game globals.
 
-This document describes the LycheeUI 2.0.0 (embed priority 20104). See [all signatures and options](docs/api-index.md), [embedding](README.md), [visual rules](DESIGN.md), the [v2 factory, atlas and class reference](docs/v2.md) and the [scenario component contracts](docs/v21.md). In all examples, `LycheeUI` means a local reference to the host addon's `ns.LycheeUI`. The standalone development entry is `_G.LycheeUI2`.
+This document describes the LycheeUI 2.0.1 (embed priority 20105). See [all signatures and options](docs/api-index.md), [embedding](README.md), [visual rules](DESIGN.md), the [v2 factory, atlas and class reference](docs/v2.md) and the [scenario component contracts](docs/v21.md). In all examples, `LycheeUI` means a local reference to the host addon's `ns.LycheeUI`. The standalone development entry is `_G.LycheeUI2`.
 
 ## Call and ownership conventions
 
@@ -62,7 +62,7 @@ Each context gets its own top-level theme table. Default color arrays are shared
 | --- | --- |
 | `ctx:IsReducedMotion()` | Returns the configured setting evaluated as a boolean. |
 | `ctx:IsHiding()` | Returns true while `ctx:Hide()` is active or the configured setting is true. |
-| `ctx:SetText(region, value)` | Writes `tostring(value or "")` only when changed. |
+| `ctx:SetText(region, value)` | Writes `tostring(value or "")` only when changed. Owned EditBoxes compare against their current text and follow direct `.box:SetText` notifications. Use the field's `:SetValue` for silent fills. |
 | `ctx:SetFont(path, scale)` | Changes the context font path and optional size multiplier; reapplies recorded base font/line styles to retained component text and refreshes currently owned native leases. New and reused controls use the same policy. Does not walk global frames. Callers remeasure their application layout afterward. `ctx.fontScale` exposes the active multiplier. |
 | `ctx:Color(region, color)` | Sets FontString text color only when the color table identity changes. |
 | `ctx:Hex(color)` | Returns a cached `|cffRRGGBB` prefix for an RGB color table. |
@@ -90,7 +90,7 @@ The menu inspection methods expose the menu Frame as a public extension point. U
 
 Normal component feedback reads ownership from each bound slot's actual target, including independent declarations on a child such as a Button label and style records owned by other Contexts. Shared icon feedback, including `Glyph:SetSelected` and normal Button/List refreshes, also recognizes a public Glyph Frame, its internal Texture, and any host slot naming that target (`icon`, `glyph`, or another declared slot). A color declaration leaves undeclared alpha and grayscale feedback active. A property declared only in an interaction state uses normal feedback outside that state. Feedback calls retain the latest default value as the fallback for state exit, release, and rebinding; an unchanged effective style value remains protected from later widget actions. Frame alpha and internal Texture alpha retain their existing native layers.
 
-`LycheeUI.ResolveTheme(overrides)` returns an independent theme table with aliases and derived interaction tokens recomputed from overridden base colors. `LycheeUI.Theme` is the library default theme. `LycheeUI.media` exposes the installed media path. The semantic version is `"2.0.0"`. The internal embed priority is `20104`. This counter stays above all local preview builds, regardless of their version labels. Same or older v2 copies reuse completed definitions. A v1 copy retains its own global and does not provide v2 widgets or atlases.
+`LycheeUI.ResolveTheme(overrides)` returns an independent theme table with aliases and derived interaction tokens recomputed from overridden base colors. `LycheeUI.Theme` is the library default theme. `LycheeUI.media` exposes the installed media path. The semantic version is `"2.0.1"`. The internal embed priority is `20105`. This counter stays above all local preview builds, regardless of their version labels. Same or older v2 copies reuse completed definitions. A v1 copy retains its own global and does not provide v2 widgets or atlases.
 
 ## Components
 
@@ -138,8 +138,8 @@ Segmented values preserve an explicit `false`; positional entry values are used 
 | Factory | Return and public contract |
 | --- | --- |
 | `C.Field(parent, width, height, search, variant)` | Frame shell with `.fill`, `.focus`, optional `.inner`, `:SetFocused(focused, hovered)`, and backdrop-compatible `:SetBackdropColor(...)`/`:SetBackdropBorderColor(...)`. It does not create an EditBox. Defaults to 44 high and radius 4; `search=true` uses radius 24; `variant="modal"` uses modal field colors. |
-| `C.Edit(parent, width, height, multiline, search, variant)` | Field shell with `.box`, optional `.scroll`, and `:SetPlaceholder(text)`. Registers its EditBox in the context input list. Default font 14, no autofocus, no max-letter limit. Use `.box:HookScript(...)` to add callbacks. `SetPlaceholder` also uses hooks, so install any required first `SetScript` handler before calling it. |
-| `C.Number(parent, width, height, onChange)` | Numeric Edit shell with `.box` and an empty default placeholder. Set a label with `shell:SetPlaceholder(text)`. `onChange(text)` runs on text changes; the caller interprets empty text and numeric limits. |
+| `C.Edit(parent, width, height, multiline, search, variant)` | Owns `.box` and optional `.scroll`. Use `:SetPlaceholder(text)` and `:SetValue(text)` for a silent fill. Font 14, no autofocus or default limit. Use `.box:HookScript(...)` to observe native events. See [input timing](docs/input-events.md). |
+| `C.Number(parent, width, height, onChange)` | Numeric Edit with an empty default placeholder. Use `:SetPlaceholder(text)` for a label and `:SetValue(text)` for a silent fill. `onChange(text)` receives changed text from user edits and direct `.box:SetText(text)` writes. The caller interprets empty text and numeric limits. |
 | `C.Notice(parent, width, onClose)` | Hidden Frame with `.text`, `.close`, `.fill`, and `:SetMessage(message, actionWidth)`. Empty message hides it; nonempty message wraps and sets height. Caller reserves layout space and any action area. |
 | `C.Tooltip(parent, width)` | Initially hidden text-tooltip Frame; parent defaults to `UIParent`, width to 300. `:SetOwner(owner, anchor)` resets the lines, `:AddLine(text, r, g, b, wrap)` adds 12/16 text with wrapping enabled unless false, and `:Show()` measures and places it. `anchor="ANCHOR_TOP"` anchors above the owner; other values use the owner's bottom-right. `:IsOwned(owner)` checks visible ownership; `:LeaveOwner(owner)` hides a matching tooltip. The caller connects owner enter/leave events. `.lines` contains reusable FontStrings. |
 | `C.Modal(parent, width, height, title, onClose)` | Initially hidden Frame with `.title`, `.close`, `.content`, `.scrim`. Defaults to context parent, 480×300; close button or scrim calls `onClose(frame)` when provided, otherwise hides the frame. The scrim covers the supplied `parent`. Caller owns modal content and final close lifecycle. |

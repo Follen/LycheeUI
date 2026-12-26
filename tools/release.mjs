@@ -1,5 +1,5 @@
-import { execFileSync } from 'node:child_process'
-import { readFileSync, writeFileSync, renameSync, rmSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { existsSync, readFileSync, writeFileSync, renameSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { parseRelease } from './release-options.mjs'
 import { library } from './compile.mjs'
@@ -27,6 +27,14 @@ function freeze() {
     throw Error('A tagged runtime needs a new version and a higher load priority before freezing')
   }
   if (values.tag && values.tag !== 'v' + version) throw Error('Tag does not match runtime version ' + version)
+  if (lock.tag && existsSync(join(library, '.git'))) {
+    const ref = spawnSync('git', ['rev-parse', '--verify', 'refs/tags/' + lock.tag + '^{commit}'],
+      {cwd:library,encoding:'utf8',windowsHide:true})
+    // An extracted SDK or shallow checkout need not contain the previous tag.
+    lock.baseCommit = ref.status === 0 ? ref.stdout.trim() : null
+    lock.baseTag = lock.tag
+  }
+  lock.frozenOn = new Date().toLocaleDateString('sv-SE')
   lock.tag = values.tag ?? null
   lock.version = version
   lock.loadVersion = build

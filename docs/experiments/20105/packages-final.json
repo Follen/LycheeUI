@@ -1,0 +1,204 @@
+{
+  "version": "2.0.1",
+  "loadVersion": 20105,
+  "packages": {
+    "standalone": {
+      "file": "LycheeUI-2.0.1.zip",
+      "sha256": "37fe2a7ad9881becba990c755d0c39dd246da9a20ec4178afc831a5b002f08d4",
+      "runtimeFiles": 68,
+      "inputEvents": [
+        "sync",
+        "later",
+        "none",
+        "set",
+        "both"
+      ]
+    },
+    "embed": {
+      "file": "LycheeUI-2.0.1-embed.zip",
+      "sha256": "a500b1fd016e28e9812499b9fa8a0657654a54cda2f55362b57b1a4e49924238",
+      "runtimeFiles": 68,
+      "inputEvents": [
+        "sync",
+        "later",
+        "none",
+        "set",
+        "both"
+      ]
+    },
+    "static": {
+      "file": "LycheeDemo.zip",
+      "sha256": "73868c712a8a8164fb6a0aff03aa8d5b50eb04d66724bccc86339d4da239d2f3",
+      "runtimeFiles": 68,
+      "inputEvents": [
+        "sync",
+        "later",
+        "none",
+        "set",
+        "both"
+      ]
+    },
+    "dynamic": {
+      "file": "demo-dev.zip",
+      "sha256": "e8574e2bc513c529ae9c133982b9faccf1f9b1ac497d165565ec32b293d81b98",
+      "runtimeFiles": 68,
+      "inputEvents": [
+        "sync",
+        "later",
+        "none",
+        "set",
+        "both"
+      ]
+    },
+    "gallery": {
+      "file": "LycheeGallery.zip",
+      "sha256": "ad806c70ede14730f81f72c94bca8ff33380f1bbde1188fbd0c97a834599e7e9",
+      "runtimeFiles": 68
+    },
+    "studio": {
+      "file": "StudioKit.zip",
+      "sha256": "714f8cf575d2d4d0583e8133fe3b78849618b011586baa7be5303dbab9726afc",
+      "runtimeFiles": 68
+    }
+  },
+  "upgrades": [
+    20000,
+    20001,
+    20100,
+    20101,
+    20102,
+    20103,
+    20104
+  ],
+  "clients": [
+    {
+      "product": "retail",
+      "interface": 120107,
+      "snapshot": "1b7e7107d1f403ecbffa334516e711861f8eb15e",
+      "manifest": "LycheeUI/LycheeUI.toc",
+      "files": 31,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 153
+    },
+    {
+      "product": "retail",
+      "interface": 120105,
+      "snapshot": "1b7e7107d1f403ecbffa334516e711861f8eb15e",
+      "manifest": "LycheeUI/LycheeUI.toc",
+      "files": 31,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 153
+    },
+    {
+      "product": "retail",
+      "interface": 120100,
+      "snapshot": "1b7e7107d1f403ecbffa334516e711861f8eb15e",
+      "manifest": "LycheeUI/LycheeUI.toc",
+      "files": 31,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 153
+    },
+    {
+      "product": "forever",
+      "interface": 16001,
+      "snapshot": "2b3f09328bec9bc7ccc08aa3a15090d0307d86ac",
+      "manifest": "LycheeUI/LycheeUI.toc",
+      "files": 31,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 153
+    },
+    {
+      "product": "classic",
+      "interface": 50504,
+      "snapshot": "ed79d945e8ae1d939ff3823170436f665a317092",
+      "manifest": "LycheeUI/LycheeUI.toc",
+      "files": 31,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 153
+    },
+    {
+      "product": "classic-era",
+      "interface": 11509,
+      "snapshot": "7ad9be457306c17e91c6a4dac64a4c118342c41d",
+      "manifest": "LycheeUI/LycheeUI.toc",
+      "files": 31,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 153
+    },
+    {
+      "product": "anniversary",
+      "interface": 20506,
+      "snapshot": "2e34082919ba93651ecc0ff0e485c4b51b924307",
+      "manifest": "LycheeUI/LycheeUI.toc",
+      "files": 31,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 153
+    },
+    {
+      "product": "titan",
+      "interface": 38002,
+      "snapshot": "921149ecd55f8bf93e090e93d548772b0ba1783f",
+      "manifest": "LycheeUI/LycheeUI.toc",
+      "files": 31,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 153
+    }
+  ],
+  "consumers": [
+    {
+      "product": "retail",
+      "interface": 120107,
+      "snapshot": "1b7e7107d1f403ecbffa334516e711861f8eb15e",
+      "manifest": "LycheeDemo/LycheeDemo.toc",
+      "files": 34,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 153
+    },
+    {
+      "product": "retail",
+      "interface": 120107,
+      "snapshot": "1b7e7107d1f403ecbffa334516e711861f8eb15e",
+      "manifest": "LycheeDemo/LycheeDemo.toc",
+      "files": 33,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 153
+    },
+    {
+      "product": "retail",
+      "interface": 120107,
+      "snapshot": "1b7e7107d1f403ecbffa334516e711861f8eb15e",
+      "manifest": "LycheeGallery/LycheeGallery.toc",
+      "files": 45,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 168
+    },
+    {
+      "product": "retail",
+      "interface": 120107,
+      "snapshot": "1b7e7107d1f403ecbffa334516e711861f8eb15e",
+      "manifest": "StudioKit/StudioKit.toc",
+      "files": 33,
+      "issues": 0,
+      "diagnostics": [],
+      "unresolved": 153
+    }
+  ],
+  "sameRender": {
+    "ready": "6fc4c071f4b1fb617efd1bbae33b6ff6f42f060ea645a73207af91cd915bfba5",
+    "selected": "26a449a5440ef7b432f076f293a7549a402ec4e23963a7f913498ca6ce673e66",
+    "blue": "13c1860f2bdafe0c99191748e3d63c3a4744c80c56faf5787003851c984f4541",
+    "compact": "9aa012ccde6b4fd8c6723d3fd53c137cd744aee4658d13e8f8e459285f1be592"
+  },
+  "gallery": "cb475219e33312afaf265cb993598fa533e42f3494e67f0eb23cbaf167ac5611"
+}

@@ -1,8 +1,9 @@
 import {stage,session,wait} from "../../tools/emulator.mjs"
 import {join} from "node:path"
-import {readFileSync,writeFileSync} from "node:fs"
+import {mkdirSync,readFileSync,writeFileSync} from "node:fs"
 import assert from "node:assert/strict"
-const prefix="dist/visuals/emulator-20104/materials/"
+const {loadVersion}=JSON.parse(readFileSync(".lock"))
+const prefix="dist/visuals/emulator-"+loadVersion+"/materials/"
 const record={}
 const images={rail:"rails",arc:"arcs",mask:"mask-50",border:"borders",glow:"glow",shadow:"shadow-16",
  orbit:"glow-loop",ant:"glow-ant",pixel:"glow-pixel",wheel:"color-wheel",controls:"color-controls"}
@@ -78,5 +79,6 @@ stage("examples/LycheeGallery",addon=>{
    }
    s.status()
  })
- writeFileSync("docs/experiments/20104/skin-coverage.json",JSON.stringify(record,null,2)+"\n")
+ mkdirSync("docs/experiments/"+loadVersion,{recursive:true})
+ writeFileSync("docs/experiments/"+loadVersion+"/skin-coverage.json",JSON.stringify(record,null,2)+"\n")
 })

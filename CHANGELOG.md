@@ -1,5 +1,11 @@
 # LycheeUI 变更记录
 
+## 2.0.1（2026-12-27）
+
+- 输入框在程序写入后立即同步实际文本、占位文字和清空按钮。原生事件同步、延迟、重复或缺失时，搜索回填都保持静默，点击清空只通知一次。数字框、表单校验、取色盘和内置搜索沿用同一套机制。
+- 内部加载序号为 `20105`。只接管库创建且需要同步的输入框，借用的原生输入框保留原有行为。无轮询和计时器。详见[接入与实测](docs/input-events.md)。
+- Programmatic fills update LycheeUI fields immediately without triggering a search. User edits and clear actions notify once per change, even with delayed or missing native events. The patch adds no polling.
+
 ## 2.0.0（2026-12-26）
 
 [下载 v2.0.0](https://github.com/Follen/LycheeUI/releases/tag/v2.0.0) · [从 1.x 迁移](docs/v2.md#1-从-1x-迁移) · [English guide](README.en.md)

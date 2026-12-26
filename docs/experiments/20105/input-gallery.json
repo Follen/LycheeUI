@@ -1,0 +1,32 @@
+{
+  "version": "2.0.1",
+  "loadVersion": 20105,
+  "baseline": 20104,
+  "compared": 204,
+  "unchanged": 0,
+  "versionOnly": 204,
+  "other": {},
+  "series": {
+    "zhCN": {
+      "checked": 68,
+      "changes": {
+        "55px 7x11+1110+78": 67,
+        "55px 7x11+1136+96": 1
+      }
+    },
+    "enUS": {
+      "checked": 68,
+      "changes": {
+        "74px 8x13+1388+97": 67,
+        "74px 8x13+1421+120": 1
+      }
+    },
+    "small": {
+      "checked": 68,
+      "changes": {
+        "43px 6x8+888+62": 67,
+        "43px 6x8+909+76": 1
+      }
+    }
+  }
+}

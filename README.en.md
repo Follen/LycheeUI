@@ -1,10 +1,12 @@
-# LycheeUI 2.0.0
+# LycheeUI 2.0.1
 
 [简体中文](README.md) · **English**　　[Downloads](#downloads) · [Addon developers](#addon-developers) · [Agents](#agents) · [Compiler](docs/compiler.md) · [API index](docs/api-index.md) · [MIT License](LICENSE)
 
 Build World of Warcraft addons with native Lua controls. Give a single button or an entire dashboard the same colors, spacing, radii and interaction states. Each addon keeps its own theme, artwork and data.
 
-**[Download the interactive gallery](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeGallery.zip)**, extract it into the target client's `Interface/AddOns/` folder and enter `/lycheegallery charts` in game. The gallery includes the runtime and 14 pages of working controls.
+**2.0.1 fixes input synchronization across clients.** Restore a search with `search:SetValue(text)` to update the placeholder and clear button immediately without filtering. Typing and clicking Clear each send one notification per change. See the [upgrade notes and measurements](docs/input-events.md).
+
+**[Download the interactive gallery](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeGallery.zip)**, extract it into the target client's `Interface/AddOns/` folder and enter `/lycheegallery charts` in game. The gallery includes the runtime and 14 pages of working controls.
 
 ![LycheeGallery showing a progress ring, forecast bars, columns and intervals](docs/screenshots/enUS-charts.png)
 
@@ -19,17 +21,17 @@ Build World of Warcraft addons with native Lua controls. Give a single button or
 
 ## Downloads
 
-**[Download all five packages with the MIT License](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0-bundle.zip)**. Extract the bundle, then pick the ZIP you need from the table below. Use the enclosed `SHA256SUMS.txt` to verify the files. Keep the tools in your development directory. Install only addon folders in the game.
+**[Download all five packages with the MIT License](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeUI-2.0.1-bundle.zip)**. Extract the bundle, then pick the ZIP you need from the table below. Use the enclosed `SHA256SUMS.txt` to verify the files. Keep the tools in your development directory. Install only addon folders in the game.
 
-The individual links below preserve the [original 2.0.0 release](https://github.com/Follen/LycheeUI/releases/tag/v2.0.0) and its [original checksums](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/SHA256SUMS.txt). When redistributing those files, include [LICENSE](LICENSE).
+Find the [checksums](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/SHA256SUMS.txt) on the [2.0.1 release page](https://github.com/Follen/LycheeUI/releases/tag/v2.0.1). Keep [LICENSE](LICENSE) when redistributing.
 
 | Goal | Download | Destination |
 | --- | --- | --- |
-| Try the controls | [LycheeGallery.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeGallery.zip) | `Interface/AddOns/LycheeGallery/` |
-| Bundle the library with your addon | [LycheeUI-2.0.0-embed.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0-embed.zip) | `MyAddon/Libs/LycheeUI/` |
-| Share one standalone dependency | [LycheeUI-2.0.0.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0.zip) | `Interface/AddOns/LycheeUI/` |
-| Create, check or compile an addon | [LycheeUI-2.0.0-sdk.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0-sdk.zip) | `LycheeUI-SDK/` in your development directory |
-| Work with a coding agent | [lycheeui-addon-2.0.0.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/lycheeui-addon-2.0.0.zip) | Beside the SDK or in your agent's skills directory |
+| Try the controls | [LycheeGallery.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeGallery.zip) | `Interface/AddOns/LycheeGallery/` |
+| Bundle the library with your addon | [LycheeUI-2.0.1-embed.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeUI-2.0.1-embed.zip) | `MyAddon/Libs/LycheeUI/` |
+| Share one standalone dependency | [LycheeUI-2.0.1.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeUI-2.0.1.zip) | `Interface/AddOns/LycheeUI/` |
+| Create, check or compile an addon | [LycheeUI-2.0.1-sdk.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeUI-2.0.1-sdk.zip) | `LycheeUI-SDK/` in your development directory |
+| Work with a coding agent | [lycheeui-addon-2.0.1.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/lycheeui-addon-2.0.1.zip) | Beside the SDK or in your agent's skills directory |
 
 **Upgrading from 1.x?** Version 2 uses `_G.LycheeUI2` and can coexist with 1.x. Replace the entire embedded folder to keep scripts, artwork and load order together. See the [migration guide](docs/v2.md#1-从-1x-迁移).
 
@@ -66,7 +68,7 @@ For a **standalone dependency**, install the standalone archive and replace the 
 ```lua
 local addon, ns = ...
 local L = assert(ns.LycheeUI or _G.LycheeUI2)
-assert(L.version >= 20104)
+assert(L.version >= 20105)
 local ui = L:CreateContext({
     addon = addon,
     media = not ns.LycheeUI and L.media or nil,
@@ -154,7 +156,7 @@ node tools/build.mjs ../MyAddon --mode auto --strict
 
 For a content change in one fixed-height row use `list:PatchKey(key, render)`. Coalesce updates with `ui:QueueUpdate(key, fn, a, b, c)` when only the final value matters. Keep every click and log event. Avoid rebuilding controls or concatenating utility strings in per-frame callbacks.
 
-The [client gate](Runtime/Core/ClientGate.lua) probes capabilities. Version 2.0.0 uses load priority `20104` when multiple copies coexist. The TOC lists retail `120107 / 120105 / 120100`, forever `16001`, classic `50504`, classic-era `11509`, anniversary `20506` and titan `38002`.
+The [client gate](Runtime/Core/ClientGate.lua) probes capabilities. Version 2.0.1 uses load priority `20105` when multiple copies coexist. The TOC lists retail `120107 / 120105 / 120100`, forever `16001`, classic `50504`, classic-era `11509`, anniversary `20506` and titan `38002`.
 
 Eight interface snapshots passed static checks. Visual and interaction tests ran in the retail `120107` emulator. Verify combat restrictions, GPU memory and frame rate in the target game client. [Reproducible benchmarks and audit](docs/compiler-audit.md) · [Changelog](CHANGELOG.md)
 

@@ -1,8 +1,8 @@
 # Building a WoW addon with LycheeUI 2.x
 
-LycheeUI 2.0.0 · Build 20104
+LycheeUI 2.0.1 · Build 20105
 
-Use the consumer project's existing structure and language. Keep its saved variables, event handling, business rules, art and data in the addon. Open the matching LycheeUI source tree or point `lib` to `LycheeUI-SDK/` extracted from `LycheeUI-2.0.0-sdk.zip` for `API.md`, `docs/agent-guide.en.md`, examples and build tools. Check the internal build in `Runtime/Core/Core.lua`. Runtime and skill archives omit the compiler. Check `compiled` for the static style count and `materials.compiled` for the separate material compilation result.
+Use the consumer project's existing structure and language. Keep its saved variables, event handling, business rules, art and data in the addon. Open the matching LycheeUI source tree or point `lib` to `LycheeUI-SDK/` extracted from `LycheeUI-2.0.1-sdk.zip` for `API.md`, `docs/agent-guide.en.md`, examples and build tools. Check the internal build in `Runtime/Core/Core.lua`. Runtime and skill archives omit the compiler. Check `compiled` for the static style count and `materials.compiled` for the separate material compilation result.
 
 ## New addon or existing project
 
@@ -39,7 +39,7 @@ For existing addons, trace each TOC and XML include. Load the library once befor
 
 ## Check and package
 
-Use Node.js 24.2+ and Lua 5.1 for the 2.0.0 tools. Set `LUA51` to the interpreter path if needed. Players run ordinary Lua. The optional builder scans addon sources, compiles eligible style rules and writes a whole addon ZIP outside the source. Keep `Generated/Styles.lua` reserved for that output.
+Use Node.js 24.2+ and Lua 5.1 for the 2.0.1 tools. Set `LUA51` to the interpreter path if needed. Players run ordinary Lua. The optional builder scans addon sources, compiles eligible style rules and writes a whole addon ZIP outside the source. Keep `Generated/Styles.lua` reserved for that output.
 
 ```sh
 node "$lib/tools/agent.mts" component Button
@@ -75,3 +75,7 @@ ui:ResetTokens()
 Bind custom geometry via `ui:BindTokens(host,{"controlGap"},writer)` and detach via `ui:UnbindTokens(host)`. Explicit numbers stay fixed. Run `node tools/agent.mts materials VirtualList` to find the owning child, such as ListRow. A higher layer overrides the library, add-on and kind defaults. Pass nil on the same state to inherit. Consult `docs/materials.md` for masks, nine-slices, arcs and glow sheets.
 
 For compiled skins, load a literal `ns.Materials` module before the entry point and declare `{"materials":{"source":"Materials.lua","atlas":true}}` in `lycheeui.json`. Inspect via `node tools/agent.mts skin examples/StudioKit`. Mixed scripts stay dynamic. Use `exclusiveDir` only for a dedicated private folder. Compare original and generated archives, decoded bytes, hover, selection, recycling, palette changes and reset.
+
+## Input fields
+
+Use `field:SetValue(text)` for silent fills. Filter through the search callback. Clear sends one change. LycheeUI handles placeholder and clear visibility directly. Avoid polling, replaying native scripts and client-specific workarounds. Borrowed inputs keep their own text handling.

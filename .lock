@@ -2,8 +2,8 @@
   "schema": 1,
   "library": "LycheeUI",
   "status": "frozen",
-  "version": "2.0.0",
-  "note": "v2.0.0（内部加载序号 20104）。29 个 Lua 模块、嵌入清单和 38 个通用 TGA 已按 SHA-256 固定。Client Gate 隔离客户端能力，产品素材由各插件提供。",
+  "version": "2.0.1",
+  "note": "v2.0.1（内部加载序号 20105）。29 个 Lua 模块、嵌入清单和 38 个通用 TGA 已按 SHA-256 固定。Client Gate 隔离客户端能力，产品素材由各插件提供。",
   "runtimeFiles": [
     {
       "path": "Media/arcs.tga",
@@ -159,11 +159,11 @@
     },
     {
       "path": "Runtime/Core/ClientGate.lua",
-      "sha256": "287bb8f6e7e62611847e2389650980f3d62ff5fd5f5d8d7fa7f397339f532176"
+      "sha256": "fdc56673e517948fd645dd5161c38acbf4ac66a0ba19665bdf8fdd823fdfc0aa"
     },
     {
       "path": "Runtime/Core/Core.lua",
-      "sha256": "e3111c15b56094de583c40f16668ce99ea0b31b817c99e9c4c5ab78f11655033"
+      "sha256": "3a745c5e99a6366e194578b4d50d6ba2a026162b973e85b60345c7340fd1465e"
     },
     {
       "path": "Runtime/Core/Motion.lua",
@@ -171,7 +171,7 @@
     },
     {
       "path": "Runtime/Core/Publish.lua",
-      "sha256": "05c682521951a20e00f411af05a4b980694534ef077ec4a16eb8b16d5668347e"
+      "sha256": "03dfa8ad4904baeaf7c41e169747856ea31aac4eb13fc6663e4b8a8dc100a3b5"
     },
     {
       "path": "Runtime/Generated/AtlasData.lua",
@@ -235,11 +235,11 @@
     },
     {
       "path": "Runtime/Widgets/Components.lua",
-      "sha256": "f5d6167bf392d746bdf2ca76b5124f15db94ae98b948a245d5501c994d99899e"
+      "sha256": "275e438920299437a0c978f5f49d528630f50d399a527f0c87d6970b58490586"
     },
     {
       "path": "Runtime/Widgets/Feedback.lua",
-      "sha256": "4f3b8a74b40969a7aef28fa88feddefa77a277125456e1d14c218925a1d07cd8"
+      "sha256": "e8b8511b1e3b3091be1507fcc8895f1d37d0b07de7c9c16d28ce0f4a6b5501b6"
     },
     {
       "path": "Runtime/Widgets/MediaWidgets.lua",
@@ -259,7 +259,7 @@
     },
     {
       "path": "Runtime/Widgets/Settings.lua",
-      "sha256": "f1896428eeded8976fcfe57a5f10e860dc41e89a3937798557562109883841a8"
+      "sha256": "1082547cd1cd46838092737a3c991413c45c3e43712290693b7121138b3caae7"
     },
     {
       "path": "Runtime/Widgets/Timers.lua",
@@ -271,14 +271,14 @@
     },
     {
       "path": "Runtime/Widgets/Widgets.lua",
-      "sha256": "d14f138b0f884c797f0a7ddd3fd80aebff6b5d1b8ecab60c8540c272dee51331"
+      "sha256": "6dcdc99a87aae8a3059ae27b610e4e9a5dab1b662e66f5ef6dc560a434b947f7"
     },
     {
       "path": "embeds.xml",
       "sha256": "a40c21489e846ec9c2bc5378b255dff6012fe07dc14f90cf24eb42bd73fb1c4f"
     }
   ],
-  "frozenOn": "2026-12-26",
+  "frozenOn": "2026-12-27",
   "maintenance": {
     "scope": "冻结 runtimeFiles 列出的运行源码、加载清单与通用素材；公开 API 和组件行为以当前 API.md 合同为准。",
     "consumerBoundary": "产品页面、业务数据、品牌图形与轨迹、产品默认样式由消费方维护；消费方开发不得顺带修改或升级共享库。",
@@ -287,9 +287,9 @@
     "validation": "运行文件变化后执行受影响的通用合同验证，核对消费方接入；验证完成后为新版本更新实际文件清单与 SHA-256，并重新冻结。文档修改不改变运行版本；已发布标签和运行内容不原位覆盖。",
     "integrity": "同步前核对冻结清单和哈希；存在差异时定位来源，不通过重写哈希掩盖未经确认的源码变化。运行文本保持 LF。"
   },
-  "loadVersion": 20104,
+  "loadVersion": 20105,
   "repository": "https://github.com/Follen/LycheeUI",
-  "tag": "v2.0.0",
-  "baseTag": "v1.0.0",
-  "baseCommit": "f77b5b77560d60e6579e313d58ef669979ddd95b"
+  "tag": "v2.0.1",
+  "baseTag": "v2.0.0",
+  "baseCommit": "811ba491610dcd210d61fd311de6401bf6f31f39"
 }

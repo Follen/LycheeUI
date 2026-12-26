@@ -1,9 +1,10 @@
 import {stage,session,wait} from '../../tools/emulator.mjs'
-import {writeFileSync} from 'node:fs'
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 const rows=[]
-const dir='dist/visuals/emulator-20104/probes/material-slice-'
+const {loadVersion}=JSON.parse(readFileSync('.lock'))
+const dir='dist/visuals/emulator-'+loadVersion+'/probes/material-slice-'
 stage('examples/LycheeGallery',addon=>{
  for(const scale of [1,.8])session(addon,{viewport:'760x300',scale},s=>{
   s.lua(`LycheeGallery.screen:Hide()
@@ -47,4 +48,5 @@ stage('examples/LycheeGallery',addon=>{
   s.status()
  })
 })
-writeFileSync('docs/experiments/20104/material-slices.json',JSON.stringify(rows,null,2)+'\n')
+mkdirSync('docs/experiments/'+loadVersion,{recursive:true})
+writeFileSync('docs/experiments/'+loadVersion+'/material-slices.json',JSON.stringify(rows,null,2)+'\n')

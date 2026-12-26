@@ -1,8 +1,8 @@
-# 2.0.0 画面与交互验收 · Emulator gallery
+# 2.0.1 画面与交互验收 · Emulator gallery
 
-构建 20104 在 Lychee Emulator 的正式服环境运行，版本 12.1.7，构建 71586，Interface 120107，D3D11 WARP。使用[演示插件](../examples/LycheeGallery)和[输入脚本](../tools/gallery-input.mjs)创建真实插件对象。画面使用默认黑红主题，示例传入内容、尺寸、位置、语义状态、预设与可选方向。Logo 属于演示插件。切换外部场景仍保留深色窗口。
+构建 20105 在 Lychee Emulator 的正式服环境运行，版本 12.1.7，构建 71586，Interface 120107，D3D11 WARP。使用[演示插件](../examples/LycheeGallery)和[输入脚本](../tools/gallery-input.mjs)创建真实插件对象。画面使用默认黑红主题，示例传入内容、尺寸、位置、语义状态、预设与可选方向。Logo 属于演示插件。切换外部场景仍保留深色窗口。
 
-在库根目录执行下列命令，完成后打开 `dist/visuals/emulator-20104/index.html`。索引可按组件名、页面、状态和环境定位原尺寸 PNG。`coverage.json` 记录所有入口。各目录的 `frames.json` 记录每个画面的描述、组件和 SHA-256。需要已安装的 Lychee Dev Toolkit 及模拟器资源，运行时不需要这些工具。
+在库根目录执行下列命令，完成后打开 `dist/visuals/emulator-20105/index.html`。索引可按组件名、页面、状态和环境定位原尺寸 PNG。`coverage.json` 记录所有入口。各目录的 `frames.json` 记录每个画面的描述、组件和 SHA-256。需要已安装的 Lychee Dev Toolkit 及模拟器资源，运行时不需要这些工具。
 
 ```sh
 lycheedev emulate inspect --kind doctor
@@ -44,6 +44,10 @@ The public catalog contains 138 entries. 99 produce or directly affect a visible
 
 ## 复核结果 · Observations
 
+[输入框专项回放](input-events.md)记录了程序回填、延迟事件、键盘输入、清空与释放。[画廊逐像素对照](experiments/20105/input-gallery.json)按相同语言、缩放、帧和交互匹配 20104 与 20105 的 204 张原尺寸截图。变化都在右上角的版本号内，拖窗状态按实际拖动距离计算位置。保留两版的画廊目录后，用 `node docs/experiments/input-gallery.mjs` 复查。
+
+All 204 current gallery frames matched the previous build outside the version label, including the moved window. The [input replay](input-events.md) also checks state before a delayed event can arrive.
+
 | 页面 | 走过的操作和修复后的表现 |
 | --- | --- |
 | `controls` | 悬停、按住、禁用、选中再按、复选、拖窗、重开。普通按钮选中无点，导航保留短条。分段当前项使用独立选中色，修改搜索高亮不影响它。常规按钮悬停底与主底共用胶囊轮廓。 |
@@ -58,16 +62,16 @@ The public catalog contains 138 entries. 99 produce or directly affect a visible
 | `glow` | 柔光、追光、绽放各取不同时刻，停用、单次触发、重播、切换场景。对比方形、圆形、胶囊与长条。没有异形图案或白底。 |
 | `badges` | 查看柔和、实色、描边和八种色调，点击已读和恢复，调整宽度再换绑。0 可自动隐藏，超限显示 99+，条目换行后能恢复。 |
 
-本次只在模拟器中实渲染正式服环境。其他产品线只做清单和离线能力测试。游戏内战斗保护、受限值、其他插件叠加、输入法、真实 GPU 开销与帧率仍需对应客户端验证。计量结果见[本版性能报告](compiler-audit.md)。
+本次只在模拟器中实渲染正式服环境。其他产品线只做清单和离线能力测试。游戏内战斗保护、受限值、其他插件叠加、输入法、真实 GPU 开销与帧率仍需对应客户端验证。计量结果见[本版性能报告](input-events.md)。
 
 Rendered here on the retail emulator only. Other products received source and capability checks. Verify combat restrictions, restricted data, other addons, IME behavior, actual GPU use and frame time in the target game client.
 
 ## 第三方接入和换肤 · Consumer and skin tests
 
-`node docs/experiments/starter.mjs` 从空目录生成模板，在 660 × 380 的中英文环境下分别运行内嵌、独立依赖与三种构建包。[70 张截图的哈希](experiments/20104/starter.json)按语言分组逐项校验。用 `node docs/experiments/skin-coverage.mjs` 复查 [14 页的材质切换](experiments/20104/skin-coverage.json)，再用 `node docs/experiments/studio.mjs` 复核 [780 × 490 的四种材质包](experiments/20104/studio.json)。这些工具创建临时目录，在后台启动独立会话，结束后清理。实验图片在主索引同级的 `starter/`、`materials/`、`studio/`。
+`node docs/experiments/starter.mjs` 从空目录生成模板，在 660 × 380 的中英文环境下分别运行内嵌、独立依赖与三种构建包。[70 张截图的哈希](experiments/20105/starter.json)按语言分组逐项校验。用 `node docs/experiments/skin-coverage.mjs` 复查 [14 页的材质切换](experiments/20105/skin-coverage.json)，再用 `node docs/experiments/studio.mjs` 复核 [780 × 490 的四种材质包](experiments/20105/studio.json)。这些工具创建临时目录，在后台启动独立会话，结束后清理。实验图片在主索引同级的 `starter/`、`materials/`、`studio/`。
 
 The starter tests check embedded, dependency and three packaged modes in two locales. Material tests cover the gallery and a third-party consumer. Use the scripts above with the [requirements](materials.md). Test captures live in the three folders next to the gallery index.
 
-`node docs/experiments/consumer.mjs` 用 MoonWatch 回放独立开发者的接入步骤。对比源码和三种解压包的九个状态，检查切换主题、换材质、关闭重开和完整复位。查看[36 张画面的哈希与运行读值](experiments/20104/consumer.json)。
+`node docs/experiments/consumer.mjs` 用 MoonWatch 回放独立开发者的接入步骤。对比源码和三种解压包的九个状态，检查切换主题、换材质、关闭重开和完整复位。查看[36 张画面的哈希与运行读值](experiments/20105/consumer.json)。
 
 The MoonWatch replay compares the original addon and all three packaged modes. Every reset must restore the original pixels and token values. See the [independent consumer report](compiler-audit.md).

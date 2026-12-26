@@ -64,6 +64,6 @@ function Context:__index(name)
  if load then load(self);return rawget(self,name) end
 end
 Library.version=private.LycheeUILoadVersion
-Library.versionString="2.0.0"
+Library.versionString="2.0.1"
 private.LycheeWidgetTools=nil
 private.LycheeUILoad,private.LycheeUILoadVersion=nil,nil

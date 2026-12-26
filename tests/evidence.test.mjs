@@ -8,17 +8,20 @@ import {hash} from '../tools/delivery.mjs'
 const read=path=>readFileSync(path,'utf8')
 const {version,loadVersion}=JSON.parse(read('.lock'))
 const report=read('docs/compiler-audit.md')
-const data=name=>JSON.parse(read('docs/experiments/'+loadVersion+'/'+name+'.json'))
+const data=(name,build=loadVersion)=>JSON.parse(read('docs/experiments/'+build+'/'+name+'.json'))
 const modes=['source','dynamic','auto','static']
 function median(values) {
   assert.ok(values.length>0 && values.length%2===1 && values.every(Number.isFinite))
   return values.sort((a,b)=>a-b)[values.length>>1]
 }
 
-test('compiler report matches its paired raw samples, build identity and emitted artifacts',()=>{
-  const old=data('compiler-stress-reference'),now=data('compiler-stress')
-  assert.equal(now.loadVersion,loadVersion)
-  assert.equal(now.version,version)
+test('the archived 20103–20104 compiler comparison still matches its source and emitted artifacts',()=>{
+  // This report predates the input patch. Never relabel a prior benchmark
+  // with the current runtime version. A compiler change still requires a rerun.
+  const old=data('compiler-stress-reference',20104),now=data('compiler-stress',20104)
+  assert.equal(now.loadVersion,20104)
+  assert.equal(now.version,'2.0.0')
+  assert.ok(report.includes(now.version+' · Build '+now.loadVersion))
   assert.equal(now.compilerSha256,hash(readFileSync('tools/compile.mjs')))
   assert.equal(now.sourceSha256,old.sourceSha256)
   assert.equal(now.rounds,old.rounds)
@@ -79,16 +82,16 @@ test('consumer, starter and studio captures agree with reported resets and resou
     assert.deepEqual(frames,starter[locale+'-source'])
     assert.equal(frames.initial,frames.reset)
   }
-  const replay=data('gallery-recheck')
-  assert.equal(replay.build,loadVersion)
-  assert.equal(replay.version,version)
+  const replay=data('gallery-recheck',20104)
+  assert.equal(replay.build,20104)
+  assert.equal(replay.version,'2.0.0')
   assert.equal(replay.compared,replay.same+Object.keys(replay.changed).length)
   assert.equal(replay.compared,Object.values(replay.series).reduce((n,row)=>n+row.checked,0))
   for (const [name,frame] of Object.entries(replay.changed)) {
     assert.match(name,/^(zhCN|enUS|small)\/settings(-\w+)?\.png$/)
     assert.ok(frame.differentPixels>0)
   }
-  const key=replay.keyRecorder[loadVersion]
+  const key=replay.keyRecorder[replay.build]
   assert.equal(key.composite,key.fresh)
   assert.ok(key.initialMatchesGallery && key.reset)
   assert.equal(replay.resetPixels.length,9)

@@ -1,8 +1,8 @@
 # LycheeUI 2.0.0 · 构建 20103 实测
 
-> 本页保留 20102 与 20103 的历史对照。当前 20104 的编译器、实际接入和 CPU、内存复测见[本版验收](compiler-audit.md)。脚本默认输出已转到 20104，复现历史数据请使用原快照。
+> 本页保留 20102 与 20103 的历史对照。20104 的记录见[编译器验收](compiler-audit.md)，20105 见[输入框复测](input-events.md)。复现历史数据请使用原快照。
 >
-> This page preserves the 20102 to 20103 comparison. See the [current report](compiler-audit.md) for build 20104.
+> This page preserves the 20102 to 20103 comparison. See the [compiler report](compiler-audit.md) for build 20104 and [input measurements](input-events.md) for build 20105.
 
 **混合界面跑完 10,800 帧，模拟器进程 CPU 从 3093.75 降到 2265.63 ms，变化 -26.8%。** 整体仍占对照的 73.2%，未达到 1% 的目标。重复选中原行约快 115 倍，切换选中行的速度约为原来的 4.7 倍。这两个操作的工作量不同。
 

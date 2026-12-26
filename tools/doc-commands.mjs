@@ -15,7 +15,7 @@ const options={
   'tools/build.mjs': ['mode','out','strict'],
   'tools/release.mjs': [],
   'tools/check-docs.mjs': ['write','run'],
-  'tools/verify-release.mjs': ['clients','emulator'],
+  'tools/verify-release.mjs': ['clients','emulator','bundle'],
   [starter]: ['library','standalone','interface','help'],
 }
 const strings=new Set(['addon','target','out','mode','library','interface'])

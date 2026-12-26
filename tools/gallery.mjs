@@ -14,7 +14,7 @@ const [which="all",run="all",...only]=process.argv.slice(2)
 assert(["all","screens","input"].includes(run))
 const plan=which==="all"?Object.keys(layouts):[which]
 const catalog=JSON.parse(execFileSync(process.execPath,["tools/agent.mts","components"],{cwd:root,encoding:"utf8",windowsHide:true}))
-const out=join(root,"dist","visuals","emulator-20104")
+const out=join(root,"dist","visuals","emulator-"+JSON.parse(readFileSync(join(root,".lock"))).loadVersion)
 const quick=process.env.LYCHEE_GALLERY_OUT||out
 function replay(addon,name){
  const spec=layouts[name]

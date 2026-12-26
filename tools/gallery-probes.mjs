@@ -18,5 +18,5 @@ stage("examples/LycheeGallery",addon=>session(addon,{viewport:"1140x570"},s=>{
  s.lua(code)
  s.actions(wait(4))
  s.status()
- s.capture("dist/visuals/emulator-20104/probes/rings.png")
+ s.capture("dist/visuals/emulator-"+Number(s.lua("return LycheeUI2.version"))+"/probes/rings.png")
 }))

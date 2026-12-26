@@ -1,6 +1,6 @@
 local addon, ns = ...
 local LycheeUI = assert(ns.LycheeUI)
-assert(LycheeUI.version >= 20104)
+assert(LycheeUI.version >= 20105)
 local window = CreateFrame("Frame", nil, UIParent)
 window:SetSize(380, 240)
 window:SetPoint("CENTER")

@@ -5,19 +5,47 @@ import { dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { parseArgs } from 'node:util'
 import assert from 'node:assert/strict'
-import { clientTargets } from './delivery.mjs'
+import { clientTargets, hash } from './delivery.mjs'
+import { saveZip, zip } from './package.mjs'
 import { root, session, lychee, wait, move, mouse } from './emulator.mjs'
 
-const { values } = parseArgs({ options: { clients: { type: 'boolean' }, emulator: { type: 'boolean' } } })
+const { values } = parseArgs({ options: { clients: { type: 'boolean' }, emulator: { type: 'boolean' }, bundle: { type: 'boolean' } } })
 const dist = join(root, 'dist')
 const lock = JSON.parse(readFileSync(join(root, '.lock')))
 const name = 'LycheeUI-' + lock.version
+const probes = 'dist/visuals/emulator-' + lock.loadVersion + '/probes/'
 const execute = (app, args) => execFileSync(app, args, { cwd: root, encoding: 'utf8', windowsHide: true }).trim()
 const lua = (...args) => execute(process.env.LUA51 || 'lua', args)
 const sha = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 const report = { version: lock.version, loadVersion: lock.loadVersion, packages: {}, upgrades: [] }
 const temp = realpathSync(tmpdir())
 const work = mkdtempSync(join(temp, 'lychee-release-'))
+
+// Bundle exactly the five checked downloads. Each checksum list covers the
+// other files in its own directory, so it also works after offline extraction.
+function bundle() {
+  const packages = [name+'.zip',name+'-embed.zip',name+'-sdk.zip',
+    'lycheeui-addon-'+lock.version+'.zip','LycheeGallery.zip']
+  const downloads = new Map(packages.sort().map(file=>[file,readFileSync(join(dist,file))]))
+  downloads.set('LICENSE', readFileSync(join(root,'LICENSE')))
+  const sums = files => Buffer.from([...files].map(([file,bytes])=>hash(bytes)+'  '+file+'\n').join(''))
+  const content = new Map(downloads)
+  content.set('SHA256SUMS.txt',sums(content))
+  const archive = name+'-bundle.zip'
+  const bytes = zip(content,name)
+  const staged = join(work,archive)
+  saveZip(staged,bytes)
+  execute('tar',['-xf',staged,'-C',work])
+  const dir=join(work,name)
+  assert.deepEqual(readdirSync(dir).sort(),[...content.keys()].sort())
+  for (const [file,expected] of content) assert.equal(sha(join(dir,file)),hash(expected),file)
+  downloads.set(archive,bytes)
+  downloads.set('SHA256SUMS.txt',sums(downloads))
+  saveZip(join(dist,archive),bytes)
+  for (const file of ['LICENSE','SHA256SUMS.txt']) writeFileSync(join(dist,file),downloads.get(file))
+  report.releaseFiles = Object.fromEntries([...downloads].map(([file,data])=>[file,hash(data)]))
+  console.log('Verified release bundle and',downloads.size,'downloads')
+}
 
 function unpack(id, file, addon) {
   const zip = join(dist, file + '.zip')
@@ -59,7 +87,7 @@ function demo(addon, id) {
       'assert(p and b and c and x,"missing sample controls"); '
     const evaluate = code => String(s.lua(find + code)).trim()
     const check = test => assert.equal(evaluate('return ('+test+') and 1 or 0'), '1', test)
-    const snap = key => { state[key] = s.capture('dist/visuals/emulator-20104/probes/demo-'+id+'-'+key+'.png') }
+    const snap = key => { state[key] = s.capture(probes+'demo-'+id+'-'+key+'.png') }
     function click(target) {
       const xy = evaluate('local t='+target+';local x,y=t:GetCenter();return x,UIParent:GetHeight()-y').split(/\s+/).map(Number)
       assert.equal(xy.length,2)
@@ -100,7 +128,13 @@ try {
   console.log(execute(process.execPath, ['tests/verify_snapshot.mjs', standalone]))
   console.log(lua('tests/fixtures/consumer.lua', sample, 'static'))
   console.log(lua('tests/fixtures/consumer.lua', raw, 'dynamic'))
-  for (const id of [20000,20001,20100,20101,20102,20103]) {
+  for (const [id,engine] of Object.entries({standalone,embed:embedded,static:join(sample,'Libs','LycheeUI'),dynamic:join(raw,'Libs','LycheeUI')})) {
+    const result = lua('tests/input_events.lua',engine)
+    const modes = [...result.matchAll(/Input events passed\s+(\w+)/g)].map(m=>m[1])
+    assert.deepEqual(modes,['sync','later','none','set','both'])
+    report.packages[id].inputEvents = modes
+  }
+  for (const id of [20000,20001,20100,20101,20102,20103,20104]) {
     const path = join(dist, id === 20102 ? 'before-100x' : 'before-' + id, 'LycheeUI')
     if (!existsSync(join(path, '.lock'))) continue
     console.log(lua('tests/embedded_upgrade.lua', path, embedded))
@@ -121,11 +155,12 @@ try {
       s.lua('LycheeGallery.Show("badges",false)')
       s.actions(wait(15))
       assert.equal(Number(s.lua('return LycheeUI2.version')),lock.loadVersion)
-      report.gallery = s.capture('dist/visuals/emulator-20104/probes/gallery-package.png')
+      report.gallery = s.capture(probes+'gallery-package.png')
       s.status()
     })
     console.log('Verified identical compiled and dynamic demo frames and loaded gallery')
   }
+  if (values.bundle) bundle()
   writeFileSync(join(dist, 'release-validation.json'), JSON.stringify(report,null,2)+'\n')
 } finally {
   const target = realpathSync(work)

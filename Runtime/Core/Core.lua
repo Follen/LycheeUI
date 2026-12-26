@@ -1,7 +1,7 @@
 local addonName, private = ...
 -- Monotonic embed priority. The public release number is versionString.
--- Keep this above the local previews, including the previous 2.0.0 build 20103.
-local VERSION=20104
+-- Keep this above the released 2.0.0 build 20104.
+local VERSION=20105
 -- A v1 addon must never resolve a v2 runtime with its v1 media directory.
 local Library=_G.LycheeUI2
 private.LycheeUILoad,private.LycheeUILoadVersion=nil,nil
@@ -104,12 +104,25 @@ function Context:IsHiding()
  local setting=self.options.isHiding
  return self.hiding==true or (type(setting)=="function" and setting() or setting==true)
 end
+local type,rawget=type,rawget
 function Context:SetText(region,value)
  if type(value)~="string" then value=tostring(value or "") end
- if region._text~=value then
+ local previous=region._text
+ if previous==value then return end
+ -- An EditBox can change outside this setter. Keep label caching off owned
+ -- inputs so that clear, typing or a nested callback cannot stale the cache.
+ if previous==nil and region._lycheeEdit then
+  if region:GetText()==value then return end
+  region:SetText(value)
+ else
   region:SetText(value);region._text=value
-  if region._lycheeBoxLayout or region._lycheeLayoutFields or region._lycheeLayoutInputs then self.C.InvalidateLayout(region,"text") end
  end
+ -- Layout ownership is stored directly on a region. Avoid three native
+ -- method lookups on ordinary labels. Userdata keeps normal field access.
+ if type(region)=="table" then
+  if not (rawget(region,"_lycheeBoxLayout") or rawget(region,"_lycheeLayoutFields") or rawget(region,"_lycheeLayoutInputs")) then return end
+ elseif not (region._lycheeBoxLayout or region._lycheeLayoutFields or region._lycheeLayoutInputs) then return end
+ self.C.InvalidateLayout(region,"text")
 end
 function Context:Color(region,color)
  if region._color~=color then

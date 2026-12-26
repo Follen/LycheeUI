@@ -5,9 +5,9 @@ import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import { library } from './compile.mjs'
 
-const folder = join(library, 'dist/visuals/emulator-20104')
 const catalog = JSON.parse(execFileSync(process.execPath, ['tools/agent.mts', 'catalog'],
   { cwd:library, encoding:'utf8', windowsHide:true, maxBuffer:8*1024*1024 }))
+const folder = join(library, 'dist/visuals/emulator-'+catalog.build)
 const presets = ['zhCN','enUS','small']
 const read = path => readFileSync(join(folder,path))
 const pages = {

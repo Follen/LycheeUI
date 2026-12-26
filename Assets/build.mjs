@@ -121,7 +121,7 @@ if(process.argv.includes("--shapes")) {
  console.log("Checked procedural masks, surfaces, borders, arcs and glow textures")
  process.exit(0)
 }
-const convert=(args,input)=>execFileSync("magick",args,{input,maxBuffer:16*1024*1024})
+const convert=(args,input)=>execFileSync(process.env.MAGICK||"magick",args,{input,maxBuffer:16*1024*1024,windowsHide:true})
 const glyphs=Object.assign({},...rows)
 if(rows.some(r=>Object.keys(r).length!==16)||Object.keys(glyphs).length!==128)throw Error("glyph directory")
 const paths=Object.values(glyphs).map((v,i)=>{

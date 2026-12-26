@@ -1,4 +1,4 @@
-# LycheeUI 2.0.0
+# LycheeUI 2.0.1
 
 从[中文接入指南](docs/agent-guide.md)或 [English integration guide](docs/agent-guide.en.md) 开始。两份指南有同一套从空目录到可交互插件的命令。仓库版 [lycheeui-addon](skills/lycheeui-addon/SKILL.md) 含独立模板和生成器。
 

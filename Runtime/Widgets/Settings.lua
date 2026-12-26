@@ -379,7 +379,7 @@ local function PaintColor(f,fromWheel)
   f.packed=packed
   f.hex=string.format(f.includeAlpha and "#%02X%02X%02X%02X" or "#%02X%02X%02X",r,g,b,a)
  end
- if f.field.box:GetText()~=f.hex then f.field.box:SetText(f.hex) end
+ f.field:SetValue(f.hex)
  if f.mode=="wheel" then
   local wheel=f.wheel
   if not fromWheel then wheel:SetValue(c) end
@@ -399,7 +399,7 @@ local function SetColor(f,value)
  if f.released then return false end
  local r,g,b,a=Color(f._ui,value,f.includeAlpha)
  if EqualRGBA(f.color,r,g,b,a) then
-  if f.field.box:GetText()~=f.hex then f.field.box:SetText(f.hex) end
+  f.field:SetValue(f.hex)
   return false
  end
  f.color=Assign(f.color or {},r,g,b,a);PaintColor(f)
@@ -427,16 +427,16 @@ local function ParseHex(f,text)
  return {tonumber(hex:sub(1,2),16)/255,tonumber(hex:sub(3,4),16)/255,
   tonumber(hex:sub(5,6),16)/255,#hex==8 and tonumber(hex:sub(7,8),16)/255 or f.color[4]}
 end
-local function HexChange(box)
- local f=box:GetParent():GetParent()
+local function HexChange(field,text)
+ local f=field:GetParent()
  if f.released then return end
- local valid=box:GetText()==f.hex or ParseHex(f,box:GetText())
- f._ui:Color(box,valid and f._ui._tokens.text or f._ui._tokens.danger)
+ local valid=text==f.hex or ParseHex(f,text)
+ f._ui:Color(field.box,valid and f._ui._tokens.text or f._ui._tokens.danger)
 end
 local function RevertHex(box)
  local f=box:GetParent():GetParent()
  if f.released then return end
- if box:GetText()~=f.hex then box:SetText(f.hex) end
+ f.field:SetValue(f.hex)
 end
 local function CommitHex(box)
  local f=box:GetParent():GetParent()
@@ -566,7 +566,7 @@ function F.ColorPicker(ui,parent,options)
  if ui._materials or o.materials then ui:BindMaterials(f,"ColorPicker",{mask=mask},o.materials) end
  f.field=C.Edit(f,max(1,f:GetWidth()-t.fieldHeight-t.controlGap),t.fieldHeight)
  f.field:SetPoint("TOPRIGHT");f.field.box:SetMaxLetters(n*2+1)
- f.field.box:HookScript("OnTextChanged",HexChange)
+ C._ObserveEdit(f.field,HexChange)
  f.field.box:HookScript("OnEditFocusLost",RevertHex)
  f.field.box:HookScript("OnEnterPressed",CommitHex)
  f.SetValue,f.GetValue,f.SetMode,f.Release=SetColor,GetColor,SetMode,ReleaseColor

@@ -1,10 +1,12 @@
-# LycheeUI 2.0.0
+# LycheeUI 2.0.1
 
 **简体中文** · [English](README.en.md)　　[下载](#下载) · [插件开发者](#插件开发者) · [Agent](#agent) · [编译器](docs/compiler.md) · [API 索引](docs/api-index.md) · [MIT 许可证](LICENSE)
 
 用 Lua 和《魔兽世界》的原生控件搭建插件界面。从一颗按钮到带筛选、图表和计时器的整页面板，都能共用一套颜色、间距、圆角和交互状态。每个插件用自己的主题、贴图和数据。
 
-**[下载组件画廊](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeGallery.zip)**，解压到当前客户端的 `Interface/AddOns/`，进入游戏后输入 `/lycheegallery charts`。画廊自带运行库，14 页示例可以直接操作。
+**2.0.1 修复了跨客户端的输入框同步。** 用 `search:SetValue(text)` 恢复搜索内容，清空按钮和占位文字立即更新，不触发筛选。用户输入或点击清空时，每次变化只通知一次。参见[升级说明与实测](docs/input-events.md)。
+
+**[下载组件画廊](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeGallery.zip)**，解压到当前客户端的 `Interface/AddOns/`，进入游戏后输入 `/lycheegallery charts`。画廊自带运行库，14 页示例可以直接操作。
 
 ![LycheeGallery 中的进度环、预测条、柱状图与区间图](docs/screenshots/zhCN-charts.png)
 
@@ -19,17 +21,17 @@
 
 ## 下载
 
-**[下载含 MIT 许可证的完整套件](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0-bundle.zip)**。解压后按下表选择其中的 ZIP，校验值见套件内的 `SHA256SUMS.txt`。开发工具留在开发目录，游戏里只安装插件。
+**[下载含 MIT 许可证的完整套件](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeUI-2.0.1-bundle.zip)**。解压后按下表选择其中的 ZIP，校验值见套件内的 `SHA256SUMS.txt`。开发工具留在开发目录，游戏里只安装插件。
 
-下表中的单独下载保留 [2.0.0 首发文件](https://github.com/Follen/LycheeUI/releases/tag/v2.0.0)和[原校验值](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/SHA256SUMS.txt)。分发首发包时请一并附上 [LICENSE](LICENSE)。
+[2.0.1 发布页](https://github.com/Follen/LycheeUI/releases/tag/v2.0.1)提供[文件校验值](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/SHA256SUMS.txt)。再分发时保留 [LICENSE](LICENSE)。
 
 | 你的目标 | 下载 | 放在哪里 |
 | --- | --- | --- |
-| 先看效果 | [LycheeGallery.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeGallery.zip) | `Interface/AddOns/LycheeGallery/` |
-| 随自己的插件分发 | [LycheeUI-2.0.0-embed.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0-embed.zip) | `MyAddon/Libs/LycheeUI/` |
-| 让多个插件依赖同一份库 | [LycheeUI-2.0.0.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0.zip) | `Interface/AddOns/LycheeUI/` |
-| 新建、检查或编译插件 | [LycheeUI-2.0.0-sdk.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0-sdk.zip) | 开发目录中的 `LycheeUI-SDK/` |
-| 交给 Agent 开发 | [lycheeui-addon-2.0.0.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/lycheeui-addon-2.0.0.zip) | 与 SDK 并排解压，或安装到 Agent 的技能目录 |
+| 先看效果 | [LycheeGallery.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeGallery.zip) | `Interface/AddOns/LycheeGallery/` |
+| 随自己的插件分发 | [LycheeUI-2.0.1-embed.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeUI-2.0.1-embed.zip) | `MyAddon/Libs/LycheeUI/` |
+| 让多个插件依赖同一份库 | [LycheeUI-2.0.1.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeUI-2.0.1.zip) | `Interface/AddOns/LycheeUI/` |
+| 新建、检查或编译插件 | [LycheeUI-2.0.1-sdk.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/LycheeUI-2.0.1-sdk.zip) | 开发目录中的 `LycheeUI-SDK/` |
+| 交给 Agent 开发 | [lycheeui-addon-2.0.1.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.1/lycheeui-addon-2.0.1.zip) | 与 SDK 并排解压，或安装到 Agent 的技能目录 |
 
 从 1.x 升级请先读[迁移手册](docs/v2.md#1-从-1x-迁移)。2.x 使用 `_G.LycheeUI2`。旧版可以共存，升级嵌入库时请整体替换，避免混用不同版本的文件。
 
@@ -66,7 +68,7 @@ Main.lua
 ```lua
 local addon, ns = ...
 local L = assert(ns.LycheeUI or _G.LycheeUI2)
-assert(L.version >= 20104)
+assert(L.version >= 20105)
 local ui = L:CreateContext({
     addon = addon,
     media = not ns.LycheeUI and L.media or nil,
@@ -154,7 +156,7 @@ node tools/build.mjs ../MyAddon --mode auto --strict
 
 固定行高列表只改一条内容时用 `list:PatchKey(key, render)`。同一帧只需最终值的更新可用 `ui:QueueUpdate(key, fn, a, b, c)` 合并。点击和逐条日志需保留每次事件。避免在每帧回调里拼接工具类或重建控件。
 
-[Client Gate](Runtime/Core/ClientGate.lua) 按能力选择实现。2.0.0 的加载序号 `20104` 用于多插件混装。TOC 包含正式服 `120107 / 120105 / 120100`、无限服 `16001`、怀旧服 `50504`、经典旧世 `11509`、周年服 `20506` 和时光服 `38002`。
+[Client Gate](Runtime/Core/ClientGate.lua) 按能力选择实现。2.0.1 的加载序号 `20105` 用于多插件混装。TOC 包含正式服 `120107 / 120105 / 120100`、无限服 `16001`、怀旧服 `50504`、经典旧世 `11509`、周年服 `20506` 和时光服 `38002`。
 
 8 份接口快照通过静态检查。画面与交互在正式服 `120107` 模拟器中验证。实机战斗限制、显存和游戏帧率需在目标客户端另测。[可复现压测与完整验收](docs/compiler-audit.md) · [变更记录](CHANGELOG.md)
 

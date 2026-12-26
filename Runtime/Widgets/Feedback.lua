@@ -10,12 +10,12 @@ local function Message(self,err)
  self._ui:SetText(self.help,err or self.hint)
  self._ui:Color(self.help,err and self._ui._tokens.danger or self._ui._tokens.muted)
 end
-local function Validate(self)
- local text=self.box:GetText() or ""
+local function CheckText(self,text)
  local err=self.validate and self.validate(text,self) or nil
  Message(self,err)
  return not err,text
 end
+local function Validate(self) return CheckText(self,self.box:GetText() or "") end
 local function Commit(self)
  local ok,text=Validate(self)
  if not ok then return false end
@@ -26,19 +26,17 @@ local function Commit(self)
  return true
 end
 local function Reset(self,value)
- value=tostring(value or "")
- self.value=value
- if self.box:GetText()~=value then
-  self._silent=true;self.box:SetText(value);self._silent=nil
- end
+ if self.field.released then return end
+ self.field:SetValue(value)
+ self.value=self.box._lycheeText
  self.dirty=false;Message(self,nil)
 end
 local function Revert(self) Reset(self,self.value) end
-local function Edited(box)
- local self=box:GetParent():GetParent()
- if self._silent then return end
- self.dirty=box:GetText()~=self.value
- if self.live then Validate(self) else Message(self,nil) end
+local function Edited(field,text,user,notify)
+ if not notify then return end
+ local self=field:GetParent()
+ self.dirty=text~=self.value
+ if self.live then CheckText(self,text) else Message(self,nil) end
 end
 local function Enter(box) Commit(box:GetParent():GetParent()) end
 local function Escape(box) Revert(box:GetParent():GetParent()) end
@@ -61,12 +59,13 @@ function F.ValidatedInput(ui,parent,options)
  f._ui,f.hint,f.validate,f.live,f.change=ui,o.hint or "",o.validate,o.live,o.onCommit
  f.field=ui.C.Edit(f,f:GetWidth(),ui._tokens.fieldHeight)
  f.field:SetPoint("TOPLEFT");f.box=f.field.box
+ ui.C._ObserveEdit(f.field,Edited)
  if o.placeholder then f.field:SetPlaceholder(o.placeholder) end
  f.help=ui.C.Text(f,f.hint,"caption","muted",f:GetWidth())
  f.help:SetPoint("TOPLEFT",f.field,"BOTTOMLEFT",0,-ui._tokens.stepGap);f.help:SetWordWrap(false)
  f.Validate,f.Commit,f.SetValue,f.Revert=Validate,Commit,Reset,Revert
  f.Release=ReleaseInput
- f.box:HookScript("OnTextChanged",Edited);f.box:HookScript("OnEnterPressed",Enter)
+ f.box:HookScript("OnEnterPressed",Enter)
  f.box:HookScript("OnEscapePressed",Escape)
  f:SetValue(o.value);InputLayout(f);f.LayoutFonts=InputLayout;ui.fontLayouts[f]=true
  f:SetScript("OnSizeChanged",InputWidth)

@@ -5,6 +5,6 @@
 ## Notes-zhCN: 荔枝插件共用的原生控件、主题与动效。
 ## Author: Lychee
 ## X-License: MIT
-## Version: 2.0.0
+## Version: 2.0.1
 ## LoadOnDemand: 1
 embeds.xml

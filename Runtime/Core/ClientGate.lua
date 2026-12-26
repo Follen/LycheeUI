@@ -34,6 +34,70 @@ function ClientGate:ConfirmLabels()
  local api=self.api
  return api.ACCEPT or api.OKAY or "OK",api.CANCEL or "Cancel"
 end
+
+-- EditBox:SetText may dispatch OnTextChanged inline, later, or never. Observe
+-- only boxes created by C.Edit. A borrowed native input keeps its own methods.
+local pcall,type,tostring=pcall,type,tostring
+local function EditEvent(box,user)
+ if box._lycheeWriting then return end
+ local field=box._lycheeEdit
+ if field and field.box==box then
+  box:_lycheeSync(field,box:GetText() or "",user,true)
+ end
+end
+local function NativeText(box,...)
+ local previous=box._lycheeText
+ box._lycheeSetText(box,...)
+ -- An inline callback may itself write a new value or release the control.
+ if box._lycheeText==previous then EditEvent(box,false) end
+end
+function ClientGate:_ObserveEdit(field,sync)
+ local box=field._editBox
+ if field.released or box._lycheeSync then return end
+ box._lycheeSync,box._lycheeSetText=sync,box.SetText
+ box._lycheeWriting=false
+ box.SetText=NativeText
+ box:HookScript("OnTextChanged",EditEvent)
+end
+function ClientGate:_ReleaseEdit(field)
+ local box=field._editBox
+ if box._lycheeEdit~=field then return end
+ if box.SetText==NativeText then box.SetText=box._lycheeSetText end
+ box._lycheeEdit,box._lycheeSync=nil,nil
+end
+local function WriteEdit(field,box,value,notify)
+ -- A synchronous echo is redundant. Restore the guard even if another
+ -- addon's hook raises. Read back any normalization or max-length clipping.
+ local setter=box.SetText
+ if setter==NativeText then setter=box._lycheeSetText end
+ local outer=box._lycheeWriting
+ box._lycheeWriting=true
+ local ok,err=pcall(setter,box,value)
+ box._lycheeWriting=outer
+ if not ok then error(err,0) end
+ if box._lycheeSync and field.box==box then box:_lycheeSync(field,box:GetText() or "",false,notify) end
+ return true
+end
+function Library._SetEditValue(field,value)
+ -- Check the owned input, never a temporarily borrowed box. User input may
+ -- already be visible in the box while its event is still queued.
+ local box=field._editBox
+ local current=box:GetText()
+ if value==current or field.box~=box or box._lycheeEdit~=field then return false end
+ if type(value)~="string" then
+  value=tostring(value or "")
+  if current==value then return false end
+ end
+ if not box._lycheeSync then box:SetText(value);return true end
+ return WriteEdit(field,box,value,false)
+end
+function Library._ClearEdit(field)
+ local box=field._editBox
+ if not box._lycheeEmpty and field.box==box and box._lycheeEdit==field then
+  WriteEdit(field,box,"",true)
+ end
+end
+
 function ClientGate:Has(capability,target)
  local api=self.api
  if capability=="slices" then
