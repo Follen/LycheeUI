@@ -8,7 +8,7 @@ LycheeUI 2.0.0 · Build 20104
 
 ### 内嵌库，适合直接分发
 
-将同一份运行库的 `embeds.xml`、`Runtime/`、`Media/` 放在 `TrailKit/Libs/LycheeUI/`，保留原相对路径。`TrailKit/TrailKit.toc` 内容如下。已有工程只补需要的条目，保留其他依赖、存档和多个客户端的不同入口。
+将同一份运行库的 `embeds.xml`、`Runtime/`、`Media/` 和 [MIT 许可证](../LICENSE) 放在 `TrailKit/Libs/LycheeUI/`，保留原相对路径。独立依赖模板保留 `LICENSE-LycheeUI.txt`。保留宿主自己的许可证。`TrailKit/TrailKit.toc` 内容如下。已有工程只补需要的条目，保留其他依赖、存档和多个客户端的不同入口。
 
 ```toc
 ## Interface: 120107

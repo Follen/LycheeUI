@@ -58,7 +58,14 @@ test('delivery preflight stops wrong versions, stale content, damaged runtime an
   const summary=JSON.parse(ok(release(sdk,'--preflight','--installed-skill',skill)))
   assert.equal(summary.checked,true)
   assert.equal(summary.runtimeFiles,lock.runtimeFiles.length)
-  assert.equal(summary.installedSkill,8)
+  assert.equal(summary.installedSkill,9)
+  for (const file of files) {
+    const folder=file.startsWith('lycheeui-addon-')?'lycheeui-addon':file.endsWith('-sdk.zip')?'LycheeUI-SDK':'LycheeUI'
+    const bytes=execFileSync('tar',['-xOf',join(dir,file),folder+'/LICENSE'],{windowsHide:true})
+    assert.deepEqual(bytes,readFileSync('LICENSE'),file+' LICENSE')
+  }
+  altered(join(sdk,'skills/lycheeui-addon/LICENSE'),buf=>buf.subarray(0,75),
+    ()=>refused(verify(),/mismatch in skills\/lycheeui-addon\/LICENSE/))
   assert.equal(summary.docs.version,lock.version)
   assert.equal(summary.docs.build,lock.loadVersion)
   assert.deepEqual(lines(ok(verify())),[...built.slice(0,-1),summary])

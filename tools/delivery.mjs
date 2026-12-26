@@ -9,7 +9,7 @@ export const hash = data => createHash('sha256').update(data).digest('hex')
 const skillName='lycheeui-addon'
 const prefix='skills/'+skillName+'/'
 const root=resolve(library)
-const required=['SKILL.md','agents/openai.yaml','scripts/new-addon.mjs','assets/Main.lua',
+const required=['LICENSE','SKILL.md','agents/openai.yaml','scripts/new-addon.mjs','assets/Main.lua',
   'references/authoring.md','references/compiler.md','references/english.md','references/verification.md']
 
 function developerFiles(standalone) {
@@ -26,7 +26,7 @@ function developerFiles(standalone) {
   for (const file of ['README.md','README.en.md','API.md','DESIGN.md','CHANGELOG.md','AGENTS.md']) include(file)
   walk('tools',/\.(?:lua|mjs|mts|html)$|^tools\/(?:tsconfig|package|package-lock)\.json$/)
   walk('examples',/\.(?:lua|toc|xml|tga)$|\/lycheeui\.json$/)
-  walk(prefix.slice(0,-1),/\.(?:md|mjs|lua|yaml)$/)
+  walk(prefix.slice(0,-1),/\.(?:md|mjs|lua|yaml)$|\/LICENSE$/)
   walk('docs',/^docs\/[^/]+\.(?:md|tsv)$|^docs\/experiments\/.+\.(?:lua|mjs|ps1|csv|json|txt)$/)
   walk('docs/screenshots',/\.png$/)
   walk('tests',/\.(?:lua|mjs)$/)
@@ -55,21 +55,25 @@ export function assertVersion(files,lock) {
   const interfaces=targets.map(([,n])=>n).sort()
   const tag='v'+version
   const release=lock.repository+'/releases/'
-  const downloads=['LycheeUI-'+version+'.zip','LycheeUI-'+version+'-embed.zip','LycheeUI-'+version+'-sdk.zip',
+  const downloads=['LycheeUI-'+version+'.zip','LycheeUI-'+version+'-embed.zip','LycheeUI-'+version+'-sdk.zip','LycheeUI-'+version+'-bundle.zip',
     'lycheeui-addon-'+version+'.zip','LycheeGallery.zip','SHA256SUMS.txt']
   const toc=read('LycheeUI.toc').match(/^## Interface:\s*([^\n]+)/m)?.[1]??''
   expect('LycheeUI.toc',JSON.stringify(toc.split(',').map(Number).sort())===JSON.stringify(interfaces))
+  expect('LycheeUI.toc',read('LycheeUI.toc').includes('## X-License: MIT\n'))
+  expect('LICENSE',read('LICENSE').startsWith('MIT License\n\nCopyright (c) '))
+  expect(prefix+'LICENSE',read(prefix+'LICENSE')===read('LICENSE'))
   for(const page of ['README.md','README.en.md']) {
     const body=read(page)
     const declared=new Set(body.match(/\b\d{5,6}\b/g))
     const links=new Set([...body.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(m=>m[1]))
-    expect(page,links.has(release+'tag/'+tag))
+    expect(page,links.has(release+'tag/'+tag) && body.includes('](LICENSE)'))
     for(const file of downloads) expect(page,links.has(release+'download/'+tag+'/'+file))
     expect(page,interfaces.every(id=>declared.has(String(id))))
   }
   for (const path of ['tools/package.json','tools/package-lock.json']) {
     const meta=JSON.parse(read(path))
-    expect(path,meta.version===version && (!path.includes('-lock')||meta.packages?.['']?.version===version))
+    const pkg=path.includes('-lock')?meta.packages?.['']:meta
+    expect(path,meta.version===version && pkg?.version===version && pkg.license==='MIT')
   }
   const markers={
     'README.md':['# LycheeUI '+version,'加载序号 `'+build+'`'],

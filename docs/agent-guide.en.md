@@ -18,9 +18,11 @@ node tools/agent.mts check ../TrailKit --strict
 
 Install the generated `TrailKit` under `Interface/AddOns`. Enter `/trailkit`. Click “Mark ready” to change the badge to “Ready”. Switch the theme and the selected button turns green. Close and reopen to confirm persistence. Undo and switch back to restore the original view. Without the toolkit use the [manual layout and complete Main.lua](../README.en.md).
 
-1. **Embedded**. The command creates `TrailKit/TrailKit.toc`, `Main.lua` and `Libs/LycheeUI/{embeds.xml,Runtime,Media}`. Load `Libs\LycheeUI\embeds.xml` before `Main.lua`. Use `ns.LycheeUI`.
+1. **Embedded**. The command creates `TrailKit/TrailKit.toc`, `Main.lua` and `Libs/LycheeUI/{embeds.xml,Runtime,Media,LICENSE}`. Load `Libs\LycheeUI\embeds.xml` before `Main.lua`. Use `ns.LycheeUI`.
 2. **Standalone dependency**. In a separate location run `node $Starter ../linked/TrailKit --standalone --interface 120107`. Install the standalone `LycheeUI/LycheeUI.toc` next to the add-on. Put `## Dependencies: LycheeUI` and `Main.lua` in the consumer TOC. Use `_G.LycheeUI2` and pass `media=L.media`. Leave out the embedded import.
 3. **Optional builds**. Each command below builds a complete embedded copy. Generated styles load after the engine and before host code. Dynamic expressions remain in Lua. Install one archive and verify a single `TrailKit/` root.
+
+**Distribution**. The [bundle](../README.en.md#downloads) includes the [MIT License](../LICENSE) in the embedded library. Dependency-only starters include `LICENSE-LycheeUI.txt`. Keep the applicable notice alongside the host addon's own license. For the original ZIPs, add the notice manually.
 
 ```powershell
 node tools/build.mjs ../TrailKit --mode dynamic --strict --out dist/TrailKit-dev.zip

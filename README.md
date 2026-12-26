@@ -1,6 +1,6 @@
 # LycheeUI 2.0.0
 
-**简体中文** · [English](README.en.md)　　[下载](#下载) · [插件开发者](#插件开发者) · [Agent](#agent) · [编译器](docs/compiler.md) · [API 索引](docs/api-index.md)
+**简体中文** · [English](README.en.md)　　[下载](#下载) · [插件开发者](#插件开发者) · [Agent](#agent) · [编译器](docs/compiler.md) · [API 索引](docs/api-index.md) · [MIT 许可证](LICENSE)
 
 用 Lua 和《魔兽世界》的原生控件搭建插件界面。从一颗按钮到带筛选、图表和计时器的整页面板，都能共用一套颜色、间距、圆角和交互状态。每个插件用自己的主题、贴图和数据。
 
@@ -19,7 +19,9 @@
 
 ## 下载
 
-从 [GitHub Release](https://github.com/Follen/LycheeUI/releases/tag/v2.0.0) 选择需要的文件。开发工具留在电脑的开发目录，游戏里只安装插件。可用 [SHA256SUMS.txt](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/SHA256SUMS.txt) 校验下载内容。
+**[下载含 MIT 许可证的完整套件](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0-bundle.zip)**。解压后按下表选择其中的 ZIP，校验值见套件内的 `SHA256SUMS.txt`。开发工具留在开发目录，游戏里只安装插件。
+
+下表中的单独下载保留 [2.0.0 首发文件](https://github.com/Follen/LycheeUI/releases/tag/v2.0.0)和[原校验值](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/SHA256SUMS.txt)。分发首发包时请一并附上 [LICENSE](LICENSE)。
 
 | 你的目标 | 下载 | 放在哪里 |
 | --- | --- | --- |
@@ -47,7 +49,7 @@ node tools/build.mjs ../TrailKit --mode auto --strict
 
 ### 在自己的插件中使用
 
-**手工嵌入**也可以直接写 Lua。解压嵌入包，把整个 `LycheeUI/` 放进 `MyAddon/Libs/`。确认 `embeds.xml`、`Runtime/` 和 `Media/` 在同一级。以正式服 12.1.7 为例，`MyAddon.toc` 先加载库，再加载插件。
+**手工嵌入**也可以直接写 Lua。解压嵌入包，把整个 `LycheeUI/` 放进 `MyAddon/Libs/`。保留同一级的 `embeds.xml`、`Runtime/`、`Media/` 和 `LICENSE`。以正式服 12.1.7 为例，`MyAddon.toc` 先加载库，再加载插件。
 
 ```toc
 ## Interface: 120107
@@ -170,3 +172,7 @@ node tools/release.mjs --check
 ```
 
 `--all` 在本地构建，`--check` 只读核对。画廊由前面的示例构建命令单独生成。[更多验证步骤](docs/agent-guide.md) · [画面复测](docs/emulator.md)
+
+## 许可证
+
+LycheeUI 的代码、内置图标、图集、文档、SDK、示例和 Agent Skill 统一采用 [MIT 许可证](LICENSE)。分发副本或其中的重要部分时，请保留版权和许可声明。

@@ -5,7 +5,7 @@ description: 用 LycheeUI 2.x 为魔兽世界创建、改造和调试第三方 L
 
 # LycheeUI 插件开发
 
-LycheeUI 2.0.0 · Build 20104
+LycheeUI 2.0.0 · Build 20104 · [MIT](LICENSE)
 
 For English requests, use the [end-to-end English workflow](references/english.md). It includes the same starter, compiler modes and verification steps.
 

@@ -1,6 +1,6 @@
 # LycheeUI 2.0.0
 
-[简体中文](README.md) · **English**　　[Downloads](#downloads) · [Addon developers](#addon-developers) · [Agents](#agents) · [Compiler](docs/compiler.md) · [API index](docs/api-index.md)
+[简体中文](README.md) · **English**　　[Downloads](#downloads) · [Addon developers](#addon-developers) · [Agents](#agents) · [Compiler](docs/compiler.md) · [API index](docs/api-index.md) · [MIT License](LICENSE)
 
 Build World of Warcraft addons with native Lua controls. Give a single button or an entire dashboard the same colors, spacing, radii and interaction states. Each addon keeps its own theme, artwork and data.
 
@@ -19,7 +19,9 @@ Build World of Warcraft addons with native Lua controls. Give a single button or
 
 ## Downloads
 
-Choose a file from the [GitHub release](https://github.com/Follen/LycheeUI/releases/tag/v2.0.0). Keep the tools in your development directory. Install only addon folders in the game. Verify downloads with [SHA256SUMS.txt](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/SHA256SUMS.txt).
+**[Download all five packages with the MIT License](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0-bundle.zip)**. Extract the bundle, then pick the ZIP you need from the table below. Use the enclosed `SHA256SUMS.txt` to verify the files. Keep the tools in your development directory. Install only addon folders in the game.
+
+The individual links below preserve the [original 2.0.0 release](https://github.com/Follen/LycheeUI/releases/tag/v2.0.0) and its [original checksums](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/SHA256SUMS.txt). When redistributing those files, include [LICENSE](LICENSE).
 
 | Goal | Download | Destination |
 | --- | --- | --- |
@@ -47,7 +49,7 @@ Extract `dist/TrailKit.zip` into `Interface/AddOns/`. Enter `/trailkit` in game,
 
 ### Embed in your addon
 
-For **manual embedding**, extract the embed archive and put the whole `LycheeUI/` folder under `MyAddon/Libs/`. Keep `embeds.xml`, `Runtime/` and `Media/` together. Load the library before the addon in `MyAddon.toc`. This example targets retail 12.1.7.
+For **manual embedding**, extract the embed archive and put the whole `LycheeUI/` folder under `MyAddon/Libs/`. Keep `embeds.xml`, `Runtime/`, `Media/` and `LICENSE` together. Load the library before the addon in `MyAddon.toc`. This example targets retail 12.1.7.
 
 ```toc
 ## Interface: 120107
@@ -170,3 +172,7 @@ node tools/release.mjs --check
 ```
 
 `--all` builds locally and `--check` verifies the output without writing. Build the gallery separately with the example commands above. [Additional checks](docs/agent-guide.en.md) · [Emulator workflow](docs/emulator.md)
+
+## License
+
+The [MIT License](LICENSE) covers LycheeUI code, built-in icons, texture atlases, documentation, SDK, examples and Agent Skill. Keep the copyright and permission notices with copies or substantial portions of the software.

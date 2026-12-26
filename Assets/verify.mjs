@@ -37,7 +37,7 @@ for(const name of ["pictograms","symbols"]){
   assert(count>64 && count<4000,"blank or opaque tile "+name+" "+i)
  }
  if(name==="pictograms")for(const role of ["role-tank","role-healer","role-dps"]){
-  const source=read("Assets/Sources/Forever/"+role+".tga",64,64)
+  const source=read("Assets/Sources/Icons/"+role+".tga",64,64)
   const id=ids[role]-1
   for(let y=0;y<64;y++)for(let x=0;x<64;x++)
    assert(at(id%16*64+x,Math.floor(id/16)*64+y).equals(source(x,y)),role+" pixel "+x+","+y)

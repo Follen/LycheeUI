@@ -12,6 +12,7 @@ export function runtimeFiles(root = library) {
 
 export function addLibrary(files, prefix, full = false, root = library) {
   const paths = runtimeFiles(root)
+  paths.push('LICENSE') // Distribution metadata stays outside the frozen runtime manifest.
   if (full) paths.push('.lock', 'LycheeUI.toc')
   for (const path of paths) files.set(prefix + path, readFileSync(join(root, path)))
 }

@@ -18,7 +18,7 @@ node "$skill/scripts/new-addon.mjs" "$addon" --library "$lib" --interface 120107
 
 For an installed skill, set `skill="$HOME/.codex/skills/lycheeui-addon"`. With only the SDK, use `skill="$lib/skills/lycheeui-addon"`. The SDK contains `docs/api-index.md`. Query setters with `node "$lib/tools/agent.mts" api ui:Set`.
 
-The generator creates a new directory and refuses to overwrite existing projects. `/trailkit` opens the sample. Without Node, copy `embeds.xml`, `Runtime` and `Media` from one complete library to `TrailKit/Libs/LycheeUI/`, copy `assets/Main.lua` into the addon root, and create `TrailKit.toc` in that same folder.
+The generator creates a new directory and refuses to overwrite existing projects. `/trailkit` opens the sample. Without Node, copy `embeds.xml`, `Runtime`, `Media` and the [MIT License](../LICENSE) from one complete library to `TrailKit/Libs/LycheeUI/`, copy `assets/Main.lua` into the addon root, and create `TrailKit.toc` in that same folder. Keep `LICENSE-LycheeUI.txt` in dependency-only starters and preserve the host addon's own license.
 
 ```toc
 ## Interface: 120107

@@ -28,6 +28,26 @@ function extract(zip, dest) {
   run('tar', ['-xf', zip, '-C', dest])
 }
 
+test('the starter preserves the MIT notice without assigning a license to the host addon', t => {
+  const dir = temp(t)
+  const make = (name, ...args) => {
+    const path = join(dir, name)
+    run(process.execPath, ['skills/lycheeui-addon/scripts/new-addon.mjs', path, '--interface', '120107', ...args])
+    assert.ok(!existsSync(join(path, 'LICENSE')))
+    return path
+  }
+  const linked = make('Linked', '--standalone')
+  assert.equal(read(join(linked, 'LICENSE-LycheeUI.txt')), read('LICENSE'))
+  const embedded = make('Embedded', '--library', '.')
+  assert.ok(!existsSync(join(embedded, 'LICENSE-LycheeUI.txt')))
+  assert.equal(hash(join(embedded, 'Libs/LycheeUI/LICENSE')), hash('LICENSE'))
+  writeFileSync(join(embedded, 'LICENSE'), 'Host license')
+  const out = join(dir, 'host.zip')
+  buildAddon(embedded, { out, mode: 'auto', strict: true })
+  assert.equal(run('tar', ['-xOf', out, 'Embedded/LICENSE']), 'Host license')
+  assert.equal(run('tar', ['-xOf', out, 'Embedded/Libs/LycheeUI/LICENSE']), read('LICENSE'))
+})
+
 test('extracted SDK compiles the documented style and atlas examples without local dependencies', t => {
   const dir = temp(t)
   const { library, version } = JSON.parse(read('.lock'))
@@ -72,7 +92,7 @@ test('unmodified source, optional compilation, deterministic full zip and shared
   assert.equal(hash(zip), checksum)
   extract(zip, dir)
   const first = join(dir, 'LycheeDemo')
-  for (const file of runtimeFiles()) assert.equal(hash(file), hash(join(first, 'Libs/LycheeUI', file)))
+  for (const file of [...runtimeFiles(), 'LICENSE']) assert.equal(hash(file), hash(join(first, 'Libs/LycheeUI', file)))
   const manifest = read(join(first, 'LycheeDemo.toc')).replaceAll('\\', '/')
   assert.match(manifest, /embeds\.xml\r?\nGenerated\/Styles\.lua\r?\nMain\.lua/)
   for (const file of ['Main.lua', 'Views/Controls.lua']) assert.equal(hash(join(first, file)), hash(join(demo, file)))
@@ -90,6 +110,7 @@ test('unmodified source, optional compilation, deterministic full zip and shared
   assert.equal(direct.compiled, 0)
   extract(zip, join(dir, 'direct'))
   const dynamic = join(dir, 'direct/LycheeDemo')
+  assert.equal(hash(join(dynamic, 'Libs/LycheeUI/LICENSE')), hash('LICENSE'))
   assert.match(lua('tests/fixtures/consumer.lua', dynamic, 'dynamic'), /passed/)
   assert.ok(!existsSync(join(dynamic, 'Generated/Styles.lua')))
   assert.deepEqual(state(), before)

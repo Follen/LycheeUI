@@ -47,6 +47,9 @@ function create() {
     for (const file of art) read('Media/' + file)
     for (const file of readdirSync(root).filter(n => /^(?:licen[cs]e|copying|notice)(?:[.-].*)?$/i.test(n))) read(file)
   }
+  // Main.lua also ships in dependency-only starters. Scope the notice to LycheeUI.
+  const license = readFileSync(new URL('../LICENSE', import.meta.url))
+  if (!files.get('Libs/LycheeUI/LICENSE')?.equals(license)) files.set('LICENSE-LycheeUI.txt', license)
   // Preflight above completes before creating anything. Never merge into an existing addon.
   mkdirSync(dirname(target), {recursive:true})
   mkdirSync(target)

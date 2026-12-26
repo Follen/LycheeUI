@@ -114,7 +114,7 @@ node tools/release.mjs --all
 node tools/release.mjs --check
 ```
 
-1. `--preflight` 校验冻结运行文件、SDK 包信息、文档与技能。成功时标准输出是单个 JSON 对象，可直接读取 `checked`、`runtimeFiles`、`docs.build` 和指定目录时的 `installedSkill`。失败时检查退出码和标准错误。两份 ZIP 并排解压时，在 SDK 根目录运行 `node tools/release.mjs --preflight --installed-skill ../lycheeui-addon`。它逐字节核对交付的八个技能文件，保留个人笔记。解压出的 SDK 还会按 `SDK-MANIFEST.json` 校验所有随包文件。日常修改在消费插件或库源码中进行。
+1. `--preflight` 校验冻结运行文件、SDK 包信息、文档与技能。成功时标准输出是单个 JSON 对象，可直接读取 `checked`、`runtimeFiles`、`docs.build` 和指定目录时的 `installedSkill`。失败时检查退出码和标准错误。两份 ZIP 并排解压时，在 SDK 根目录运行 `node tools/release.mjs --preflight --installed-skill ../lycheeui-addon`。它逐字节核对交付的九个技能文件（含 MIT 许可证），保留个人笔记。解压出的 SDK 还会按 `SDK-MANIFEST.json` 校验所有随包文件。日常修改在消费插件或库源码中进行。
 2. `--all` 先实跑示例和开发命令，通过后在 `dist/` 生成独立运行包、嵌入包、SDK 和 Skill。`--sdk` 或 `--skill` 可单独生成开发包或技能包。`--check` 只读重建并比对四份 ZIP。使用同一 Node 版本和压缩环境复核。任一缺失、内容过期或版本不符都返回非零状态。
 3. `--all` 和 `--check` 对每份包各输出一行 JSON，最后一行是检查摘要。开发版更新函数签名或选项后运行 `node tools/check-docs.mjs --write`，检查[自动索引](api-index.md)的差异。`--run` 会验证文档命令和示例，玩家无需执行。
 

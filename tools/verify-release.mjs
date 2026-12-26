@@ -29,7 +29,8 @@ function unpack(id, file, addon) {
   const engine = addon === 'LycheeUI' ? home : join(home, 'Libs', 'LycheeUI')
   const entries = readdirSync(engine, { recursive: true, withFileTypes: true })
   const files = entries.filter(f => f.isFile()).length
-  assert.equal(files, lock.runtimeFiles.length + (id === 'standalone' ? 2 : 0))
+  assert.equal(files, lock.runtimeFiles.length + 1 + (id === 'standalone' ? 2 : 0))
+  assert.equal(sha(join(engine, 'LICENSE')), sha(join(root, 'LICENSE')), id + '/LICENSE')
   for (const { path, sha256 } of lock.runtimeFiles) assert.equal(sha(join(engine, path)), sha256, id + '/' + path)
   report.packages[id] = { file:file + '.zip', sha256:sha(zip), runtimeFiles:lock.runtimeFiles.length }
   return home

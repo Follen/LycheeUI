@@ -18,9 +18,11 @@ node tools/agent.mts check ../TrailKit --strict
 
 把生成的 `TrailKit` 目录放入目标客户端的 `Interface/AddOns`。登录输入 `/trailkit`，点击“标记就绪”，徽章变成“已就绪”。再点击“切换配色”，选中按钮变绿。关闭后重开，状态保留。撤销并切回原配色，画面恢复。没有开发工具时，照[手工目录与完整 Main.lua](../README.md#在自己的插件中使用)接入。
 
-1. **直接嵌入**。上面的命令生成 `TrailKit/TrailKit.toc`、`Main.lua` 和 `Libs/LycheeUI/{embeds.xml,Runtime,Media}`。TOC 先列 `Libs\LycheeUI\embeds.xml`，再列 `Main.lua`。从 `ns.LycheeUI` 取引擎。
+1. **直接嵌入**。上面的命令生成 `TrailKit/TrailKit.toc`、`Main.lua` 和 `Libs/LycheeUI/{embeds.xml,Runtime,Media,LICENSE}`。TOC 先列 `Libs\LycheeUI\embeds.xml`，再列 `Main.lua`。从 `ns.LycheeUI` 取引擎。
 2. **独立依赖**。另选空目录，运行 `node $Starter ../linked/TrailKit --standalone --interface 120107`。同级安装完整的 `LycheeUI/LycheeUI.toc`。宿主 TOC 写 `## Dependencies: LycheeUI` 和 `Main.lua`。读取 `_G.LycheeUI2` 并传 `media=L.media`。不要同时再加载内嵌副本。
 3. **可选打包**。下面三条构建命令分别产出完整的内嵌包。静态样式在库后、宿主前加载。动态类名继续在 Lua 中处理。只安装其中一个。检查压缩包里只有一层 `TrailKit/`。
+
+**分发许可**。使用[完整套件](../README.md#下载)时，嵌入库会保留 [MIT 许可证](../LICENSE)，独立依赖模板会附上 `LICENSE-LycheeUI.txt`。保留这些文件和宿主自己的许可证。若使用首发 ZIP，请手动补上许可文件。
 
 ```powershell
 node tools/build.mjs ../TrailKit --mode dynamic --strict --out dist/TrailKit-dev.zip

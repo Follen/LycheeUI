@@ -70,7 +70,7 @@ Independent short runs showed slower selection and scrolling. In 41 alternating 
 
 验收时只向单独的 Agent 提供两份开发 ZIP 和一个空工作目录。它用交付的生成器创建 MoonWatch，查组件和材质，加入徽章、点击、动态主题及两张宿主私有图，严格检查后打三种包，再解压运行。原始接入发现两个易错点和一个实际绘制问题。
 
-1. 默认命令容易引用已安装的旧版。已把相邻目录解压和只读校验放到 Skill 快速路径。比对本机时只读交付清单中的八个文件，个人笔记保留。
+1. 默认命令容易引用已安装的旧版。已把相邻目录解压和只读校验放到 Skill 快速路径。比对本机时只读交付清单中的文件，个人笔记保留。
 2. 模板主色与 StudioKit 不同。复位检查先记录当前主题的原始值。已在中英文指引补充说明。
 3. 高度从 40 换到 52 并改圆角后再复位，原图有 1,106 个像素不同。胶囊现在能恢复原来的切片和采样，已扩展的贴片隐藏后留作复用。[原记录](experiments/20104/consumer-before.json)与[修复后记录](experiments/20104/consumer.json)保留了读值和画面哈希。
 
@@ -96,9 +96,9 @@ Of the 204 gallery screenshots, 189 matched the previous build byte for byte. Th
 
 8 份客户端接口快照和 4 份接入示例的 `issues`、`diagnostics` 均为空。每份库快照仍有 155 处 `unresolved`。在 120107 上，151 处是调用，含 86 处 `getmetatable` 和 `setmetatable`，另有 4 处动态挂钩。它表示检查器无法静态确定目标。模拟器操作使用 120107，其他接口只核对快照和加载清单。
 
-[发布前检查](../tools/release.mjs)会核对版本、清单、文档和接口。`--all` 还会执行文档里的示例。此版检查 34 份 Markdown、36 段 Lua、3 段 JSON 和去重后的 66 条命令，其中 54 条由文档检查器实际执行。另跑 16 项示例及记录测试。用 `--installed-skill` 可同时比对本机已安装的 8 个文件。它只读目录，不会删除或覆盖个人内容。独立复验发现预检的首行文字会妨碍脚本解析。预检成功后现在只输出一个 JSON 对象，测试会直接解析完整输出。
+[发布前检查](../tools/release.mjs)会核对版本、清单、文档和接口。`--all` 还会执行文档里的示例。此版检查 34 份 Markdown、36 段 Lua、3 段 JSON 和去重后的 66 条命令，其中 54 条由文档检查器实际执行。另跑 16 项示例及记录测试。用 `--installed-skill` 可同时比对本机已安装的 9 个文件（含 MIT 许可证）。它只读目录，不会删除或覆盖个人内容。独立复验发现预检的首行文字会妨碍脚本解析。预检成功后现在只输出一个 JSON 对象，测试会直接解析完整输出。
 
-The package check compared all 68 runtime files in each archive and exercised both load orders for six earlier builds. Eight client snapshots and four example addons had no reported issues or diagnostics. The validator could not statically resolve 155 targets per library snapshot. Only the retail 120107 interface was exercised in the emulator. Use `--installed-skill` for a read-only comparison of the eight installed files. The preflight now prints a single JSON object for automated consumers.
+The package check compared all 68 runtime files in each archive and exercised both load orders for six earlier builds. Eight client snapshots and four example addons had no reported issues or diagnostics. The validator could not statically resolve 155 targets per library snapshot. Only the retail 120107 interface was exercised in the emulator. Use `--installed-skill` for a read-only comparison of the nine installed files, including the MIT License. The preflight now prints a single JSON object for automated consumers.
 
 ## 如何复跑 · Reproduce
 

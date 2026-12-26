@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, renameSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { parseRelease } from './release-options.mjs'
 import { library } from './compile.mjs'
-import { addLibrary, saveZip } from './package.mjs'
+import { addLibrary, runtimeFiles, saveZip } from './package.mjs'
 import { checkArtifacts, encodeDelivery, hash, prepareDelivery } from './delivery.mjs'
 
 const { values } = parseRelease(process.argv.slice(2))
@@ -18,7 +18,7 @@ const check = manifest => execFileSync(process.execPath,
   [join(library, 'tests/verify_snapshot.mjs'), library, manifest], { stdio: ['ignore','ignore','inherit'], windowsHide: true })
 
 function freeze() {
-  const entries = [...files.keys()]
+  const entries = runtimeFiles()
   const count = ext => entries.filter(name => name.endsWith(ext)).length
   const build = Number(files.get('Runtime/Core/Core.lua').toString().match(/local VERSION=(\d+)/)?.[1])
   const version = files.get('Runtime/Core/Publish.lua').toString().match(/Library.versionString="([^"]+)"/)?.[1]
@@ -54,7 +54,7 @@ try {
     console.log(JSON.stringify(summary))
   }
   if (values.all || values.check || values.preflight) console.log(JSON.stringify({
-    checked:true, runtimeFiles:files.size, docs, installedSkill:values['installed-skill'] ? archives.skill.size : undefined,
+    checked:true, runtimeFiles:lock.runtimeFiles.length, docs, installedSkill:values['installed-skill'] ? archives.skill.size : undefined,
   }))
 } finally {
   if (values.freeze) rmSync(candidate,{force:true})

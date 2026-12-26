@@ -139,7 +139,7 @@ const art=Object.entries(glyphs).map(([key,v],i)=>{
 const layer=svg.slice(0,svg.indexOf('<path')).replace('stroke="white"','stroke="none"')+art.join("")+'</svg>'
 const painted=convert(["-background","none","rsvg:-","-resize","1024x512!","-depth","8","rgba:-"],layer)
 for(const [i,key] of Object.keys(glyphs).entries()){
-  const asset="Assets/Sources/Forever/"+key+".tga"
+  const asset="Assets/Sources/Icons/"+key+".tga"
   if(!existsSync(asset))continue
   const rgba=convert([asset,"-resize","64x64!","-depth","8","rgba:-"])
   for(let y=0;y<64;y++)rgba.copy(painted,((Math.floor(i/16)*64+y)*1024+i%16*64)*4,y*256,(y+1)*256)
