@@ -1,0 +1,18 @@
+## Interface: 120107, 16001, 50504, 11509, 20506, 38002, 120105, 120100
+## Title: LycheeUI Gallery
+## Version: 2.0.0
+## OptionalDeps: LycheeUI
+Shell.lua
+Controls.lua
+Forms.lua
+Charts.lua
+Media.lua
+Collections.lua
+Feedback.lua
+Settings.lua
+Layout.lua
+Timers.lua
+Glow.lua
+Badges.lua
+Bench.lua
+Run.lua

@@ -1,0 +1,30 @@
+[
+  {
+    "scale": 1,
+    "large": false,
+    "manual": 9,
+    "native": 1,
+    "sha256": "517c2e4279904b6e15998f07e3556d91a8777ebbb00433606e989f3cc9e82767"
+  },
+  {
+    "scale": 1,
+    "large": true,
+    "manual": 9,
+    "native": 1,
+    "sha256": "bc307cad7c4c4c78479a2b79779d3b984c16c53ddbd25d1434d7844e7ca62f01"
+  },
+  {
+    "scale": 0.8,
+    "large": false,
+    "manual": 9,
+    "native": 1,
+    "sha256": "2fa0b8cedfb488b890bdfe215eb462c3682c64bae07905d04971dae7c9fb153c"
+  },
+  {
+    "scale": 0.8,
+    "large": true,
+    "manual": 9,
+    "native": 1,
+    "sha256": "441f08fbe8ea6c272ab24d4a83b9cc1528b182b520cedf7c7dc5c6be3e2a18a5"
+  }
+]

@@ -1,9 +1,9 @@
-## Interface: 120105
-## Title: |cffE87983Lychee|r UI
-## Title-zhCN: |cffE87983荔枝|r界面
+## Interface: 120107, 16001, 50504, 11509, 20506, 38002, 120105, 120100
+## Title: |cffF25966Lychee|r UI
+## Title-zhCN: |cffF25966荔枝|r界面
 ## Notes: Shared native controls and motion for Lychee addons.
 ## Notes-zhCN: 荔枝插件共用的原生控件、主题与动效。
 ## Author: Lychee
-## Version: 1.0.2
+## Version: 2.0.0
 ## LoadOnDemand: 1
 embeds.xml

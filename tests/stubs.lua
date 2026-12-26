@@ -3,6 +3,7 @@
 local S={nodes={}}
 local N={}
 N.__index=function(self,key)
+ if (key=="GetTextColor" or key=="SetTextColor") and self._objectType=="Texture" then return nil end
  if key=="GetLineHeight" and self._objectType~="FontString" then return nil end
  return N[key]
 end
@@ -45,6 +46,8 @@ function N:GetLeft() return 0 end
 function N:GetTop() return self:GetHeight() end
 function N:IsMouseOver() return self.mouseOver==true end
 function N:UnregisterAllEvents() self.events={} end
+function N:DoesClipChildren() return self.clipsChildren or false end
+function N:SetClipsChildren(value) self.clipsChildren=value end
 function N:SetScale(v) self.scale=v end
 function N:GetScale() return self.scale or 1 end
 function N:GetEffectiveScale() return self:GetScale()*(self.parent and self.parent:GetEffectiveScale() or 1) end

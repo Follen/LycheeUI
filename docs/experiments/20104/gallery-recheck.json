@@ -1,0 +1,152 @@
+{
+  "reference": 20103,
+  "build": 20104,
+  "version": "2.0.0",
+  "same": 189,
+  "compared": 204,
+  "changed": {
+    "zhCN/settings-changed.png": {
+      "differentPixels": 288,
+      "box": "354x40+774+349",
+      "peak": "1799 (0.027451)"
+    },
+    "zhCN/settings-channels.png": {
+      "differentPixels": 288,
+      "box": "354x40+774+349",
+      "peak": "1799 (0.027451)"
+    },
+    "zhCN/settings-multi.png": {
+      "differentPixels": 288,
+      "box": "354x40+774+349",
+      "peak": "1799 (0.027451)"
+    },
+    "zhCN/settings-wheel.png": {
+      "differentPixels": 288,
+      "box": "354x40+774+349",
+      "peak": "1799 (0.027451)"
+    },
+    "zhCN/settings.png": {
+      "differentPixels": 288,
+      "box": "354x40+774+349",
+      "peak": "1799 (0.027451)"
+    },
+    "enUS/settings-changed.png": {
+      "differentPixels": 451,
+      "box": "443x50+967+436",
+      "peak": "2827 (0.0431373)"
+    },
+    "enUS/settings-channels.png": {
+      "differentPixels": 451,
+      "box": "443x50+967+436",
+      "peak": "2827 (0.0431373)"
+    },
+    "enUS/settings-multi.png": {
+      "differentPixels": 451,
+      "box": "443x50+967+436",
+      "peak": "2827 (0.0431373)"
+    },
+    "enUS/settings-wheel.png": {
+      "differentPixels": 451,
+      "box": "443x50+967+436",
+      "peak": "2827 (0.0431373)"
+    },
+    "enUS/settings.png": {
+      "differentPixels": 451,
+      "box": "443x50+967+436",
+      "peak": "2827 (0.0431373)"
+    },
+    "small/settings-changed.png": {
+      "differentPixels": 181,
+      "box": "283x32+619+279",
+      "peak": "2056 (0.0313725)"
+    },
+    "small/settings-channels.png": {
+      "differentPixels": 181,
+      "box": "283x32+619+279",
+      "peak": "2056 (0.0313725)"
+    },
+    "small/settings-multi.png": {
+      "differentPixels": 181,
+      "box": "283x32+619+279",
+      "peak": "2056 (0.0313725)"
+    },
+    "small/settings-wheel.png": {
+      "differentPixels": 181,
+      "box": "283x32+619+279",
+      "peak": "2056 (0.0313725)"
+    },
+    "small/settings.png": {
+      "differentPixels": 181,
+      "box": "283x32+619+279",
+      "peak": "2056 (0.0313725)"
+    }
+  },
+  "series": {
+    "zhCN": {
+      "same": 63,
+      "checked": 68
+    },
+    "enUS": {
+      "same": 63,
+      "checked": 68
+    },
+    "small": {
+      "same": 63,
+      "checked": 68
+    }
+  },
+  "keyRecorder": {
+    "20103": {
+      "composite": "354x40/7/nil/0,0,0,1,1,0,1,1",
+      "fresh": "354x40/1/25/0.50390625,0.75390625,0.50390625,0.80859375,0.99609375,0.75390625,0.99609375,0.80859375",
+      "agrees": false,
+      "initialMatchesGallery": true,
+      "reset": true
+    },
+    "20104": {
+      "composite": "354x40/1/25/0.50390625,0.75390625,0.50390625,0.80859375,0.99609375,0.75390625,0.99609375,0.80859375",
+      "fresh": "354x40/1/25/0.50390625,0.75390625,0.50390625,0.80859375,0.99609375,0.75390625,0.99609375,0.80859375",
+      "agrees": true,
+      "initialMatchesGallery": true,
+      "reset": true
+    }
+  },
+  "resetPixels": [
+    {
+      "test": "source",
+      "AE": 0
+    },
+    {
+      "test": "dynamic",
+      "AE": 0
+    },
+    {
+      "test": "auto",
+      "AE": 0
+    },
+    {
+      "test": "static",
+      "AE": 0
+    },
+    {
+      "test": "probe-color",
+      "AE": 0
+    },
+    {
+      "test": "probe-height",
+      "AE": 0
+    },
+    {
+      "test": "probe-radius",
+      "AE": 0
+    },
+    {
+      "test": "probe-both",
+      "AE": 0
+    },
+    {
+      "test": "plain",
+      "AE": 0
+    }
+  ]
+}

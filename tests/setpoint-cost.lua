@@ -3,8 +3,8 @@
 local S=dofile("tests/stubs.lua");S.Install()
 local manifest=assert(io.open("embeds.xml"));local xml=manifest:read("*a");manifest:close()
 local private={}
-for file in xml:gmatch('<Script file="([^"]+)"') do assert(loadfile(file=="Styles.lua" and arg[1] or file))("LycheeUI",private) end
-local L=LycheeUI
+for file in xml:gmatch('<Script file="([^"]+)"') do assert(loadfile(file=="Runtime/Styles/Styles.lua" and arg[1] or file))("LycheeUI",private) end
+local L=LycheeUI2
 local ctx=L:CreateContext({reducedMotion=true,elementDefaults={anchor={template=true,slotKinds={root="box"}},other={slotKinds={root="box"}}}})
 local C=ctx.C;local parent=CreateFrame("Frame",nil,UIParent);local frame=CreateFrame("Frame",nil,parent)
 local checks=0

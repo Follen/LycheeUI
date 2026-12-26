@@ -1,6 +1,6 @@
 -- Run from LycheeUI: lua tests/menu_font_writes.lua
 local S=dofile('tests/stubs.lua');S.Install()
-local private={};for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(file..'.lua'))('MenuFontWrites',private) end
+local private={};dofile('tests/load.lua')('MenuFontWrites',private)
 local checks=0
 local function check(value,message) checks=checks+1;assert(value,message) end
 local function near(a,b) return math.abs(a-b)<.000001 end
@@ -22,7 +22,7 @@ local function Instrument(measure)
  function state:Reset() self.writes,self.reads,self.requests=0,0,{} end
  return state
 end
-local ctx=LycheeUI:CreateContext({reducedMotion=true})
+local ctx=LycheeUI2:CreateContext({reducedMotion=true})
 local anchor=ctx.C.ChoiceTrigger(UIParent,100,function() end)
 local menu=Open(ctx,anchor,entries);local width=menu:GetWidth();ctx:CloseMenu()
 local state=Instrument(menu.measure);local nativeCount=#S.nodes
@@ -50,7 +50,7 @@ for round=1,10 do Open(ctx,anchor,entries,{kind='select',width=250});check(menu:
 check(state.writes==0 and state.reads==0,'explicit menu width bypasses label font and width measurement')
 
 -- Instance-dependent paths, sizes and flags must change between adjacent labels.
-local varied=LycheeUI:CreateContext({reducedMotion=true,elementDefaults={trigger={slotKinds={root='box'}}},elements={['menu.row']={instances={['trigger/number:2']={base={label={font='instance-font',fontSize=20,flags='OUTLINE'}}}}}}})
+local varied=LycheeUI2:CreateContext({reducedMotion=true,elementDefaults={trigger={slotKinds={root='box'}}},elements={['menu.row']={instances={['trigger/number:2']={base={label={font='instance-font',fontSize=20,flags='OUTLINE'}}}}}}})
 local variedAnchor=varied.C.ChoiceTrigger(UIParent,100,function() end);varied.C.Element(variedAnchor,'trigger')
 local mixed={{value=1,label='A moderately long first label'},{value=2,label='The second label uses a different font'},{value=3,label='A moderately long third label'}}
 local variedMenu=Open(varied,variedAnchor,mixed);varied:CloseMenu();local variedState=Instrument(variedMenu.measure)

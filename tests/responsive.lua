@@ -6,7 +6,7 @@ local count=0
 local function Check(value,message) count=count+1;assert(value,message) end
 local function Near(a,b) return math.abs(a-b)<.000001 end
 local function Frame(parent,w,h) local f=CreateFrame('Frame',nil,parent or UIParent);f:SetSize(w or 100,h or 40);return f end
-local function Context() return LycheeUI:CreateContext({reducedMotion=true}) end
+local function Context() return LycheeUI2:CreateContext({reducedMotion=true}) end
 local function Idle(ctx) return not ctx.layoutScheduler or not ctx.layoutScheduler.driver or not ctx.layoutScheduler.driver:GetScript('OnUpdate') end
 local function Condition(min,max,width,name) return {container=name or 'panel',minWidth=min,maxWidth=max,base={root={width=width}}} end
 

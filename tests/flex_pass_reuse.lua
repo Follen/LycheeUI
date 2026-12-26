@@ -1,6 +1,6 @@
 -- Native observation reuse still detects external changes and setter effects.
 local S=dofile('tests/stubs.lua');S.Install()
-local private={};for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(file..'.lua'))('FlexPassReuse',private) end
+local private={};dofile('tests/load.lua')('FlexPassReuse',private)
 local checks=0
 local function check(value,message) checks=checks+1;assert(value,message) end
 local function frame(parent,w,h)
@@ -9,7 +9,7 @@ local function frame(parent,w,h)
  return f
 end
 for _,vertical in ipairs({false,true}) do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C
  local host=frame(nil,300,100);local child=frame(host)
  local reads={};for _,key in ipairs({'IsShown','GetEffectiveScale','GetSize','GetPoint','GetNumPoints','GetWidth','GetHeight'}) do local fn=child[key];child[key]=function(self,...) reads[key]=(reads[key] or 0)+1;return fn(self,...) end end
  local l=(vertical and C.Column or C.Row)(host,{{frame=child,width=20,height=16}},{mode='flex'})
@@ -41,7 +41,7 @@ for _,vertical in ipairs({false,true}) do
  layout:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,300,100);local child=frame(host)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,300,100);local child=frame(host)
  local item={frame=child,width=40,height=20};local items={item};local l=C.Row(host,items,{mode='flex'});l:Layout()
  local generation=l.generation;l:SetItems(items);l:Layout();check(l.generation==generation,'unchanged sparse declarations keep the compiled inputs')
  item.ignored={value='business data'};l:SetItems(items);l:Layout();check(l.generation==generation and child.w==40,'ignored descriptor keys do not become input signatures')
@@ -63,7 +63,7 @@ do
  l:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,100,40);local a,b=frame(host),frame(host,30,16)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,100,40);local a,b=frame(host),frame(host,30,16)
  local notifications=0;local l=C.Row(host,{{frame=a,grow=1,height=16},{frame=b,grow=1,height=16}},{mode='flex',onLayout=function() notifications=notifications+1 end})
  local width=a.SetWidth;a.SetWidth=function(self,value) width(self,value);self.h=77;error('width failed after modifying both axes') end
  check(not pcall(l.Layout,l) and a.w==45 and a.h==77,'failed native setter can modify both axes before reporting failure')
@@ -79,19 +79,23 @@ do
  a.SetWidth=width;l:Release();check(a._lycheeLayoutFields.width==successor,'old release does not clear the succeeding field owner');successor:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,300,100)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,300,100)
  local label=host:CreateFontString(nil,'OVERLAY');label:SetFont('font',14,'');label:SetWordWrap(true);label:SetText('text that wraps across several lines');label:SetWidth(40)
  label.GetSize=function(self) return self.w,self.h end
  local font=label.GetFont;local fonts=0;label.GetFont=function(self) fonts=fonts+1;return font(self) end
  local l=C.Row(host,{{frame=label,width=40,height='content'}},{mode='flex'});fonts=0;l:Layout()
- check(fonts==2,'immediate natural measurement reuses the just-read font signature; final wrapping read stays live')
+ check(fonts==1,'natural height and final wrap share the native signature for this pass')
+ local first=label:GetHeight()
+ label:SetFont('font',20,'');fonts=0;l:Layout()
+ check(fonts==2 and label:GetHeight()>first,'a changed signature is checked then recaptured for wrapping')
+ label:SetFont('font',14,'');l:Layout()
  local height=label:GetHeight();label:SetText('x');l:Layout();check(label:GetHeight()<height,'direct text updates still invalidate the content signature')
  label:SetFont('font',20,'');l:Layout();check(label:GetHeight()==24,'direct font updates still recompute content height')
  local w,h=C.MeasureText(label);check(w>0 and h==24,'public text measurement retains its own live inputs')
  l:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,300,100)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,300,100)
  local label=host:CreateFontString(nil,'OVERLAY');label:SetFont('font',14,'');label:SetText('text')
  local original=C.MeasureText;local calls=0
  C.MeasureText=function() calls=calls+1;return 123,45 end

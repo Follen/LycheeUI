@@ -1,11 +1,11 @@
 -- Run from LycheeUI: lua tests/flex_layouts.lua
 local S=dofile('tests/stubs.lua');S.Install()
 local private={}
-for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(file..'.lua'))('FlexLayouts',private) end
+dofile('tests/load.lua')('FlexLayouts',private)
 local checks=0
 local function check(value,message) checks=checks+1;assert(value,message) end
 local function near(a,b) return math.abs(a-b)<.00001 end
-local ctx=LycheeUI:CreateContext({reducedMotion=true});local C=ctx.C
+local ctx=LycheeUI2:CreateContext({reducedMotion=true});local C=ctx.C
 local parent=CreateFrame('Frame',nil,UIParent);parent:SetSize(300,100)
 local function frame(w,h,p)
  local f=CreateFrame('Frame',nil,p or parent);f:SetSize(w or 20,h or 10)
@@ -18,7 +18,7 @@ end
 local function row(items,options)
  options=options or {};options.mode='flex';return C.Row(parent,items,options)
 end
-check(LycheeUI.layoutModes.flex,'enhanced mode advertises capability')
+check(LycheeUI2.layoutModes.flex,'enhanced mode advertises capability')
 do
  local a,b,c=frame(),frame(),frame()
  local l=row({{frame=a,width=20,grow=1,maxWidth=30},{frame=b,width=20,grow=1,maxWidth=80},{frame=c,width=20,grow=1}},{width=210,height=30})
@@ -288,7 +288,7 @@ do
  audit(callbackBox:GetHeight()==90 and callbackBox._lycheeLayoutFields.height==takeover,'height ownership acquired during content width submission blocks the older height write')
  callbackLayout:Release();takeover:Release();C.ReleaseBox(callbackBox)
  local target=frame(30,20);C.Box(target,{padding=4});local original=target._lycheeBoxValues
- local other=LycheeUI:CreateContext({reducedMotion=true})
+ local other=LycheeUI2:CreateContext({reducedMotion=true})
  audit(target._lycheeBoxContext==ctx and not pcall(other.C.Box,target,99) and target:GetWidth()==30 and target._lycheeBoxValues==original,'foreign Context Box rejects metadata takeover before native or rule mutation')
  C.Box(target,25);audit(not target._lycheeBoxContext,'same Context scalar replacement clears Box context registration')
  local newcomer=frame(10,10,target);local _,owned=other.C.Box(target,{layout='row',items={newcomer}})

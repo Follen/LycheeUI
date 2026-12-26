@@ -1,0 +1,7 @@
+{
+  "materials": {
+    "source": "Materials.lua",
+    "atlas": true,
+    "exclusiveDir": "Swatches"
+  }
+}

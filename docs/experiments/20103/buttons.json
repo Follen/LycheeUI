@@ -1,0 +1,32 @@
+{
+  "rest": {
+    "library": "4370c36726b9832d108c8d4c3b0911721f1b9d5fb9fe1666f39fa38935b0e352",
+    "native": "4370c36726b9832d108c8d4c3b0911721f1b9d5fb9fe1666f39fa38935b0e352",
+    "equal": true
+  },
+  "hover": {
+    "library": "814ec333a7dfa35d558156785e45c248488a808a839271684705e04150eafc17",
+    "native": "814ec333a7dfa35d558156785e45c248488a808a839271684705e04150eafc17",
+    "equal": true
+  },
+  "press": {
+    "library": "5ab4939661557696a17afaf91b4f7bd83ad42bf1181731d213d5d2777f757762",
+    "native": "6c03df8020afd343f5cd70a47dbb92bab1a2f34a1258d0299fa7b44e3e6beaa2",
+    "equal": false
+  },
+  "drag-off": {
+    "library": "4370c36726b9832d108c8d4c3b0911721f1b9d5fb9fe1666f39fa38935b0e352",
+    "native": "5ab4939661557696a17afaf91b4f7bd83ad42bf1181731d213d5d2777f757762",
+    "equal": false
+  },
+  "cancel": {
+    "library": "4370c36726b9832d108c8d4c3b0911721f1b9d5fb9fe1666f39fa38935b0e352",
+    "native": "4370c36726b9832d108c8d4c3b0911721f1b9d5fb9fe1666f39fa38935b0e352",
+    "equal": true
+  },
+  "disabled": {
+    "library": "20c87f45a0eae7bcb741b869141b5801cef6da3b1ef83aa6359b5a852eb135f7",
+    "native": "1d9e7c30155fcf3f6004aba87e62acc613a1bd37fecb474688b7424c4aca5267",
+    "equal": false
+  }
+}

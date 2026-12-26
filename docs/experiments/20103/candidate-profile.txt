@@ -1,0 +1,53 @@
+build	20103
+one row	operations	100	paints	100	added UI objects	0
+? stubs.lua#5	20150
+IsShown stubs.lua#31	1750
+ClipRow Components.lua#1619	1200
+SetPoint stubs.lua#40	1100
+? Publish.lua#49	1000
+Fire stubs.lua#10	500
+Variable Components.lua#1450	500
+? Components.lua#157	400
+FindRow Components.lua#1452	300
+GetHeight stubs.lua#38	300
+GetHitRectInsets stubs.lua#144	300
+IsMouseEnabled stubs.lua#145	300
+one changed key	operations	100	paints	100	added UI objects	0
+? stubs.lua#5	17000
+IsShown stubs.lua#31	1700
+ClipRow Components.lua#1619	1200
+Variable Components.lua#1450	600
+? Components.lua#157	500
+? Publish.lua#49	300
+GetHeight stubs.lua#38	300
+GetHitRectInsets stubs.lua#144	300
+IsMouseEnabled stubs.lua#145	300
+IsVisible stubs.lua#32	300
+FindRow Components.lua#1452	200
+IsReducedMotion Core.lua#99	200
+hover cycle	operations	100	paints	0	added UI objects	0
+? stubs.lua#5	11500
+OwnsStyle Styles.lua#804	1400
+? Components.lua#157	1200
+? Publish.lua#49	700
+ResolveValue Core.lua#67	700
+RuleValue Styles.lua#712	700
+SetVertexColor stubs.lua#88	600
+IsEnabled stubs.lua#109	500
+OwnsTargetStyle Styles.lua#785	400
+Value Components.lua#12	400
+Value Styles.lua#532	300
+? Styles.lua#1280	200
+new context	operations	100	paints	0	added UI objects	0
+? Publish.lua#49	100
+? Widgets.lua#7	100
+AttachWidgets Widgets.lua#16	100
+Components Publish.lua#23	100
+CreateClientGate ClientGate.lua#14	100
+CreateContext Core.lua#27	100
+_DefaultTheme Theme.lua#212	100
+_HasCompiled Elements.lua#157	100
+_LoadComponent Publish.lua#44	100
+attachStyles Styles.lua#527	100
+create Components.lua#6	100
+step profile.lua#45	100

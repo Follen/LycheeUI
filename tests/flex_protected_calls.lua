@@ -3,9 +3,9 @@
 local S=dofile('tests/stubs.lua');S.Install()
 local prefix=arg and arg[1]=='embedded' and '../LycheeGroup/addon/LycheeGroup/Libs/LycheeUI/' or arg and arg[1]=='round4' and '../LycheeGroup/.lycheedev/responsive-layout/before-memory-LycheeUI/' or arg and arg[1]=='projection-baseline' and '../LycheeGroup/.lycheedev/responsive-layout/flex-style-projection-baseline/' or ''
 local private={}
-for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(prefix..file..'.lua'))('ProtectedCalls',private) end
+dofile('tests/load.lua')('ProtectedCalls',private,prefix)
 local scenario=arg and (arg[2] or arg[1])
-local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C
+local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C
 local parent=CreateFrame('Frame',nil,UIParent);parent:SetSize(720,640)
 if scenario=='condition' then C.Container(parent,'protected-host') end
 local items={}

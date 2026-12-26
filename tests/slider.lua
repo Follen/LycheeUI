@@ -7,7 +7,7 @@ return function(S,library,check,near)
  })
  local input=control.slider
  check(input.kind=="Frame" and control.thumb.kind=="Button","commit-on-release uses a manual track and a button thumb")
- check(input:GetHeight()==24 and control.thumb:GetWidth()==8 and control.thumb:GetHeight()==12,"manual slider preserves its track hit area and thumb geometry")
+ check(input:GetHeight()==24 and control.thumb:GetWidth()==14 and control.thumb:GetHeight()==14,"manual slider preserves its track hit area and matches the native handle")
  local cursor,pressed=0,false
  local oldCursor,oldMouse=GetCursorPosition,IsMouseButtonDown
  GetCursorPosition=function() return cursor,0 end

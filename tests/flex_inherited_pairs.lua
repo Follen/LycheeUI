@@ -1,6 +1,6 @@
 -- Exact successful native pairs transfer with the actual field/point owner.
 local S=dofile('tests/stubs.lua');S.Install()
-local private={};for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do local dir=arg and arg[1]=='embedded-layout' and file=='Layouts' and '../LycheeGroup/addon/LycheeGroup/Libs/LycheeUI/' or '';assert(loadfile(dir..file..'.lua'))('InheritedPairs',private) end
+local private={};dofile('tests/load.lua')('InheritedPairs',private,nil,{Layouts=arg and arg[1]=='embedded-layout' and '../LycheeGroup/addon/LycheeGroup/Libs/LycheeUI/Layouts.lua' or nil})
 local checks,failures=0,{}
 local function check(value,message) checks=checks+1;if not value then failures[#failures+1]=message;print('[FAIL] '..message) end end
 local function single(value) if value==0 then return 0 end;local sign=value<0 and -1 or 1;local m,e=math.frexp(math.abs(value));return sign*math.ldexp(math.floor(m*16777216+.5)/16777216,e) end
@@ -23,7 +23,7 @@ local function quantized(parent)
 end
 local previousPhysical=GetPhysicalScreenSize;GetPhysicalScreenSize=function() return 2560,1440 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local host=frame(nil,300,100);host:SetScale(.71111112833023071)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local host=frame(nil,300,100);host:SetScale(.71111112833023071)
  local items={};for i=1,24 do items[i]={frame=quantized(host),width=20,height=16} end
  local first=ui.C.Row(host,items,{mode='flex',gap=3});first:Layout();writes.width,writes.height,writes.points=0,0,0
  local second=ui.C.Row(host,items,{mode='flex',gap=3});local ticks=0;debug.sethook(function() ticks=ticks+1 end,'',100);second:Layout();debug.sethook()
@@ -40,7 +40,7 @@ do
  first:Release();second:Release();third:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local host=frame(nil,100,40);host:SetScale(.71111112833023071);local child=quantized(host)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local host=frame(nil,100,40);host:SetScale(.71111112833023071);local child=quantized(host)
  local old=ui.C.Row(host,{{frame=child,width=20,height=16}},{mode='flex'});old:Layout()
  local setter=child.SetWidth;child.SetWidth=function() error('native write rejected before changing geometry') end
  old:SetItems({{frame=child,width=30,height=16}});check(not pcall(old.Layout,old),'old owner can retain a last successful pair after a failed new request')
@@ -50,7 +50,7 @@ do
  old:Release();clean:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local host=frame(nil,300,100);host:SetScale(.71111112833023071);local child=quantized(host)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local host=frame(nil,300,100);host:SetScale(.71111112833023071);local child=quantized(host)
  local a=ui.C.Row(host,{{frame=child,width=20,height=16}},{mode='flex'});a:Layout()
  local b=ui.C.Row(host,{{frame=child,manageWidth=false,height=18,managePoints=false}},{mode='flex'});b:Layout()
  writes.width,writes.height,writes.points=0,0,0
@@ -65,7 +65,7 @@ do
  a:Release();b:Release();c:Release();scaled:Release();moved:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local host=frame(nil,100,40);host:SetScale(.71111112833023071);local child=quantized(host)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local host=frame(nil,100,40);host:SetScale(.71111112833023071);local child=quantized(host)
  local first=ui.C.Row(host,{{frame=child,width=20,height=16}},{mode='flex'});first:Layout()
  local setter=child.SetWidth;local successor;local nested=false
  local retry=ui.C.Row(host,{{frame=child,width=30,height=16}},{mode='flex'})
@@ -81,10 +81,10 @@ do
 end
 do
  local host=frame(nil,100,40);local child=frame(host);child.GetSize=function(self) return self.w,self.h end
- local nextUI=LycheeUI:CreateContext({reducedMotion=true});local live
+ local nextUI=LycheeUI2:CreateContext({reducedMotion=true});local live
  local weak=setmetatable({},{__mode='v'})
  do
-  local oldUI=LycheeUI:CreateContext({reducedMotion=true});local old=oldUI.C.Row(host,{{frame=child,width=20,height=16}},{mode='flex'});old:Layout()
+  local oldUI=LycheeUI2:CreateContext({reducedMotion=true});local old=oldUI.C.Row(host,{{frame=child,width=20,height=16}},{mode='flex'});old:Layout()
   weak[1],weak[2]=oldUI,old
   live=nextUI.C.Row(host,{{frame=child,width=20,height=16}},{mode='flex'});live:Layout();old:Release()
  end
@@ -93,10 +93,10 @@ do
  live:Release()
 end
 do
- local nextUI=LycheeUI:CreateContext({reducedMotion=true});local host=frame(nil,100,40);local child=frame(host)
+ local nextUI=LycheeUI2:CreateContext({reducedMotion=true});local host=frame(nil,100,40);local child=frame(host)
  local weak=setmetatable({},{__mode='v'});local pending
  do
-  local oldUI=LycheeUI:CreateContext({reducedMotion=true});local old=oldUI.C.Row(host,{child},{mode='flex'});old:Layout();weak[1],weak[2]=oldUI,old
+  local oldUI=LycheeUI2:CreateContext({reducedMotion=true});local old=oldUI.C.Row(host,{child},{mode='flex'});old:Layout();weak[1],weak[2]=oldUI,old
   pending=nextUI.C.Row(host,{child},{mode='flex'});pending:PrepareLayout()
   check(pending.records[child].ownerWidth==old,'live prepared batches keep their owner snapshot until the lease is checked')
   old:Release()
@@ -113,7 +113,7 @@ do
  pending:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local host=frame(nil,100,40);local child=frame(host);local l=ui.C.Row(host,{{frame=child,width=20,height=16}},{mode='flex'});l:Layout()
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local host=frame(nil,100,40);local child=frame(host);local l=ui.C.Row(host,{{frame=child,width=20,height=16}},{mode='flex'});l:Layout()
  local setter=child.SetWidth;child.SetWidth=function(self,value) setter(self,value);l:CommitLayout() end
  l:SetItems({{frame=child,width=40,height=22}});l:Layout()
  check(not l.dirty and child.w==40 and child.h==l.records[child].committedH,'nested no-op commit cannot clear an active outer batch owner snapshot')

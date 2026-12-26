@@ -14,7 +14,7 @@ end
 local ids={};for i=1,1000 do ids[i]=i end
 local function build(kind)
  local rule=kind=="catalog" and {} or kind=="fixed" and {base={root={height=60}}} or kind=="classes" and {classes="h-64"} or {conditions={{container="panel",minWidth=0,base={root={height=60}}}}}
- local ui=LycheeUI:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root="box",label="text"}}},elements={row=rule}})
+ local ui=LycheeUI2:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root="box",label="text"}}},elements={row=rule}})
  local parent=CreateFrame("Frame",nil,UIParent);parent:SetSize(600,200);ui.C.Container(parent,"panel")
  return ui,parent
 end
@@ -55,7 +55,7 @@ for _,kind in ipairs({"catalog","fixed","conditional","classes"}) do case("rekey
  check(ui.elements[host].key==1020,"allocation diagnostic skipped identity updates")
 end) end
 case("different rules, variants and slots",function()
- local ui=LycheeUI:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root="box",child="box"}},other={template=true,slotKinds={root="box",child="box"}}},elements={row={base={root={height=40},child={width=20}},variants={tall={base={root={height=80}}}},instances={one={base={root={width=80}}},three={base={root={width=120}}}}},other={base={root={width=160}}}}})
+ local ui=LycheeUI2:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root="box",child="box"}},other={template=true,slotKinds={root="box",child="box"}}},elements={row={base={root={height=40},child={width=20}},variants={tall={base={root={height=80}}}},instances={one={base={root={width=80}}},three={base={root={width=120}}}}},other={base={root={width=160}}}}})
  local C=ui.C;local host=CreateFrame("Frame",nil,UIParent);host:SetSize(50,30)
  local a,b=CreateFrame("Frame",nil,host),CreateFrame("Frame",nil,host);a:SetWidth(7);b:SetWidth(9);local slots={root=host,child=a}
  C.Element(host,"row",{template="row",key="one",slots=slots});local controller=host.styleController
@@ -77,7 +77,7 @@ case("Clear still reuses its physical pool",function()
  result:Release()
 end)
 case("terminal callbacks and pressed key",function()
- local ui=LycheeUI:CreateContext({reducedMotion=true});local observed=setmetatable({},{__mode="k"})
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local observed=setmetatable({},{__mode="k"})
  local selected=0
  local function callback(name)
   local payload={name=name};observed[payload]=name
@@ -97,7 +97,7 @@ case("terminal callbacks and pressed key",function()
 end)
 case("new business key projects current state",function()
  for _,state in ipairs({"checked","disabled"}) do
-  local ui=LycheeUI:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root="box",label="text"}}},elements={row={base={root={height=20}},states={checked={root={height=80}},disabled={root={height=40}},selected={root={height=100}}}}}})
+  local ui=LycheeUI2:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root="box",label="text"}}},elements={row={base={root={height=20}},states={checked={root={height=80}},disabled={root={height=40}},selected={root={height=100}}}}}})
   local result=ui.C.List(UIParent,200,100,20)
   ui.C.Element(result,"list",{rowTemplate="row",rowElementState=function(key,index,name) if key==1 and name==state then return true end end})
   result:SetItems({1},function() end);local row=result.rows[1]
@@ -106,7 +106,7 @@ case("new business key projects current state",function()
   check(row:GetHeight()==20 and result:GetContentHeight()==20,"new key inherited state geometry")
   result:Release()
  end
- local ui=LycheeUI:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root="box"}}},elements={row={states={disabled={root={height=30}}}}}})
+ local ui=LycheeUI2:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root="box"}}},elements={row={states={disabled={root={height=30}}}}}})
  local result=ui.C.List(UIParent,200,100,20);result:SetRowInitializer(function(row) row:SetEnabled(false) end)
  ui.C.Element(result,"list",{rowTemplate="row",rowElementState=function(key,index,name) if key==1 and name=="disabled" then return false end end})
  result:SetItems({1},function() end);check(result.rows[1]:IsEnabled(),"explicit enabled projection was not applied")
@@ -114,7 +114,7 @@ case("new business key projects current state",function()
  result:Release()
 end)
 case("released semantic anchor references",function()
- local ui=LycheeUI:CreateContext({reducedMotion=true});local host=CreateFrame("Frame",nil,UIParent)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local host=CreateFrame("Frame",nil,UIParent)
  ui.C.Element(host,"anchored",{classes={base={root={points={{"LEFT","@later","RIGHT",0,0}}}}}})
  check(ui.elementReferences.later[host],"semantic anchor fixture lacks its source reference")
  ui.C.ReleaseElement(host)

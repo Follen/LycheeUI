@@ -1,11 +1,11 @@
 -- Run from LycheeUI: lua tests/flow_list.lua
 local S=dofile('tests/stubs.lua');S.Install()
 local private={}
-for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(file..'.lua'))('FlowList',private) end
+dofile('tests/load.lua')('FlowList',private)
 local checks=0
 local function check(value,message) checks=checks+1;assert(value,message) end
 local function near(a,b) return math.abs(a-b)<.00001 end
-local ctx=LycheeUI:CreateContext({reducedMotion=true});local C=ctx.C
+local ctx=LycheeUI2:CreateContext({reducedMotion=true});local C=ctx.C
 local parent=CreateFrame('Frame',nil,UIParent);parent:SetSize(500,500)
 local function drain(list,limit)
  local flow=list.flowText;local frames=0

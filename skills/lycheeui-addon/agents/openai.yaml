@@ -1,0 +1,4 @@
+interface:
+  display_name: "LycheeUI 魔兽插件开发"
+  short_description: "用 LycheeUI 编写魔兽插件、主题样式与交互，检查并编译发布包"
+  default_prompt: "使用 $lycheeui-addon 为我的魔兽插件搭建一个可换色的面板，验证交互，并用可选编译器打包。"

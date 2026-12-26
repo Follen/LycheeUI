@@ -1,0 +1,65 @@
+[
+  {
+    "name": "start",
+    "count": 5,
+    "callbacks": 0,
+    "kinds": "spin,busy,waiting,fade,reveal",
+    "alpha": 0.22644497454166412,
+    "x": 124,
+    "sha256": "256c189e9086f95fa366076c96b59efc981acfb9ed14db450ca868598915c7b5"
+  },
+  {
+    "name": "progress",
+    "count": 5,
+    "callbacks": 0,
+    "kinds": "spin,busy,waiting,fade,reveal",
+    "alpha": 0.5697840452194214,
+    "x": 124,
+    "sha256": "0733e38e1c21153ba9674d26f8c0d2948be3dbe0086a2eada59417215bcecc86"
+  },
+  {
+    "name": "interrupt",
+    "count": 5,
+    "callbacks": 0,
+    "kinds": "spin,busy,waiting,fade,reveal",
+    "alpha": 0.4451451599597931,
+    "x": 256,
+    "sha256": "a9f40c27d16aaa5985d2d76566ef5a110f957f6196c5c27f91e9db3f039fb541"
+  },
+  {
+    "name": "end",
+    "count": 3,
+    "callbacks": 0,
+    "kinds": "spin,busy,waiting,-,-",
+    "alpha": 0.10000000149011612,
+    "x": 360,
+    "sha256": "034ff42cbddcc1b1d0f6bc7ec122ada06da3e9404259fe4fef89ce97374ab58b"
+  },
+  {
+    "name": "close",
+    "count": 0,
+    "callbacks": 0,
+    "kinds": "-,-,-,-,-",
+    "alpha": 0.10000000149011612,
+    "x": 360,
+    "sha256": "2cae4b37cbeec2fd7047039f44268a1261f5cfaa748a657a72b79362e3d40b26"
+  },
+  {
+    "name": "restart",
+    "count": 3,
+    "callbacks": 1,
+    "kinds": "spin,busy,waiting,-,-",
+    "alpha": 1,
+    "x": 360,
+    "sha256": "43305f84de4bb06e8137ce2bf3fac2584fd84f5694b7fbbf541cc2df86854531"
+  },
+  {
+    "name": "reduced",
+    "count": 0,
+    "callbacks": 1,
+    "kinds": "-,-,-,-,-",
+    "alpha": 1,
+    "x": 360,
+    "sha256": "6d75aecf3a94920f717d70088ee3698f2ebae264991994a88ae7e088ebfaeb9f"
+  }
+]

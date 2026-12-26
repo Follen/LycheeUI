@@ -1,0 +1,26 @@
+Version	2.1.0	module KiB	979.2373046875
+context            n=25 ms=11.00 retained_KiB=1793.20 nodes=0
+button             n=100 ms=3.00 retained_KiB=635.26 nodes=200
+styled_button      n=100 ms=19.00 retained_KiB=2256.35 nodes=900
+hover-out          n=5000 ms=82 rounds=90,92,71,58,82 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+styled-hover       n=5000 ms=408 rounds=416,408,355,438,313 paused_KiB=0.375 retained_delta=0.000 nodes_delta=0
+styled-press       n=5000 ms=722 rounds=692,737,781,717,722 paused_KiB=0.375 retained_delta=0.000 nodes_delta=0
+switch-classes     n=1000 ms=32 rounds=32,33,32,31,33 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+scroll-pixel       n=3000 ms=35 rounds=38,35,33,36,34 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+scroll-row         n=2000 ms=227 rounds=227,226,236,232,219 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+dirty-items        n=2000 ms=127 rounds=114,157,164,126,127 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+patch-content      n=20000 ms=25 rounds=25,25,25,25,24 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+ring-change        n=20000 ms=30 rounds=30,30,29,34,37 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+party-change       n=20000 ms=62 rounds=65,62,63,58,55 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+stack-change       n=20000 ms=58 rounds=58,58,58,59,57 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+hide-resume        n=5000 ms=6 rounds=6,5,4,8,7 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+grid-pixel         n=3000 ms=2 rounds=2,2,1,2,2 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+grid-row           n=2000 ms=4 rounds=2,4,4,4,3 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+one-row moves	1000	paints	1000	cells	11
+meter-change       n=20000 ms=53 rounds=52,54,55,53,47 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+meter-same         n=20000 ms=15 rounds=13,12,16,16,15 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+heatmap-1-of-256   n=20000 ms=17 rounds=17,17,17,17,17 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+plot-400-in-40     n=1000 ms=61 rounds=64,65,61,53,53 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+slot-change        n=20000 ms=62 rounds=62,64,62,62,56 paused_KiB=0.018 retained_delta=0.000 nodes_delta=0
+log-batched        n=2000 ms=20 rounds=21,20,20,18,20 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+idle	0

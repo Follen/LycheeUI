@@ -2,28 +2,12 @@
   "schema": 1,
   "library": "LycheeUI",
   "status": "frozen",
-  "version": "1.0.2",
-  "note": "V1.0.2 冻结版本（loadVersion 10002）：为 C.List 合入 changedKeys 增量刷新（Keyed Reconciliation），固定行高且 render 未变、无 rowElementKey 时仅重绘脏键及新显/重绑行，变高或切换 render 自动回退全量渲染；兼容正式服（Retail）与无限服（Forever）。运行文本使用 LF，当前内容由 SHA-256 固定。",
+  "version": "2.0.0",
+  "note": "v2.0.0（内部加载序号 20104）。29 个 Lua 模块、嵌入清单和 38 个通用 TGA 已按 SHA-256 固定。Client Gate 隔离客户端能力，产品素材由各插件提供。",
   "runtimeFiles": [
     {
-      "path": "Components.lua",
-      "sha256": "a0bb11ded411f104d6ac931a287e9eb8a5e7431f7c1fb44f38b1e016f40cbb14"
-    },
-    {
-      "path": "Core.lua",
-      "sha256": "a0620543294ae8f94e4e46b53af24f67632a0d0c285381fc6922ffbec739158c"
-    },
-    {
-      "path": "Elements.lua",
-      "sha256": "1a2cf204d76e0dc538b0a77e7f33df81dfa291b8a246151aa4c2ab0e62f987e9"
-    },
-    {
-      "path": "embeds.xml",
-      "sha256": "1a36c42e52eb13bd4785ba483dcb1f2e519b1276d9a097b33684b73551c5e7c3"
-    },
-    {
-      "path": "Layouts.lua",
-      "sha256": "28103590e509213fe5da0f807cde87e2bcad63266242d2b90390d58f4140432d"
+      "path": "Media/arcs.tga",
+      "sha256": "2dd6d342e962811856a3b82ee284ab79e0be57cf2b846160be50a04cf1a35e5d"
     },
     {
       "path": "Media/arrow.tga",
@@ -36,6 +20,14 @@
     {
       "path": "Media/book.tga",
       "sha256": "ac017a1a6244bb94fb175efdb64d4c56b58c72e71a47fbc96305f618ec56c385"
+    },
+    {
+      "path": "Media/borders.tga",
+      "sha256": "02ca825e245f62c284f8d828de4679ce6a83d6e7ac86cae5f23668bb3fadcbe1"
+    },
+    {
+      "path": "Media/capsules.tga",
+      "sha256": "96e08ed6d59e38a0186e65d0d16d39565c4ae98470fba8edd540d3d27ad2c9fa"
     },
     {
       "path": "Media/caution.tga",
@@ -54,8 +46,32 @@
       "sha256": "756dd35d3c7c393d6acc4c6109439f02ff0ba342dd82b1451d93ae3bc7a1424e"
     },
     {
+      "path": "Media/color-controls.tga",
+      "sha256": "5f3a08f88b23b2ad9218656dff68c04ef26fa102a56194dd5bbdcecf8311815c"
+    },
+    {
+      "path": "Media/color-wheel.tga",
+      "sha256": "36001bd45b65318cc9906612a10bb7564923e505fce3f8d65fa1e2e664525888"
+    },
+    {
       "path": "Media/decline.tga",
       "sha256": "a2b846a146af2ad86c904dad55446c7da3a01c38bf2f7217faaa18af3d00c06d"
+    },
+    {
+      "path": "Media/glow-ant.tga",
+      "sha256": "b36389328fc9744d7d1e9c72c184c80ced8ce79645fcb7561a552b9632caf83f"
+    },
+    {
+      "path": "Media/glow-loop.tga",
+      "sha256": "1ac8383d32c602ddc8a11bcf823dbc0af62957b67fc8b0eb3b7c3d9fdb5f776d"
+    },
+    {
+      "path": "Media/glow-pixel.tga",
+      "sha256": "bd24c08b50aa2b49a229397bdaf1f29509fa688e61dd9b08947242354c115377"
+    },
+    {
+      "path": "Media/glow.tga",
+      "sha256": "05d2934bf8fda964d650107c8418f387e2a5318f12160b461dbda6c49917b050"
     },
     {
       "path": "Media/heart.tga",
@@ -70,8 +86,32 @@
       "sha256": "3842cf0e05c57441da86894559b30b17bf97055b301cd076003b119da5f8a5b5"
     },
     {
+      "path": "Media/indicator.tga",
+      "sha256": "a9804b13727b27aa309b3c9399bd228dd4cfba9bc44ce1a93cf7a423096108af"
+    },
+    {
+      "path": "Media/mask-10.tga",
+      "sha256": "f5c27b3bc8bad96539dd16d4cfb0b3e9db9e7531146ff1b74fcbbbc4729f2bf3"
+    },
+    {
+      "path": "Media/mask-33.tga",
+      "sha256": "4b6fad45a48cde110488ce059645ce81185a53ff45056bb1e721efffd0cc6f5e"
+    },
+    {
+      "path": "Media/mask-50.tga",
+      "sha256": "9d5ec69f3354167651fc851a3a19e86b448f5c1727659366be6a75d3882b091b"
+    },
+    {
+      "path": "Media/pictograms.tga",
+      "sha256": "f1b68730b8fbb9339597f250eb7ecf4f6cfb3abaaf2aec961e1153fe0d7dae35"
+    },
+    {
       "path": "Media/plus.tga",
       "sha256": "07311c36e089b733d8e4dbb5ae5a2b68cc3e746e9a047be4a434e8dafa5e9fb6"
+    },
+    {
+      "path": "Media/rails.tga",
+      "sha256": "a824d776eb692f8275b5666b01e730dda6fcfb9f732709c025ef9d161caae378"
     },
     {
       "path": "Media/refresh.tga",
@@ -80,6 +120,10 @@
     {
       "path": "Media/rounded-corner.tga",
       "sha256": "6c5203e7c6caede452ff5a34e6a356f2e7caef376cd3d1a4ac40353e340b9e5a"
+    },
+    {
+      "path": "Media/rounded-ends.tga",
+      "sha256": "02740f558117366b32d7766a3f62061f640d12c1cb0cda4c13974cdf8dd1468a"
     },
     {
       "path": "Media/search.tga",
@@ -106,31 +150,135 @@
       "sha256": "356c7b119618c92d25d747992cc1aa7cb1c9187ff18166393db36a967b296e34"
     },
     {
-      "path": "Menu.lua",
-      "sha256": "39612002049c15b4e0628afdfe6d508acec3d747a3644a758e0a5feb69cbf259"
+      "path": "Media/surfaces.tga",
+      "sha256": "0badf97c4bfaf234f00489c405e7c9afa693ce47f058bfbdf3eb661cca078b16"
     },
     {
-      "path": "Motion.lua",
-      "sha256": "15fc4809e69077de512ba0ec480fb6a1c58023a1b249a38d2cb6562625f74afc"
+      "path": "Media/symbols.tga",
+      "sha256": "5f86adff8fa3841b086ec5d8602eebeb8eadc904dd70ce6df29e428ae181d3b3"
     },
     {
-      "path": "Native.lua",
-      "sha256": "1e52ad3545188dcf943f475e384d3791967bb791d578fc054c226ebce9b3328a"
+      "path": "Runtime/Core/ClientGate.lua",
+      "sha256": "287bb8f6e7e62611847e2389650980f3d62ff5fd5f5d8d7fa7f397339f532176"
     },
     {
-      "path": "Responsive.lua",
-      "sha256": "5c1fbe1880c1b9165eea113d6049b75a70802112734e97054959cd8a13c94556"
+      "path": "Runtime/Core/Core.lua",
+      "sha256": "e3111c15b56094de583c40f16668ce99ea0b31b817c99e9c4c5ab78f11655033"
     },
     {
-      "path": "Styles.lua",
-      "sha256": "97b2b9c14c84fcb10b17fd4dcee6bef8c794176bd528370747d2fee90636b051"
+      "path": "Runtime/Core/Motion.lua",
+      "sha256": "333ecd2f6ac8483cff2b43c6fae483cb6890348df312dfaaa4349d8f1fa1742a"
     },
     {
-      "path": "Theme.lua",
-      "sha256": "ef3da514cd40133823f37e2d9d9d2fef84603ee7f2e0122bc22c3e0969e9d0ab"
+      "path": "Runtime/Core/Publish.lua",
+      "sha256": "05c682521951a20e00f411af05a4b980694534ef077ec4a16eb8b16d5668347e"
+    },
+    {
+      "path": "Runtime/Generated/AtlasData.lua",
+      "sha256": "ee37d98a99ca25b8d756355bd2b321351a258ce208ed73fb62e9df0cbc730431"
+    },
+    {
+      "path": "Runtime/Graphics/Atlas.lua",
+      "sha256": "d137afc53c77319349d1eff6fb7c74e56b0ecfdba35c309130c35817c3bd413a"
+    },
+    {
+      "path": "Runtime/Graphics/Glow.lua",
+      "sha256": "372aa46d4dac6b84d57875ef77aefcbb082ecbde1218194f23e0a9da802d383a"
+    },
+    {
+      "path": "Runtime/Graphics/Materials.lua",
+      "sha256": "d1e16a617beb953d180b0e5331bff1192ba18b722e1e30bf6c2cede0c7b83d62"
+    },
+    {
+      "path": "Runtime/Layout/Layouts.lua",
+      "sha256": "32f498cfdcdcd295009a400d70225d07f42afec67874534b689199144ac8fcc5"
+    },
+    {
+      "path": "Runtime/Layout/Responsive.lua",
+      "sha256": "ef569968f85e3af780f18da752aab84faa88f87c430fe8c503ef0b91bd2102c0"
+    },
+    {
+      "path": "Runtime/Styles/Elements.lua",
+      "sha256": "cd5e26ef39f0aef92ea60e4adefa551f2e5cff33f873c49b3532e793e9fca3ee"
+    },
+    {
+      "path": "Runtime/Styles/Styles.lua",
+      "sha256": "bbc4cb963b398db4faa5ce63f6c9194b61dcbcf01b6b55eb80e1207cceb1f1ad"
+    },
+    {
+      "path": "Runtime/Styles/Theme.lua",
+      "sha256": "f5dfb0f79b97ada48d21b7b1062c026f88097534f78df8858aa2171ea97a2e01"
+    },
+    {
+      "path": "Runtime/Styles/Tokens.lua",
+      "sha256": "2612c6303c153cf1cdd4fbe78f775a311894b48ec3f20d1f5da2d8a226dd79ef"
+    },
+    {
+      "path": "Runtime/Widgets/Badges.lua",
+      "sha256": "a7a23c3af3e065a946e6fe052439c915c95112df52da548efd531fe830276675"
+    },
+    {
+      "path": "Runtime/Widgets/Charts.lua",
+      "sha256": "a69e14f339b1dbaa17cc7337ce88383fe19198499435887513a2731138c4cdfd"
+    },
+    {
+      "path": "Runtime/Widgets/Choices.lua",
+      "sha256": "cef6fdda208fb33b2639c946edf74edd35989b8b0b7c63bcd0fe486c946a2af7"
+    },
+    {
+      "path": "Runtime/Widgets/Collections.lua",
+      "sha256": "5118b8fe5aa26afe5975da197de2836297285541a22675dabe5b0f44ea2c2818"
+    },
+    {
+      "path": "Runtime/Widgets/ColorWheel.lua",
+      "sha256": "39295a62d1e10d69bd07b2b45c2713abeb3c702c4e44cea2f56ce496bdc15998"
+    },
+    {
+      "path": "Runtime/Widgets/Components.lua",
+      "sha256": "f5d6167bf392d746bdf2ca76b5124f15db94ae98b948a245d5501c994d99899e"
+    },
+    {
+      "path": "Runtime/Widgets/Feedback.lua",
+      "sha256": "4f3b8a74b40969a7aef28fa88feddefa77a277125456e1d14c218925a1d07cd8"
+    },
+    {
+      "path": "Runtime/Widgets/MediaWidgets.lua",
+      "sha256": "bc756dd92cbb5dbc9f1c02ad1900595d38df5ed7723a277f84b4fd58d422562a"
+    },
+    {
+      "path": "Runtime/Widgets/Menu.lua",
+      "sha256": "77e2f95729dae396ed23489d424e3830d85f400c638e8dc44cee1fbabcbc10e2"
+    },
+    {
+      "path": "Runtime/Widgets/Native.lua",
+      "sha256": "da725294c333019516f62b603e85b25fc2e9c53b0dd059fcaf3eb6fea5844d32"
+    },
+    {
+      "path": "Runtime/Widgets/Overlays.lua",
+      "sha256": "151c3845154a0d0fb563cb912a6671137bb16d0588b2fce9cf28e2cf6ad3446a"
+    },
+    {
+      "path": "Runtime/Widgets/Settings.lua",
+      "sha256": "f1896428eeded8976fcfe57a5f10e860dc41e89a3937798557562109883841a8"
+    },
+    {
+      "path": "Runtime/Widgets/Timers.lua",
+      "sha256": "4d2007c246d8178a198945e53ce1e5050da44cad54ef2335e272c993d9aa8973"
+    },
+    {
+      "path": "Runtime/Widgets/VirtualGrid.lua",
+      "sha256": "fbd936395747ade89cf78f37dfcaaf4ba0a3be776d9a60c7d93b87d7b1818540"
+    },
+    {
+      "path": "Runtime/Widgets/Widgets.lua",
+      "sha256": "d14f138b0f884c797f0a7ddd3fd80aebff6b5d1b8ecab60c8540c272dee51331"
+    },
+    {
+      "path": "embeds.xml",
+      "sha256": "a40c21489e846ec9c2bc5378b255dff6012fe07dc14f90cf24eb42bd73fb1c4f"
     }
   ],
-  "frozenOn": "2026-12-04",
+  "frozenOn": "2026-12-26",
   "maintenance": {
     "scope": "冻结 runtimeFiles 列出的运行源码、加载清单与通用素材；公开 API 和组件行为以当前 API.md 合同为准。",
     "consumerBoundary": "产品页面、业务数据、品牌图形与轨迹、产品默认样式由消费方维护；消费方开发不得顺带修改或升级共享库。",
@@ -139,8 +287,9 @@
     "validation": "运行文件变化后执行受影响的通用合同验证，核对消费方接入；验证完成后为新版本更新实际文件清单与 SHA-256，并重新冻结。文档修改不改变运行版本；已发布标签和运行内容不原位覆盖。",
     "integrity": "同步前核对冻结清单和哈希；存在差异时定位来源，不通过重写哈希掩盖未经确认的源码变化。运行文本保持 LF。"
   },
-  "loadVersion": 10002,
+  "loadVersion": 20104,
   "repository": "https://github.com/Follen/LycheeUI",
-  "tag": null,
-  "baseTag": "v1.0.0"
+  "tag": "v2.0.0",
+  "baseTag": "v1.0.0",
+  "baseCommit": "f77b5b77560d60e6579e313d58ef669979ddd95b"
 }

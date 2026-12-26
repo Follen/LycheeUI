@@ -2,13 +2,13 @@
 -- Diagnostic only: lua tests/flex_initial_work.lua [embedded|embedded-layout]
 local S=dofile('tests/stubs.lua');S.Install()
 local prefix=arg and arg[1]=='embedded' and '../LycheeGroup/addon/LycheeGroup/Libs/LycheeUI/' or ''
-local private={};for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do local dir=arg and arg[1]=='embedded-layout' and file=='Layouts' and '../LycheeGroup/addon/LycheeGroup/Libs/LycheeUI/' or prefix;assert(loadfile(dir..file..'.lua'))('FlexInitialWork',private) end
+local private={};dofile('tests/load.lua')('FlexInitialWork',private,prefix,{Layouts=arg and arg[1]=='embedded-layout' and '../LycheeGroup/addon/LycheeGroup/Libs/LycheeUI/Layouts.lua' or nil})
 -- Optional second argument `heap` stops GC only in this offline Lua process.
 local heap=arg and arg[2]=='heap';local initialHeap
 if heap then collectgarbage('collect');collectgarbage('stop');initialHeap=collectgarbage('count') end
 local function work(fn) local n=0;debug.sethook(function() n=n+1 end,'',100);fn();debug.sethook();return n*100 end
 local host,driver,ui;local objects,scenes={},{}
-local context=work(function() host=CreateFrame('Frame',nil,UIParent);host:SetSize(720,640);host.GetSize=function(self) return self.w,self.h end;driver=CreateFrame('Frame',nil,host);ui=LycheeUI:CreateContext({parent=host,reducedMotion=true}) end)
+local context=work(function() host=CreateFrame('Frame',nil,UIParent);host:SetSize(720,640);host.GetSize=function(self) return self.w,self.h end;driver=CreateFrame('Frame',nil,host);ui=LycheeUI2:CreateContext({parent=host,reducedMotion=true}) end)
 local nodes=work(function() for i=1,24 do local f
  if i%2==0 then f=host:CreateFontString(nil,'OVERLAY');f:SetFont('font',14,'');f:SetText('L'..i);f:SetWordWrap(false)
  else f=CreateFrame('Frame',nil,host);f.GetStringHeight=false;f.GetStringWidth=false end

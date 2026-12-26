@@ -2,10 +2,10 @@
 -- Run from LycheeUI: lua tests/layout_projection.lua
 local S=dofile('tests/stubs.lua');S.Install()
 local private={}
-for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(file..'.lua'))('LayoutProjection',private) end
+dofile('tests/load.lua')('LayoutProjection',private)
 local checks=0
 local function check(value,message) checks=checks+1;assert(value,message) end
-local ui=LycheeUI:CreateContext({reducedMotion=true,themeDefaults={projectionWidth=73}});local C=ui.C
+local ui=LycheeUI2:CreateContext({reducedMotion=true,themeDefaults={projectionWidth=73}});local C=ui.C
 local keys={'width','height','minWidth','maxWidth','minHeight','maxHeight','basis','grow','shrink','align','gapAfter','manageWidth','manageHeight','managePoints','participate','reserve'}
 local function frame(parent,w,h) local f=CreateFrame('Frame',nil,parent or UIParent);f:SetSize(w or 24,h or 12);f.GetStringHeight=false;f.GetStringWidth=false;return f end
 local function equivalent(target,item,message)
@@ -55,7 +55,7 @@ source:SetChecked(false);source:Fire('OnClick');checkedLayout:Layout();check(che
 checkedLayout:Release();C.ReleaseElement(checked);checked.styleController:Release()
 
 do
- local ctx=LycheeUI:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root='box'}}},elements={row={instances={one={base={root={width=67}}},two={base={root={width=87}}}}}}})
+ local ctx=LycheeUI2:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root='box'}}},elements={row={instances={one={base={root={width=67}}},two={base={root={width=87}}}}}}})
  local target=frame();local api=ctx.C;api.Element(target,'row',{key='one'})
  check(api._ReadLayoutValues(target,{},keys,{}).width==67,'initial instance contribution')
  api.RekeyElement(target,'two');check(api._ReadLayoutValues(target,{},keys,{}).width==87,'rekey replaces winning projection source')

@@ -1,12 +1,10 @@
 -- Run from LycheeUI: lua tests/layout_release.lua
 local S=dofile('tests/stubs.lua');S.Install()
 local private={}
-for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do
- assert(loadfile(file..'.lua'))('LayoutRelease',private)
-end
+dofile('tests/load.lua')('LayoutRelease',private)
 local checks=0
 local function check(value,message) checks=checks+1;assert(value,message) end
-local ctx=LycheeUI:CreateContext({reducedMotion=true})
+local ctx=LycheeUI2:CreateContext({reducedMotion=true})
 
 for _,vertical in ipairs({false,true}) do
  local factory=vertical and ctx.C.Column or ctx.C.Row

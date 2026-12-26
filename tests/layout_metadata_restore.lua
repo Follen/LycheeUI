@@ -2,7 +2,7 @@
 -- Run from LycheeUI: lua tests/layout_metadata_restore.lua
 local S=dofile('tests/stubs.lua');S.Install()
 local private={}
-for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(file..'.lua'))('LayoutMetadataRestore',private) end
+dofile('tests/load.lua')('LayoutMetadataRestore',private)
 local checks=0
 local function check(value,message) checks=checks+1;assert(value,message) end
 local function frame(parent,w,h)
@@ -17,7 +17,7 @@ end
 for _,vertical in ipairs({false,true}) do
  for _,condition in ipairs({false,true}) do
   for _,late in ipairs({false,true}) do
-   local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C
+   local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C
    local outer=frame(nil,400,100);C.Container(outer,'metadata')
    local host=frame(outer,160,100);local child=frame(host,20,10)
    local layout
@@ -53,7 +53,7 @@ for _,vertical in ipairs({false,true}) do
 end
 for _,vertical in ipairs({false,true}) do
  for _,condition in ipairs({false,true}) do
-  local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C
+  local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C
   local outer=frame(nil,400,100);C.Container(outer,'metadata')
   local host=frame(outer,160,100);local child=frame(host,20,10)
   C.Element(host,'parent-padding',{classes=rule(condition,{padding=4})})
@@ -69,7 +69,7 @@ for _,vertical in ipairs({false,true}) do
 end
 for _,vertical in ipairs({false,true}) do
  for _,alias in ipairs({false,true}) do
-  local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C
+  local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C
   local outer=frame(nil,400,100);C.Container(outer,'metadata')
   local host=frame(outer,160,100);local child=frame(host,20,10);local owner=alias and frame(outer,10,10) or child
   local layout=(vertical and C.Column or C.Row)(host,{{frame=child,width=20,height=10}},{mode='flex'});layout:Layout()
@@ -83,7 +83,7 @@ for _,vertical in ipairs({false,true}) do
  end
 end
 for _,alias in ipairs({false,true}) do
- local ui=LycheeUI:CreateContext({reducedMotion=true,elementDefaults={late={template=true,slotKinds={root='box',child='box'}}},
+ local ui=LycheeUI2:CreateContext({reducedMotion=true,elementDefaults={late={template=true,slotKinds={root='box',child='box'}}},
   elements={late={instances={bounded={conditions={{container='metadata',minWidth=500,base={[alias and 'child' or 'root']={maxWidth=50}}}}}}}}})
  local C=ui.C;local outer=frame(nil,400,100);C.Container(outer,'metadata')
  local host=frame(outer,160,100);local child=frame(host,100,10);local owner=alias and frame(outer,10,10) or child
@@ -96,7 +96,7 @@ for _,alias in ipairs({false,true}) do
  C.ReleaseContainer(outer)
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C
  local host=frame(nil,160,100);local child=frame(host,20,10)
  C.Box(child,{minWidth=30,minHeight=20,align='center',padding=10,fit='cover'})
  C.Element(child,'explicit-baseline',{classes=rule(false,{minWidth=90,minHeight=40,align='end',padding=4,fit='contain'})})

@@ -1,0 +1,53 @@
+build	20102
+one row	operations	100	paints	100	added UI objects	0
+? stubs.lua#5	22650
+IsShown stubs.lua#31	2650
+GetHeight stubs.lua#38	1700
+ClipRow Components.lua#1396	1200
+SetPoint stubs.lua#40	1100
+Fire stubs.lua#10	900
+SetShown stubs.lua#33	700
+Variable Components.lua#1241	500
+Hide stubs.lua#30	350
+Show stubs.lua#29	350
+? Components.lua#131	300
+FindRow Components.lua#1243	300
+one changed key	operations	100	paints	100	added UI objects	0
+? stubs.lua#5	18400
+IsShown stubs.lua#31	2100
+GetHeight stubs.lua#38	1600
+ClipRow Components.lua#1396	1200
+Variable Components.lua#1241	600
+? Components.lua#131	300
+GetHitRectInsets stubs.lua#144	300
+IsMouseEnabled stubs.lua#145	300
+IsVisible stubs.lua#32	300
+FindRow Components.lua#1243	200
+IsReducedMotion Core.lua#98	200
+RowTop Components.lua#1242	200
+hover cycle	operations	100	paints	0	added UI objects	0
+? stubs.lua#5	10900
+OwnsTargetStyle Styles.lua#750	1600
+OwnsStyle Styles.lua#769	1400
+RuleValue Styles.lua#677	1100
+Current Styles.lua#975	1000
+ResolveValue Core.lua#67	700
+? Components.lua#131	600
+SetVertexColor stubs.lua#88	600
+wipe stubs.lua#156	600
+IsEnabled stubs.lua#109	500
+IsShown Components.lua#263	400
+Value Components.lua#10	400
+new context	operations	100	paints	0	added UI objects	0
+Part Elements.lua#296	600
+ValidateRule Elements.lua#292	600
+? Elements.lua#220	300
+RuleShape Elements.lua#148	300
+ValidateElements Elements.lua#353	200
+AttachElements Elements.lua#453	100
+AttachLayouts Layouts.lua#5	100
+AttachMenus Menu.lua#4	100
+AttachNative Native.lua#197	100
+AttachResponsive Responsive.lua#481	100
+AttachStyles Styles.lua#498	100
+AttachWidgets Widgets.lua#16	100

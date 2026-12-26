@@ -8,16 +8,16 @@ local function Embed(addon)
 end
 local coldNodes=#S.nodes
 local private=Embed("FirstHost")
-local library=_G.LycheeUI
+local library=_G.LycheeUI2
 local count=0
 local function check(value,message) count=count+1;assert(value,message) end
 local function near(a,b) return math.abs(a-b)<.00001 end
 check(#S.nodes==coldNodes,"loading embedded definitions creates no native objects")
-check(private.LycheeUI==library and library.version==10002 and library.versionString=="1.0.2","the completed manifest exposes V1.0.2")
+check(private.LycheeUI==library and library.version==20104 and library.versionString=="2.0.0","the completed manifest exposes V2")
 check(library.media=="Interface\\AddOns\\FirstHost\\Libs\\LycheeUI\\Media\\","the embedded default follows its installed host")
 local theme,factory=library.Theme,library.CreateComponents
 local second=Embed("SecondHost")
-check(_G.LycheeUI==library and second.LycheeUI==library and library.Theme==theme and library.CreateComponents==factory,"a second copy reuses the completed definitions")
+check(_G.LycheeUI2==library and second.LycheeUI==library and library.Theme==theme and library.CreateComponents==factory,"a second copy reuses the completed definitions")
 check(#S.nodes==coldNodes,"a second embedded copy creates no context, frame or driver")
 local reduced=false
 local released,left=0,0
@@ -35,19 +35,19 @@ check(firstButton.SetVariant==secondButton.SetVariant and firstButton.SetExpande
 local task=function() return false end;M:Start("embedding",task);local driver=M.driver;local beforeEmbed=#S.nodes
 Embed("ThirdHost")
 check(a.C==C and a.Motion==M and M.driver==driver and M.jobs.embedding==task and #S.nodes==beforeEmbed,"another copy preserves the current context, task and driver")
-library.version=10003;Embed("OlderHost")
-check(library.version==10003 and library.CreateComponents==factory,"an older incoming version leaves a newer library untouched")
+library.version=20104;Embed("OlderHost")
+check(library.version==20104 and library.CreateComponents==factory,"an older incoming version leaves a newer library untouched")
 library.Context.oldRevisionExtension=function() end
-library.version=10001;Embed("UpgradeHost")
+library.version=20101;Embed("UpgradeHost")
 check(library.Context.oldRevisionExtension==nil and a.oldRevisionExtension~=nil,"upgrades expose only current context methods while retaining existing context prototypes")
-check(_G.LycheeUI==library and library.version==10002 and a.C==C and a.Motion==M and M.jobs.embedding==task,"V1.0.2 replaces V1.0.1 copies while preserving live context ownership")
+check(_G.LycheeUI2==library and library.version==20104 and a.C==C and a.Motion==M and M.jobs.embedding==task,"v2 replaces an earlier candidate without changing live context ownership")
 check(a.Theme.media=="Interface\\AddOns\\FirstHost\\Libs\\LycheeUI\\Media\\" and library:CreateContext().Theme.media=="Interface\\AddOns\\UpgradeHost\\Libs\\LycheeUI\\Media\\","an upgrade keeps old context assets and uses the new provider for future defaults")
 check(#S.nodes==beforeEmbed,"upgrading definitions allocates no native objects")
 M:Stop("embedding")
 check(a.inputs~=b.inputs and a.Motion.jobs~=b.Motion.jobs,"contexts must not share owners")
 check(a.Theme.width==nil and a.Theme.contentHeight==nil and a.Theme.logoSize==nil,"product window composition is absent from shared theme defaults")
-check(near(a.Theme.surface[1],24/255) and near(a.Theme.surfaceLow[1],36/255) and near(a.Theme.surfaceContainer[1],44/255) and near(a.Theme.surfaceHigh[1],52/255) and near(a.Theme.secondaryContainer[1],68/255),"the five resting surfaces are 18, 24, 2c, 34 and 44")
-check(near(a.Theme.surfaceHighest[1],52/255+(1-52/255)*13/255) and near(a.Theme.surfaceLowHover[1],36/255+(1-36/255)*13/255),"hover colors are derived from the owning surface, not extra resting panels")
+check(near(a.Theme.surface[1],.055) and near(a.Theme.surfaceLow[1],.075) and a.Theme.surfaceContainer==a.Theme.surface and near(a.Theme.surfaceHigh[3],.095) and near(a.Theme.secondaryContainer[1],41/255),"launcher window, action, panel, field and selected surfaces")
+check(near(a.Theme.surfaceHighest[1],.085+(1-.085)*13/255) and near(a.Theme.surfaceLowHover[1],.075+(1-.075)*13/255),"hover colors are derived from the owning surface, not extra resting panels")
 local parent=CreateFrame("Frame",nil,UIParent);parent:SetSize(1160,840)
 a.frame=parent
 local defaultList=C.List(parent,300,192)
@@ -155,7 +155,7 @@ check(numberChange=="270" and not num.placeholder:IsShown() and num.increase==ni
 num.box:SetText("");check(numberChange=="" and num.placeholder:GetText()=="","empty numeric input has no implied domain meaning")
 num:SetPlaceholder("Quantity");check(num.placeholder:IsShown() and num.placeholder:GetText()=="Quantity","numeric placeholder is supplied by the caller")
 local button=C.Button(parent,"Action",100);button:SetActive(true)
-check(button.fill:IsShown() and button.fill.color==a.Theme.secondaryContainer,"active button is tonal")
+check(button.fill:IsShown() and button.fill.color==a.Theme.selected,"active button has the selected surface")
 button:SetPrimary(true);check(button.label._color==a.Theme.onPrimary,"primary uses on-primary text")
 button:Fire("OnEnter");M:Tick(.12);button:Fire("OnMouseDown");M:Tick(.06)
 check(button.fill.color[2]<a.Theme.primaryHover[2] and button.label:GetAlpha()==1,"press transitions the primary surface while preserving white text")
@@ -196,7 +196,7 @@ check(scaleSlider:GetValue()==110 and scaleSlider.value==110 and sliderChanges==
 scaleSlider.slider:SetValue(115)
 check(sliderChanges==1 and sliderValue==115 and scaleSlider.value==115,"native slider changes still deliver the current value once")
 check(scaleSlider.slider:GetThumbTexture()==scaleSlider.thumb and scaleSlider.slider.valueStep==5 and scaleSlider.slider.obeyStepOnDrag,"the visible thumb belongs to the native stepped slider drag path")
-check(scaleSlider.thumb:GetTexture()==130871 and scaleSlider.thumb:GetWidth()==8 and scaleSlider.thumb:GetHeight()==12,"the native thumb is a compact solid vertical bar")
+check(scaleSlider.thumb:GetTexture()==a.Theme.media.."circle.tga" and scaleSlider.thumb:GetWidth()==14 and scaleSlider.thumb:GetHeight()==14,"the native thumb uses the shared circular handle")
 check(near(scaleSlider.progress:GetWidth(),240*(115-75)/(150-75)),"selected track fills the fraction represented by the current value")
 check(scaleSlider.track:GetFrameLevel()<scaleSlider.slider:GetFrameLevel() and scaleSlider.progress:GetFrameLevel()<scaleSlider.slider:GetFrameLevel(),"track surfaces cannot cut through the native thumb")
 check(scaleSlider.track:GetHeight()==4 and scaleSlider.progress:GetHeight()==4 and near(scaleSlider.progress.children[1].vertex[1],a.Theme.accent[1]),"four-pixel tracks retain a red selected portion")
@@ -352,7 +352,7 @@ do
  check(a.menu:GetWidth()==narrow:GetWidth(),"short choices match the trigger instead of inheriting a wider 168px minimum")
  local contentLeft=select(2,a.menu.list:GetPoint())
  check(a.menu.gutter==0 and not a.menu.list.slider:IsShown() and a.menu:GetWidth()-contentLeft-a.menu.list.rows[1]:GetWidth()==contentLeft,"non-scrolling selection rows have equal left and right outer insets")
- check(a.menu.list.rows[1].selected.regions[4]:GetWidth()==8 and select(2,a.menu.list.rows[1].title:GetFont())==16,"balanced menus preserve 8px selection corners and enlarged text")
+ check(#a.menu.list.rows[1].selected.regions==3 and a.menu.list.rows[1].selected.regions[2]:GetWidth()==8 and select(2,a.menu.list.rows[1].title:GetFont())==16,"balanced menus preserve 8px selection corners and enlarged text")
  local menuRows=a.menu.list.rows
  local many={};for i=1,14 do many[i]={value=i,label="选项 "..i} end
  a:OpenMenu(narrow,many,function(value) selected=value end,{kind="select",selectedValue=14})
@@ -372,16 +372,16 @@ do
  local controls=skin.C;local entries={{value=1,label="One"},{value=2,label="Two"}};local picked
  local light=controls.Choice(parent,160,entries);light:SetValue(1,"One")
  local dark=controls.Choice(parent,160,entries,function(value) picked=value end);dark:SetValue(1,"One");dark:SetSurfaceVariant("dark")
- light:Fire("OnEnter");check(light.fill.color==defaultBackground and light.hover:IsShown() and light.hover.color[1]==0 and near(light.hover.color[4],.18),"a light-surface choice keeps its dark field visible under a black hover layer")
- light:Fire("OnMouseDown");check(light.fill.color==defaultBackground and light.hover:IsShown() and near(light.hover.color[4],.26),"pressing a default choice strengthens its black layer without changing the field")
- light:Fire("OnMouseUp");check(near(light.hover.color[4],.18),"releasing a default choice restores hover rather than a parent-colored fill")
- light:Fire("OnLeave");check(light.fill.color==defaultBackground and near(defaultBackground[1],24/255) and near(defaultBackground[2],24/255) and near(defaultBackground[3],24/255),"a dark variant never changes a neighboring 181818 default field")
+ light:Fire("OnEnter");check(light.fill.color==defaultBackground and light.hover:IsShown() and light.hover.color[1]==1 and near(light.hover.color[4],13/255),"a near-black choice uses a light hover layer")
+ light:Fire("OnMouseDown");check(light.fill.color==defaultBackground and light.hover:IsShown() and near(light.hover.color[4],20/255),"press strengthens the overlay without changing the field")
+ light:Fire("OnMouseUp");check(near(light.hover.color[4],13/255),"release restores hover rather than a parent-colored fill")
+ light:Fire("OnLeave");check(light.fill.color==defaultBackground and near(defaultBackground[1],.055) and near(defaultBackground[2],.055) and near(defaultBackground[3],.063),"a dark variant never changes a neighboring default field")
  dark:Fire("OnEnter")
  check(dark.fill.color==skin.Theme.surfaceLow and dark.hover:IsShown() and near(dark.hover.regions[1]:GetAlpha(),13/255),"dark choices retain their filled field under a translucent hover layer")
  dark:Fire("OnMouseDown");check(dark.fill.color==skin.Theme.surfaceLow and near(dark.hover.color[4],20/255),"pressing a dark choice strengthens the white layer over its existing field")
  dark:Fire("OnMouseUp")
  dark:Fire("OnClick")
- check(skin.menu.fill.color==skin.Theme.raised and dark.focusInner.color==skin.Theme.surfaceLow and skin.menu.list.rows[1].selected.color==skin.Theme.secondaryContainer,"the expanded menu is brighter than its dark parent while the field and selected item keep their roles")
+ check(skin.menu.fill.color==skin.Theme.raised and dark.focusInner.color==skin.Theme.surfaceLow and skin.menu.list.rows[1].selected.color==skin.Theme.selected,"the expanded menu is brighter than its dark parent while the field and selected item keep their roles")
  skin.menu.list.rows[2]:Fire("OnMouseDown");skin.menu.list.rows[2]:Fire("OnClick","LeftButton")
  check(picked==2 and dark.value==2 and not skin.menu:IsShown(),"variant styling preserves the actual menu selection callback")
  light:Fire("OnClick");check(skin.menu.fill.color==skin.Theme.raised and light.fill.color==defaultBackground,"reusing the menu for a default choice restores its original colors")
@@ -555,7 +555,9 @@ check(closes==2 and hooked==2 and not customModal.scrim:IsShown(),"scrim and clo
 local shadow=C.Shadow(parent,28);check(#shadow.regions==9,"shadow has nine reusable native slices")
 local segmented=C.Segmented(parent,300,{{value="a",label="A"},{value="b",label="B"}},function() end);segmented:SetValue("b")
 check(segmented:GetHeight()==36 and segmented.buttons[2].active and segmented.buttons[2]:GetHeight()==30,"36/30 segmented geometry")
-check(segmented.buttons[2].fill.regions[4]:GetWidth()==8 and segmented.buttons[2].hover.regions[4]:GetWidth()==8,"segmented selection and hover keep the requested small radius")
+local selectedButton=segmented.buttons[2]
+check(selectedButton.fill.regions[2]:GetWidth()==8 and selectedButton.hover.regions[2]:GetWidth()==8 and
+ selectedButton.fill.endCell==6 and selectedButton.hover.endCell==6,"segmented selection and hover keep the requested 8-unit corners on 30-unit rows")
 a:Hide();check(M:Count()==0 and not a.menu:IsShown(),"context shutdown has no pending work")
 local ran,replacements=0,0
 local keys={"first","second","third"}

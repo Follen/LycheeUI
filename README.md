@@ -1,172 +1,172 @@
-# LycheeUI
+# LycheeUI 2.0.0
 
-LycheeUI 是可嵌入魔兽世界插件的原生 UI 库，提供主题、控件、布局、菜单、动效和原生控件借用接口。组件使用 WoW 的 Frame、Button、Texture、FontString 和 EditBox；插件负责业务数据、页面组合、偏好存储与窗口入口。
+**简体中文** · [English](README.en.md)　　[下载](#下载) · [插件开发者](#插件开发者) · [Agent](#agent) · [编译器](docs/compiler.md) · [API 索引](docs/api-index.md)
 
-当前版本为 **V1.0.2**（`loadVersion: 10002`），兼容 Retail 12.1.5（Interface 120105）与无限服等共享消费端。源码仓库：[Follen/LycheeUI](https://github.com/Follen/LycheeUI)。运行文件与素材的 SHA-256 冻结校验清单见 [.lock](.lock)。
+用 Lua 和《魔兽世界》的原生控件搭建插件界面。从一颗按钮到带筛选、图表和计时器的整页面板，都能共用一套颜色、间距、圆角和交互状态。每个插件用自己的主题、贴图和数据。
 
-## 现有能力
+**[下载组件画廊](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeGallery.zip)**，解压到当前客户端的 `Interface/AddOns/`，进入游戏后输入 `/lycheegallery charts`。画廊自带运行库，14 页示例可以直接操作。
 
-- **主题与文字**：启动时配置颜色、尺寸 token、组件配方和文字角色；支持 Context 字体与字号比例调整。
-- **原生控件**：按钮、图标按钮、选择器、分段选项、导航、开关、输入框、数值控件、滑条、列表、表头及菜单。
-- **布局**：基础 Row／Column、显式 flex、Box 组合、内容测量、百分比、增长与收缩、最小／最大尺寸、控件换行及逐字段几何管理。布局直接组合现有对象，不为 Texture 或 FontString 增加代理 Frame。
-- **声明式样式**：元素、命名类、变体、交互状态、业务实例键和祖先容器条件；增强布局按实际依赖刷新，空闲或隐藏时停止更新任务。
-- **列表复用**：可见行池、固定或可变行高；文字变高模式可显式开启，分批构建高度索引并保留滚动锚点。
-- **动效与原生借用**：交互反馈、选择层和窗口动效，支持减少动态效果；借用已有原生控件时保留其身份，并在仍持有所有权时归还布局、脚本和文字样式。
+![LycheeGallery 中的进度环、预测条、柱状图与区间图](docs/screenshots/zhCN-charts.png)
 
-库无需额外 UI 框架，不管理 SavedVariables，也不注册登录业务流程。动画和布局驱动按需运行，业务逻辑仍由消费插件维护。
+<details>
+<summary>查看更多模拟器截图 · 取色盘、快捷键与发光效果</summary>
 
-## 嵌入插件
+| 取色与设置 · `/lycheegallery settings` | 轮廓与发光 · `/lycheegallery glow` |
+| --- | --- |
+| ![取色盘、渐变、按键录入与排序](docs/screenshots/zhCN-settings.png) | ![图标、按钮与读条的发光效果](docs/screenshots/zhCN-glow.png) |
 
-从同一个版本标签取得 `embeds.xml`、全部十个 Lua 文件及完整 `Media` 目录，放入消费插件：
+</details>
 
-```text
-MyAddon/
-├─ MyAddon.toc
-├─ UI.lua
-└─ Libs/
-   └─ LycheeUI/
-      ├─ embeds.xml
-      ├─ Core.lua
-      ├─ Theme.lua
-      ├─ Motion.lua
-      ├─ Styles.lua
-      ├─ Components.lua
-      ├─ Layouts.lua
-      ├─ Responsive.lua
-      ├─ Elements.lua
-      ├─ Native.lua
-      ├─ Menu.lua
-      └─ Media/
-```
+## 下载
 
-消费插件的 TOC 先加载库入口，再加载使用库的文件：
+从 [GitHub Release](https://github.com/Follen/LycheeUI/releases/tag/v2.0.0) 选择需要的文件。开发工具留在电脑的开发目录，游戏里只安装插件。可用 [SHA256SUMS.txt](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/SHA256SUMS.txt) 校验下载内容。
 
-```text
-## Interface: 120105
-## Title: MyAddon
+| 你的目标 | 下载 | 放在哪里 |
+| --- | --- | --- |
+| 先看效果 | [LycheeGallery.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeGallery.zip) | `Interface/AddOns/LycheeGallery/` |
+| 随自己的插件分发 | [LycheeUI-2.0.0-embed.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0-embed.zip) | `MyAddon/Libs/LycheeUI/` |
+| 让多个插件依赖同一份库 | [LycheeUI-2.0.0.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0.zip) | `Interface/AddOns/LycheeUI/` |
+| 新建、检查或编译插件 | [LycheeUI-2.0.0-sdk.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/LycheeUI-2.0.0-sdk.zip) | 开发目录中的 `LycheeUI-SDK/` |
+| 交给 Agent 开发 | [lycheeui-addon-2.0.0.zip](https://github.com/Follen/LycheeUI/releases/download/v2.0.0/lycheeui-addon-2.0.0.zip) | 与 SDK 并排解压，或安装到 Agent 的技能目录 |
 
-Libs/LycheeUI/embeds.xml
-UI.lua
-```
+从 1.x 升级请先读[迁移手册](docs/v2.md#1-从-1x-迁移)。2.x 使用 `_G.LycheeUI2`。旧版可以共存，升级嵌入库时请整体替换，避免混用不同版本的文件。
 
-`embeds.xml` 的加载顺序为：
+## 插件开发者
 
-```text
-Core → Theme → Motion → Styles → Components
-     → Layouts → Responsive → Elements → Native → Menu
-```
+### 新建一个可点击的插件
 
-保留这份完整清单及顺序，不按需拆开加载定义文件。产品包内嵌运行文件和素材即可；仓库中的 `LycheeUI.toc` 用于单独加载库进行开发，不需要一并嵌入消费插件。
-
-`CreateContext` 的 `addon` 应传消费插件的目录名。默认素材路径为 `Interface\AddOns\<addon>\Libs\LycheeUI\Media\`。若目录结构不同，使用 `media` 传入完整素材路径并保留末尾的反斜杠。
-
-## 最小示例
-
-把以下内容保存为上述 `UI.lua`。它创建一个窗口、两个按钮和一个显式 flex 行；窗口与 Context 保存在插件命名空间中，后续打开时复用。
-
-```lua
-local addonName, ns = ...
-
-local window = CreateFrame("Frame", nil, UIParent)
-window:SetSize(360, 160)
-window:SetPoint("CENTER")
-window:SetFrameStrata("DIALOG")
-window:EnableMouse(true)
-
-local ctx = LycheeUI:CreateContext({
-    parent = window,
-    addon = addonName,
-    reducedMotion = true,
-})
-local C = ctx.C
-ctx:SetWindow(window)
-
-C.Panel(window, "panel", 24)
-local title = C.Text(window, "LycheeUI 示例", 18)
-title:SetPoint("TOPLEFT", window, "TOPLEFT", 16, -16)
-
-local body = CreateFrame("Frame", nil, window)
-body:SetPoint("TOPLEFT", window, "TOPLEFT", 16, -56)
-body:SetPoint("BOTTOMRIGHT", window, "BOTTOMRIGHT", -16, 16)
-
-local confirm = C.Button(body, "确认", 112, function()
-    print("LycheeUI：已确认")
-end, { variant = "primary" })
-local close = C.Button(body, "关闭", 96, function()
-    window:Hide()
-end)
-
-local row = C.Row(body, {
-    { frame = confirm, width = "fill", minWidth = 112, height = 40 },
-    { frame = close, width = 96, height = 40 },
-}, {
-    mode = "flex",
-    gap = 8,
-    align = "center",
-    track = true,
-})
-
-window:HookScript("OnHide", function()
-    ctx:Hide()
-end)
-
-ns.LycheeDemo = { context = ctx, frame = window, layout = row }
-function ns.LycheeDemo:Show()
-    ctx:Resume()
-    window:Show()
-    row:Layout()
-end
-ns.LycheeDemo:Show()
-```
-
-工厂使用点号调用，例如 `C.Button(...)`；Context、控件和布局的方法使用冒号调用，例如 `ctx:Hide()`、`row:Layout()`。
-
-`mode="flex"` 显式开启增强求解。示例的确认按钮占据剩余宽度，关闭按钮保持固定宽度；`track=true` 让父容器尺寸变化进入 Context 的按需布局队列。Row／Column 本身不改变父 Frame 的尺寸；需要内容尺寸驱动容器时，可使用 `C.Box(target, {layout="row", items=..., width="content", height="content"})`。
-
-增强布局的条目或参数变化通过 `SetItems`、`SetOptions` 或 `Invalidate` 声明。控件换行使用 `flowWrap`，文字换行使用各自的文字样式。具体尺寸、约束和失效合同见 [API.md](API.md#enhanced-rowcolumn-mode)。
-
-## 生命周期与对象复用
-
-为一组共同管理的界面创建并保留一个 Context，重复打开时复用 Context 和原生对象。`ctx:Hide()` 会关闭菜单、归还其原生控件租约、清除输入焦点、停止动效并暂停布局任务；它不隐藏业务窗口，所以示例由窗口的 `OnHide` 调用它。重新打开前调用 `ctx:Resume()`。需要退出动画时，在动画完成后隐藏窗口并调用 `Hide()`。
-
-布局、列表、元素和原生租约分别通过对应的释放接口结束使用。布局的 `Release()` 保留最终几何，只解除仍归自己管理的字段；原生租约的 `Release()` 按所有权恢复借用前的状态。释放旧控制器不会覆盖已交给新所有者的字段。具体接口见 [API.md](API.md)。
-
-WoW 原生 Frame 按页面和行池复用；关闭窗口时不重新创建整套控件。列表换绑业务数据时同步更新实例键和状态，终止使用时释放绑定及引用业务数据的回调。Context 没有销毁全部原生对象的通用接口，原生对象的隐藏、数据解绑与复用由消费插件负责。
-
-## 主题与交互
-
-Theme、recipe、元素和命名类属于启动声明，构建后保持不变；主题导入、存储与选择由消费插件实现，切换启动主题后通过 `/reload` 生效。每个 Context 保留自己的主题结果与交互状态，默认颜色表按只读使用。
-
-窗口和列宽拖动、容器尺寸、控件状态、内容更新及字体调整可在会话中变化。使用控件的公开 setter、`ctx:SetText` 和 `ctx:SetFont(path, scale)` 更新现有对象，并重排产品自己的页面。库只处理已登记的对象和槽，不扫描全局 Frame，也不为缺失槽自动增加装饰。
-
-## 版本与冻结
-
-- 当前冻结版本为 **V1.0.2**，`LycheeUI.versionString` 为 `"1.0.2"`，嵌入排序版本为 `10002`（自动高于内置 `10001` / `10000` 副本加载）。
-- [.lock](.lock) 记录冻结状态、运行文件、素材和 SHA-256。嵌入时保持同一标签的文件完整，升级时整体替换；修改或同步库前先阅读冻结约定。
-- 运行文本采用 LF，Git 属性见 [.gitattributes](.gitattributes)。替换内置文件后执行 `/reload`，让 Context 和控件按新定义重新建立。
-
-## 文档
-
-- [API.md](API.md)：公开方法、参数、声明式样式、布局、列表、原生租约与生命周期合同。
-- [DESIGN.md](DESIGN.md)：颜色、文字角色、组件外观和交互规范。
-- [CHANGELOG.md](CHANGELOG.md)：发布变更与维护记录。
-- [.lock](.lock)：当前候选的冻结范围及运行文件校验清单。
-
-## 核心验证
-
-在库根目录使用 Lua 5.1 运行离线检查：
+在 SDK 根目录或仓库根目录运行下面三条命令。需要 Node.js 24.2+ 和 Lua 5.1。可用 `LUA51` 指定解释器。生成器会在上一级目录新建 `TrailKit/`，已有同名目录时会停止。
 
 ```sh
-lua tests/run.lua
-lua tests/icon_style_ownership.lua
-lua tests/flex_layouts.lua
-lua tests/flex_recursive_prepare.lua
-lua tests/responsive.lua
-lua tests/fixed_context_values.lua
-lua tests/flow_list.lua
-lua tests/list_memory.lua
-lua tests/list_changed_keys.lua
-lua tests/native_reacquire.lua
+node skills/lycheeui-addon/scripts/new-addon.mjs ../TrailKit --library . --interface 120107
+node tools/agent.mts check ../TrailKit --strict
+node tools/build.mjs ../TrailKit --mode auto --strict
 ```
 
-这些检查使用本地原生对象替身，验证布局、状态、回调、复用和所有权逻辑。客户端渲染、字体与缩放、受保护操作及完整插件的性能和内存仍需在目标 Retail 客户端验证。
+把 `dist/TrailKit.zip` 解压到 `Interface/AddOns/`。在游戏里输入 `/trailkit`，点「标记就绪」，再点「切换配色」。关闭重开后状态应保留。源码在 `../TrailKit/Main.lua`，编译器只修改打包副本。
+
+### 在自己的插件中使用
+
+**手工嵌入**也可以直接写 Lua。解压嵌入包，把整个 `LycheeUI/` 放进 `MyAddon/Libs/`。确认 `embeds.xml`、`Runtime/` 和 `Media/` 在同一级。以正式服 12.1.7 为例，`MyAddon.toc` 先加载库，再加载插件。
+
+```toc
+## Interface: 120107
+## Title: MyAddon
+Libs\LycheeUI\embeds.xml
+Main.lua
+```
+
+使用**独立依赖**时，把嵌入行换成 `## Dependencies: LycheeUI`，并安装独立包。下面的 [Main.lua 示例](examples/quickstart.lua)同时支持两种加载方式。
+
+<details>
+<summary>展开完整 Main.lua · 点击按钮切换徽章和选中状态</summary>
+
+```lua
+local addon, ns = ...
+local L = assert(ns.LycheeUI or _G.LycheeUI2)
+assert(L.version >= 20104)
+local ui = L:CreateContext({
+    addon = addon,
+    media = not ns.LycheeUI and L.media or nil,
+    liveColors = true,
+})
+local C = ui.C
+local box = CreateFrame("Frame", nil, UIParent)
+box:SetSize(340, 100)
+box:SetPoint("CENTER")
+C.Classes(box, "bg-canvas rounded-xl shadow-md")
+local status = C.Tag(box, "Ready", {tone = "success", icon = "mono-confirm"})
+status:SetPoint("LEFT", 24, 0)
+local enabled = false
+local action = C.Button(box, "Enable", 138, function(button)
+    enabled = not enabled
+    button:SetActive(enabled)
+    status:SetTone(enabled and "brand" or "success")
+    status:SetText(enabled and "Active" or "Ready")
+end, {
+    classes = "bg-interactive hover:bg-interactive-hover selected:bg-selected selected:hover:bg-selected-hover selected:pressed:bg-selected-pressed label-content",
+})
+action:SetPoint("RIGHT", -24, 0)
+box:SetScript("OnHide", function() ui:Hide() end)
+box:SetScript("OnShow", function() ui:Resume() end)
+ns.ui, ns.box, ns.action, ns.status = ui, box, action, status
+```
+
+</details>
+
+用 `C.Button(...)` 创建控件，用 `button:SetActive(true)` 改状态。同一个窗口组可共用一个 Context。窗口隐藏时调用 `ui:Hide()`，重开时调用 `ui:Resume()`，复用原控件。
+
+### 按使用场景找组件
+
+| 现在要做什么 | 组件与示例 |
+| --- | --- |
+| 操作、选择与状态 | Button、Segmented、ChipGroup、[Badge、Tag、BadgeGroup](docs/badges.md) |
+| 列表、搜索与历史 | [VirtualList、VirtualGrid、DataTable、Tree、CommandPalette、LogView](docs/v21.md) |
+| 数值、趋势与图标 | [ProgressRing、SegmentedBar、RangePlot、ColumnChart、IconSlot、ActionSlot](docs/layers.md) |
+| 计时、冷却与提醒 | [TimerBar、TimerRing、CooldownOverlay、EventTimeline](docs/timers.md) · [Glow](docs/glow.md) |
+| 取色、排序与浮层 | [ColorPicker、GradientPicker、KeyRecorder、ReorderList、Popover](docs/settings.md) |
+| 布局与原生控件 | [Row、Column、Box、Container、NativeFrame、NativeInput](API.md) |
+
+[24 类场景](docs/scenarios.md) · [14 页组件地图](docs/emulator.md) · [组件签名与选项](docs/api-index.md) · [设计规范](DESIGN.md)
+
+### 样式、主题与私有材质
+
+- **工具类**　`C.Classes(frame, "bg-canvas rounded-xl")` 可直接装饰已有控件。`selected:hover:bg-selected-hover` 只在选中且悬停时生效。`C.Container(parent, "panel")` 配合 `w-120 @360/panel:w-160`，面板宽度达到 360 时把子控件宽度从 120 改为 160。[样式与组合状态](docs/styles.md)
+- **主题**　只换颜色用 `liveColors=true` 和 `ui:SetColors(patch)`。还需要改变字号、间距、圆角或动效时用 `liveTokens=true` 和 `ui:SetTokens(patch)`。`ui:ResetTokens()` 可恢复初始值。[八组 Token](docs/tokens.md)
+- **材质**　为整个主题、某类控件或单个实例指定自己的图片、图集切片和遮罩。[材质手册](docs/materials.md)和 [StudioKit](examples/StudioKit) 演示如何换肤、复用和还原。
+
+### 编译与打包
+
+普通 Lua 可直接加载。构建时推荐先选 `auto`，小插件可能保留动态样式。`static` 预编译可确定的规则，计算出来的值仍交给 Lua。`dynamic` 保留运行时解析。`compiled` 表示编译的样式数，`materials.compiled` 单独报告材质结果。[编译器与 SDK 手册](docs/compiler.md)
+
+```sh
+node tools/build.mjs examples/LycheeDemo --mode static --strict
+node tools/build.mjs examples/StudioKit --mode auto --strict
+node tools/build.mjs examples/LycheeGallery --mode dynamic --strict
+```
+
+三个示例包都写入 `dist/`。在 [LycheeDemo](examples/LycheeDemo) 里试容器断点，在 [StudioKit](examples/StudioKit) 里试换肤，在 [LycheeGallery](examples/LycheeGallery) 里看组件组合。
+
+## Agent
+
+**[从 SKILL.md 开始](skills/lycheeui-addon/SKILL.md)** · [中文接入规范](docs/agent-guide.md) · [English guide](docs/agent-guide.en.md) · [维护库的约定](AGENTS.md)
+
+1. **确认范围**。先读目标插件的 TOC、`embeds.xml`、现有 Context 和界面封装。保留业务回调、存档、翻译与受保护操作。只改目标插件的源码和私有资源。
+2. **核对工具**。将 SDK 与 Skill 并排解压。从 `LycheeUI-SDK/` 运行下列命令，把 `../MyAddon` 换成目标插件根目录。只使用 SDK 内置的 Skill 时，把首行最后的路径换成 `skills/lycheeui-addon`。
+3. **执行与验收**。先检查退出码，再读预检 JSON 中的 `docs.build` 和 `installedSkill`。遇到版本差异先保留本地定制，选择配套文件。查当前版签名和材质槽后再写界面。检查、编译和安装测试都针对同一份插件。
+
+```sh
+node tools/release.mjs --preflight --installed-skill ../lycheeui-addon
+node tools/agent.mts component Button
+node tools/agent.mts materials Button
+node tools/agent.mts check ../MyAddon --strict
+node tools/agent.mts skin ../MyAddon --strict
+node tools/build.mjs ../MyAddon --mode auto --strict
+```
+
+> **可直接交给 Agent 的任务**
+>
+> 用 LycheeUI 为「目标插件」实现「页面与交互」。先查已有版本和回调，按现有风格复用主题。检查正常、悬停、按下、选中、禁用、缩放与隐藏重开。交付修改位置、安装包路径、已执行的检查，并分开列出模拟器和真机结果。
+
+## 性能与客户端
+
+固定行高列表只改一条内容时用 `list:PatchKey(key, render)`。同一帧只需最终值的更新可用 `ui:QueueUpdate(key, fn, a, b, c)` 合并。点击和逐条日志需保留每次事件。避免在每帧回调里拼接工具类或重建控件。
+
+[Client Gate](Runtime/Core/ClientGate.lua) 按能力选择实现。2.0.0 的加载序号 `20104` 用于多插件混装。TOC 包含正式服 `120107 / 120105 / 120100`、无限服 `16001`、怀旧服 `50504`、经典旧世 `11509`、周年服 `20506` 和时光服 `38002`。
+
+8 份接口快照通过静态检查。画面与交互在正式服 `120107` 模拟器中验证。实机战斗限制、显存和游戏帧率需在目标客户端另测。[可复现压测与完整验收](docs/compiler-audit.md) · [变更记录](CHANGELOG.md)
+
+## 仓库与验证
+
+维护库时修改 `Runtime/`。`Assets/` 生成通用素材，`Media/` 和 `embeds.xml` 随运行库分发。从仓库根目录运行以下命令，检查代码并生成两个运行包、SDK 和 Skill。
+
+```sh
+node tests/verify_snapshot.mjs
+node Assets/verify.mjs
+node tools/check-docs.mjs --run
+node tools/test.mjs
+node tools/release.mjs --all
+node tools/release.mjs --check
+```
+
+`--all` 在本地构建，`--check` 只读核对。画廊由前面的示例构建命令单独生成。[更多验证步骤](docs/agent-guide.md) · [画面复测](docs/emulator.md)

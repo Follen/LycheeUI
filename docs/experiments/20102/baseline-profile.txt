@@ -1,0 +1,53 @@
+build	20101
+one row	operations	100	paints	1100	added UI objects	0
+? stubs.lua#5	78050
+IsShown stubs.lua#31	16150
+? Components.lua#130	15500
+Fire stubs.lua#10	8900
+SetShown stubs.lua#33	7700
+Hide stubs.lua#30	3850
+Show stubs.lua#29	3850
+IsVisible stubs.lua#32	3300
+OwnsStyle Styles.lua#528	3300
+OwnsTargetStyle Styles.lua#517	3300
+SetShown Components.lua#182	2850
+CloseMenuFor Menu.lua#189	2200
+one changed key	operations	100	paints	100	added UI objects	0
+? stubs.lua#5	43800
+? Components.lua#130	13000
+IsShown stubs.lua#31	10100
+IsVisible stubs.lua#32	3300
+OwnsStyle Styles.lua#528	3300
+OwnsTargetStyle Styles.lua#517	3300
+SetShown Components.lua#182	2300
+IsReducedMotion Core.lua#162	2200
+Selection Motion.lua#337	2200
+GetHeight stubs.lua#38	1600
+ClipRow Components.lua#1080	1200
+GetHitRectInsets stubs.lua#144	1200
+hover cycle	operations	100	paints	0	added UI objects	0
+? stubs.lua#5	12700
+? Components.lua#130	5200
+Unwrap Styles.lua#312	4100
+Equal Styles.lua#348	3400
+Winner Styles.lua#446	3300
+RuleValue Styles.lua#451	2900
+Text Styles.lua#310	2000
+Current Styles.lua#656	1800
+Read Styles.lua#325	1800
+? Elements.lua#347	1400
+OwnsStyle Styles.lua#528	1400
+OwnsTargetStyle Styles.lua#517	1400
+new context	operations	100	paints	0	added UI objects	0
+Merge Styles.lua#72	16000
+Symbolic Styles.lua#8	10400
+ValidateValue Styles.lua#247	10400
+State Theme.lua#142	1200
+Part Elements.lua#172	600
+ValidateRule Elements.lua#168	600
+CompileUtilities Elements.lua#88	400
+? Elements.lua#107	300
+RuleShape Elements.lua#84	300
+ValidateElements Elements.lua#225	200
+AttachElements Elements.lua#325	100
+AttachLayouts Layouts.lua#5	100

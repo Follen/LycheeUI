@@ -18,7 +18,7 @@ local function recorder(ctx,labels)
  return render,reset,stats
 end
 
-local ctx=LycheeUI:CreateContext({reducedMotion=true})
+local ctx=LycheeUI2:CreateContext({reducedMotion=true})
 local parent=CreateFrame("Frame",nil,UIParent);parent:SetSize(400,300)
 
 -- 1. Backward compatibility (omitting changedKeys) + cache hit skip + dirty key redraw
@@ -153,7 +153,7 @@ end
 
 -- 4. Element-backed lists: elementHeights / rowElementKey fall back; plain fixed elementTemplate keeps incremental refresh
 do
- local ui=LycheeUI:CreateContext({
+ local ui=LycheeUI2:CreateContext({
   reducedMotion=true,
   elementDefaults={
    fixedRow={template=true,slotKinds={root="box",label="text"}},

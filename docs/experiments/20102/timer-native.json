@@ -1,0 +1,74 @@
+[
+  {
+    "name": "start",
+    "active": 5,
+    "idle": "true",
+    "alarm": "true",
+    "left": 3.983333,
+    "sha256": "cf543a81b33350c76f48040a8b49fc498a18ecba4b58736ed31f13b74dbee18a"
+  },
+  {
+    "name": "half",
+    "active": 5,
+    "idle": "true",
+    "alarm": "true",
+    "left": 1.9999600000000002,
+    "sha256": "e1c5ba42d252e7a62c759356e5ab52c12495c65b67d674d6be97fca2debb76a5"
+  },
+  {
+    "name": "pause",
+    "active": 0,
+    "idle": "true",
+    "alarm": "false",
+    "left": 1.9999600000000002,
+    "sha256": "3f901e99d94c928f32a4db51708da34c4e49e3003ea14e783f2c0c005e8a9c74"
+  },
+  {
+    "name": "resume",
+    "active": 5,
+    "idle": "true",
+    "alarm": "true",
+    "left": 1.9499589999999998,
+    "sha256": "790b9596d2ac05b9ecb4d0eba58c375455786eb0722208b687329656e1404761"
+  },
+  {
+    "name": "hide",
+    "active": 0,
+    "idle": "true",
+    "alarm": "false",
+    "left": 1.7499549999999995,
+    "sha256": "b89e8ce1f5ec19ba48811a589e5588f20da881adf31c6c3a9474b90a04305e61"
+  },
+  {
+    "name": "show",
+    "active": 5,
+    "idle": "true",
+    "alarm": "true",
+    "left": 1.6666199999999995,
+    "sha256": "27827c0b807688ff96939cd8197fdd416916605e2f97c98e5d14833801a3fe4f"
+  },
+  {
+    "name": "sync",
+    "active": 5,
+    "idle": "true",
+    "alarm": "true",
+    "left": 0.26666599999999985,
+    "sha256": "9bcba1265b02279d3dc7a9e0631f568e5601bd655de8785fae9a4320f3bd0e1a"
+  },
+  {
+    "name": "expired",
+    "active": 0,
+    "idle": "true",
+    "alarm": "false",
+    "left": 0,
+    "sha256": "932a3c9135396658631f2eaf778fd0f61c095603e0248c43fd0b567dfdc358a6"
+  },
+  {
+    "name": "release",
+    "active": 0,
+    "idle": "true",
+    "alarm": "false",
+    "left": 0,
+    "sha256": "9ee1a9028462d7d1362a98ab0f113bf1b70e607e35988a85d59642ab4eae42b7"
+  }
+]

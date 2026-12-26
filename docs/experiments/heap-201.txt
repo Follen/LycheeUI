@@ -1,0 +1,17 @@
+Version	2.0.1	module KiB	843.0107421875
+context            n=25 ms=20.00 retained_KiB=1732.20 nodes=0
+button             n=100 ms=2.00 retained_KiB=635.26 nodes=200
+styled_button      n=100 ms=23.00 retained_KiB=2639.31 nodes=900
+hover-out          n=5000 ms=95 rounds=97,95,69,76,106 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+styled-hover       n=5000 ms=326 rounds=431,336,326,321,307 paused_KiB=4805.063 retained_delta=0.000 nodes_delta=0
+styled-press       n=5000 ms=659 rounds=659,741,739,623,592 paused_KiB=8320.688 retained_delta=0.000 nodes_delta=0
+switch-classes     n=1000 ms=167 rounds=148,237,167,243,165 paused_KiB=16688.625 retained_delta=101.063 nodes_delta=0
+scroll-pixel       n=3000 ms=191 rounds=196,183,191,184,198 paused_KiB=0.000 retained_delta=-62.500 nodes_delta=0
+scroll-row         n=2000 ms=223 rounds=297,220,221,227,223 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+dirty-items        n=2000 ms=117 rounds=117,117,120,118,115 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+patch-content      n=20000 ms=18 rounds=19,18,18,18,18 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+ring-change        n=20000 ms=21 rounds=20,19,25,25,21 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+party-change       n=20000 ms=46 rounds=42,46,49,47,45 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+stack-change       n=20000 ms=42 rounds=45,42,42,38,40 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+hide-resume        n=5000 ms=10 rounds=10,11,9,11,10 paused_KiB=605.469 retained_delta=0.000 nodes_delta=0
+idle	0

@@ -2,18 +2,15 @@
 -- Optional arguments replace Styles.lua and Responsive.lua for red/green checks.
 local S=dofile('tests/stubs.lua');S.Install()
 local private={}
-for _,name in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do
- local file=name=='Styles' and arg and arg[1] or name=='Responsive' and arg and arg[2] or name..'.lua'
- assert(loadfile(file))('FixedContextValues',private)
-end
+dofile('tests/load.lua')('FixedContextValues',private,nil,{Styles=arg and arg[1],Responsive=arg and arg[2]})
 local checks=0
 local function check(value,message) checks=checks+1;assert(value,message) end
 local function frame(parent,width,height)
  local f=CreateFrame('Frame',nil,parent or UIParent);f:SetSize(width or 20,height or 16)
  f.GetStringWidth=false;f.GetStringHeight=false;return f
 end
-local a=LycheeUI:CreateContext({reducedMotion=true,themeDefaults={ownedWidth=80,ownedMax=90,ownedPadding=7,wideWidth=72}})
-local b=LycheeUI:CreateContext({reducedMotion=true,themeDefaults={ownedWidth=160,ownedMax=180,ownedPadding=17,wideWidth=172}})
+local a=LycheeUI2:CreateContext({reducedMotion=true,themeDefaults={ownedWidth=80,ownedMax=90,ownedPadding=7,wideWidth=72}})
+local b=LycheeUI2:CreateContext({reducedMotion=true,themeDefaults={ownedWidth=160,ownedMax=180,ownedPadding=17,wideWidth=172}})
 local host=frame(nil,300,100);local child=frame(host)
 a.C.Element(child,'owned',{classes={base={root={width='ownedWidth',height=16,maxWidth='ownedMax'}},states={selected={root={width='wideWidth'}}}}})
 local first=a.C.Row(host,{child},{mode='flex'});first:Layout()

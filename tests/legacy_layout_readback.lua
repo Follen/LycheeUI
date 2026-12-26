@@ -1,7 +1,7 @@
 -- Native-like float readback regression for the unchanged legacy solver.
 local S=dofile('tests/stubs.lua');S.Install()
 local private={}
-for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(file..'.lua'))('LegacyReadback',private) end
+dofile('tests/load.lua')('LegacyReadback',private)
 local checks=0
 local function check(value,message) checks=checks+1;assert(value,message) end
 local function single(value)
@@ -11,7 +11,7 @@ end
 local scale=.71111112833023071
 local function read(value,origin,effective) effective=effective or scale;return single((single(origin+value*effective)-single(origin))/effective) end
 for _,vertical in ipairs({false,true}) do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C
  local host=CreateFrame('Frame',nil,UIParent);host:SetSize(300,100);host:SetScale(scale);local sizes,points=0,0
  local function frame()
   local f=CreateFrame('Frame',nil,host);f:SetSize(20,16);f.GetStringWidth=false;f.GetStringHeight=false
@@ -103,7 +103,7 @@ for _,vertical in ipairs({false,true}) do
  retained:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true,elementDefaults={probe={slotKinds={root='box'}}},elements={probe={
+ local ui=LycheeUI2:CreateContext({reducedMotion=true,elementDefaults={probe={slotKinds={root='box'}}},elements={probe={
   base={root={width=20}},states={hover={root={width=40}}},variants={wide={base={root={width=60}}}},conditions={{container='dynamic-rule',minWidth=500,base={root={width=70}}}},
  }}})
  local C=ui.C;local host=CreateFrame('Frame',nil,UIParent);host:SetSize(400,100);C.Container(host,'dynamic-rule')

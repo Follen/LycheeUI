@@ -3,7 +3,7 @@ local S=dofile("tests/stubs.lua");S.Install()
 local private={}
 local manifest=assert(io.open("embeds.xml"));local xml=manifest:read("*a");manifest:close()
 for file in xml:gmatch('<Script file="([^"]+)"') do assert(loadfile(file))("SliderGeometry",private) end
-local C=LycheeUI:CreateContext({reducedMotion=true}).C
+local C=LycheeUI2:CreateContext({reducedMotion=true}).C
 local count=0
 local function check(value,message) count=count+1;assert(value,message) end
 local changes=0

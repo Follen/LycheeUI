@@ -1,11 +1,11 @@
 -- A setter may transfer just one field; old batches cannot reclaim that field.
 local S=dofile('tests/stubs.lua');S.Install()
-local private={};for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(file..'.lua'))('FlexFieldOwnership',private) end
+local private={};dofile('tests/load.lua')('FlexFieldOwnership',private)
 local checks,failures=0,{}
 local function check(value,message) checks=checks+1;if not value then failures[#failures+1]=message;print('[FAIL] '..message) end end
 local function frame(parent,w,h) local f=CreateFrame('Frame',nil,parent or UIParent);f:SetSize(w or 20,h or 16);f.GetStringHeight=false;f.GetStringWidth=false;f.GetSize=function(self) return self.w,self.h end;return f end
 for _,kind in ipairs({'height-from-width','points-from-width','points-from-height','both-axes'}) do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,100,40);local child=frame(host)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,100,40);local child=frame(host)
  local notices=0;local old=C.Row(host,{{frame=child,width=40,height=20}},{mode='flex',onLayout=function() notices=notices+1 end});old:Layout()
  old:SetItems({{frame=child,width=50,height=21}})
  local setter=kind=='points-from-height' and 'SetHeight' or 'SetWidth';local native=child[setter];local successor
@@ -33,7 +33,7 @@ end
 do
  -- Releasing an unrelated manual controller can remove an empty lease table
  -- during placement completion. The old local table then ceases to be current.
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,100,40);local child=frame(host)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,100,40);local child=frame(host)
  local manual=C.Row(host,{{frame=child,manageWidth=false,manageHeight=false,managePoints=false}},{mode='flex'});manual:Layout()
  local oldFields=child._lycheeLayoutFields
  local old=C.Row(host,{{frame=child,width=40,height=20}},{mode='flex'});local successor
@@ -49,7 +49,7 @@ do
  old:Release();check(child._lycheeLayoutFields.height==successor,'old release leaves the replacement lease table owner intact');successor:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,100,40);local box=frame(host);local child=frame(box,40,20)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C;local host=frame(nil,100,40);local box=frame(host);local child=frame(box,40,20)
  local width=box.SetWidth;local successor
  box.SetWidth=function(self,value)
   width(self,value)
@@ -62,7 +62,7 @@ do
  C.ReleaseBox(box);check(box._lycheeLayoutFields.height==successor,'content Box release preserves the succeeding height lease');successor:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local host=frame(nil,100,40)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local host=frame(nil,100,40)
  local label=host:CreateFontString(nil,'OVERLAY');label:SetText('text');label:SetFont('font',14,'')
  local original=label.GetStringHeight;local weak=setmetatable({},{__mode='v'})
  local function wrapper(method,payload) return function(...) local keep=payload;return method(...) end end

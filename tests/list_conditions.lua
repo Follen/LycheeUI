@@ -10,7 +10,7 @@ local function idle(ui) return not ui.layoutScheduler or not ui.layoutScheduler.
 local ids={};for i=1,100 do ids[i]=i end
 local function build(rule,options)
  options=options or {}
- local ui=LycheeUI:CreateContext({reducedMotion=true,utilities=options.utilities,elementDefaults={row={template=true,slotKinds={root="box",label="text"}},plain={template=true,slotKinds={root="box",label="text"}}},elements={row=rule}})
+ local ui=LycheeUI2:CreateContext({reducedMotion=true,utilities=options.utilities,elementDefaults={row={template=true,slotKinds={root="box",label="text"}},plain={template=true,slotKinds={root="box",label="text"}}},elements={row=rule}})
  local C=ui.C;local outer=frame(nil,600);C.Container(outer,"outer")
  local parent=frame(outer,600);C.Container(parent,"panel")
  local list=C.List(parent,200,100,40);list:SetStyle({rowHeight=36})
@@ -103,7 +103,7 @@ do
 end
 -- Actual native input axes are dependencies even when their placement is owned.
 for _,hidden in ipairs({false,true}) do for _,manual in ipairs({false,true}) do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C;local parent=frame(nil,200,200)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C;local parent=frame(nil,200,200)
  local a,b=frame(parent,20,20),frame(parent,20,20)
  local item={frame=a};if manual then item.manageHeight=false end
  local layout=C.Column(parent,{item,b},{mode="flex",height="content",gap=5,track=true,includeHidden=hidden});ui:FlushLayouts()
@@ -114,7 +114,7 @@ for _,hidden in ipairs({false,true}) do for _,manual in ipairs({false,true}) do
  layout:Release();check(not a._lycheeLayoutInputs,"release removes native input references")
 end end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C;local parent=frame(nil,200,100)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C;local parent=frame(nil,200,100)
  local a,b=frame(parent,20,20),frame(parent,20,20)
  local row=C.Row(parent,{a,b},{mode="flex",width="content",gap=5,track=true,includeHidden=true});ui:FlushLayouts()
  a:SetWidth(50);check(not idle(ui) and ui:FlushLayouts(),"omitted native width queues a tracked Row even with includeHidden")
@@ -122,7 +122,7 @@ do
  row:Release()
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C;local parent=frame(nil,200,100)
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C;local parent=frame(nil,200,100)
  local a,b=frame(parent,20,20),frame(parent,20,20)
  local layout=C.Row(parent,{{frame=a,width=20,height=20},{frame=b,width=20,height=20}},{mode="flex",track=true,includeHidden=true});ui:FlushLayouts()
  check(not a._lycheeLayoutSignals or #a._lycheeLayoutSignals.entries==0,"fully explicit managed dimensions need no child size subscription")

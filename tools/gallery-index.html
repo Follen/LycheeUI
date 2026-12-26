@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LycheeUI · 模拟器实拍</title>
+<style>
+:root{color-scheme:dark;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;color:#f2eee9;background:#0e0e10}
+body{margin:0 auto;max-width:1680px;padding:18px clamp(14px,3%,44px) 32px}
+header,nav,footer{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+header{margin:0 0 18px;justify-content:space-between}
+h1{margin:0;font-size:21px;font-weight:600;letter-spacing:.01em}
+label,small,footer{color:#c4c0bd;font-size:13px}
+select,button,a{min-height:38px;font:inherit;color:#f2eee9;padding:5px 11px;border:none;border-radius:10px;background:#242429;cursor:pointer}
+select{max-width:100%;font-size:14px}
+a{display:inline-flex;align-items:center;min-height:28px;text-decoration:none}
+button:hover,select:hover,a:hover{background:#37343a}
+button[aria-pressed="true"]{color:#fff2f1;background:#632932}
+label{display:grid;gap:4px;min-width:0;max-width:100%}
+#states{margin:16px 0 10px;gap:6px}
+#states button{min-height:34px;font-size:13px}
+#canvas{overflow:auto;background:#111215;border-radius:14px}
+img{display:block;max-width:100%;height:auto;margin:auto}
+#canvas.actual img{max-width:none}
+footer{justify-content:space-between;margin-top:14px}
+#members{font-family:ui-monospace,Consolas,monospace;font-size:13px;overflow-wrap:anywhere;color:#bcb7b5}
+@media(max-width:550px){select,button,a{min-height:44px}nav{gap:10px}label{flex:1 1 44%}}
+</style>
+<header><h1>LycheeUI <span id="version"></span></h1><small id="record"></small></header>
+<nav aria-label="查看画面">
+ <label>组件<select id="item"></select></label>
+ <label>演示页<select id="page"></select></label>
+ <label>语言与缩放<select id="preset"></select></label>
+ <button id="zoom" type="button" aria-pressed="false">原始尺寸</button>
+</nav>
+<nav id="states" aria-label="交互状态"></nav>
+<div id="canvas"><img id="photo" alt=""></div>
+<footer><span id="caption" aria-live="polite"></span><a id="file">打开 PNG</a></footer>
+<p id="members"></p>
+<script>
+const data=/*gallery*/null
+const el=id=>document.getElementById(id)
+const keys=Object.keys(data.shots)
+const states={default:'初始',hover:'悬停',press:'按下',disabled:'禁用',focused:'选中悬停',pressed:'选中按下',changed:'操作后',drag:'拖动',reopen:'重开',focus:'输入焦点',error:'校验',choice:'菜单',empty:'清空',full:'满值',reused:'重用',selected:'选中',rebound:'换绑',return:'返回',search:'搜索',run:'执行',success:'重试',dismiss:'关闭',modal:'模态',confirm:'确认',notification:'通知',popover:'锚定浮层',tooltip:'提示',wheel:'取色盘',channels:'颜色通道',multi:'多选',icons:'图标选择',resize:'调整尺寸',progress:'运行',pause:'暂停',sync:'校时',expiry:'到期',stop:'停止',restart:'重启',phase1:'第一帧',phase2:'第二帧',proc:'单次触发',scene:'场景切换',wrap:'换行'}
+function option(id,key,title){el(id).add(new Option(title,key))}
+option('item','','按名称定位')
+for(const name of Object.keys(data.components).sort())option('item',name,name)
+for(const [page,name] of Object.entries(data.pages))option('page',page,name)
+for(const [key,p] of Object.entries(data.presets))option('preset',key,p.locale+' · '+Math.round(100*p.scale)+'% · '+p.viewport)
+el('version').textContent=data.version
+el('record').textContent='Lychee Emulator '+data.game[0]+' · '+Object.keys(data.components).length+' 个入口 · '+keys.length*Object.keys(data.presets).length+' 张实拍'
+let current
+function show(id){
+ const shot=data.shots[id]
+ const preset=el('preset').value
+ const url=preset+'/'+id+'.png'
+ current=id
+ if(el('page').value!==shot.page||!el('states').children.length){
+  el('page').value=shot.page
+  el('states').replaceChildren()
+  for(const key of keys.filter(x=>data.shots[x].page===shot.page)){
+   const b=document.createElement('button')
+   b.value=key
+   b.textContent=states[data.shots[key].state]||data.shots[key].state
+   b.onclick=()=>show(key)
+   el('states').append(b)
+  }
+ }
+ for(const b of el('states').children)b.setAttribute('aria-pressed',b.value===id)
+ el('photo').src=url
+ el('photo').alt=data.pages[shot.page]+' · '+shot.description
+ el('caption').textContent=id+' · '+shot.description
+ el('file').href=url
+ el('members').textContent=Object.entries(data.components).filter(([,key])=>data.shots[key].page===shot.page).map(([name])=>name).sort().join('  ·  ')
+ location.hash=preset+'/'+id
+}
+el('preset').onchange=()=>show(current)
+el('page').onchange=()=>{el('item').value='';el('states').replaceChildren();show(el('page').value)}
+el('item').onchange=()=>{if(el('item').value)show(data.components[el('item').value])}
+el('zoom').onclick=()=>el('zoom').setAttribute('aria-pressed',el('canvas').classList.toggle('actual'))
+function read(){
+ const [preset,id]=location.hash.slice(1).split('/')
+ if(Object.hasOwn(data.presets,preset))el('preset').value=preset
+ show(Object.hasOwn(data.shots,id)?id:'badges')
+}
+window.onhashchange=read
+read()
+</script>
+</html>

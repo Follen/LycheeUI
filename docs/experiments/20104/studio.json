@@ -1,0 +1,251 @@
+{
+  "source": {
+    "frames": {
+      "initial": {
+        "state": "1/silk/silk",
+        "hash": "772d0c810d25a7533786c4d3c79e1e60e1e8cc94381993f16a8608189c3549b2",
+        "maxChannelDelta": 0
+      },
+      "hover": {
+        "state": "1/rim/silk",
+        "hash": "7d2a20b9d1a5eb6ef24c23ce7f32e42ad90aa420c5bdc8bc50052bfce3790e1a",
+        "maxChannelDelta": 0
+      },
+      "pressed": {
+        "state": "1/press/silk",
+        "hash": "2cad8d2ac1b73e8774f72c1b0c4a9c64181fd37209125d5074482238216410af",
+        "maxChannelDelta": 0
+      },
+      "theme": {
+        "state": "2/silk/silk",
+        "hash": "39abb6518579adc6a2119d9f619e507ceb5c775c67222e7ed4b185cf4d661236",
+        "maxChannelDelta": 0
+      },
+      "instance": {
+        "state": "2/silk/grain",
+        "hash": "ce74526dad96c791d025aaf6e0a2c9cc0a4549dc9e87f23e2d2006ab9a7c56ed",
+        "maxChannelDelta": 0
+      },
+      "reuse": {
+        "state": "7/silk/grain",
+        "hash": "04d74df0b8d2c22cbaa4306678b999fe63a94ce7c33f6076a98e11e42151ada7",
+        "maxChannelDelta": 0
+      },
+      "reopen": {
+        "state": "7/silk/grain",
+        "hash": "04d74df0b8d2c22cbaa4306678b999fe63a94ce7c33f6076a98e11e42151ada7",
+        "maxChannelDelta": 0
+      },
+      "reset": {
+        "state": "1/silk/silk",
+        "hash": "772d0c810d25a7533786c4d3c79e1e60e1e8cc94381993f16a8608189c3549b2",
+        "maxChannelDelta": 0
+      }
+    }
+  },
+  "dynamic": {
+    "frames": {
+      "initial": {
+        "state": "1/silk/silk",
+        "hash": "772d0c810d25a7533786c4d3c79e1e60e1e8cc94381993f16a8608189c3549b2",
+        "maxChannelDelta": 0
+      },
+      "hover": {
+        "state": "1/rim/silk",
+        "hash": "7d2a20b9d1a5eb6ef24c23ce7f32e42ad90aa420c5bdc8bc50052bfce3790e1a",
+        "maxChannelDelta": 0
+      },
+      "pressed": {
+        "state": "1/press/silk",
+        "hash": "2cad8d2ac1b73e8774f72c1b0c4a9c64181fd37209125d5074482238216410af",
+        "maxChannelDelta": 0
+      },
+      "theme": {
+        "state": "2/silk/silk",
+        "hash": "39abb6518579adc6a2119d9f619e507ceb5c775c67222e7ed4b185cf4d661236",
+        "maxChannelDelta": 0
+      },
+      "instance": {
+        "state": "2/silk/grain",
+        "hash": "ce74526dad96c791d025aaf6e0a2c9cc0a4549dc9e87f23e2d2006ab9a7c56ed",
+        "maxChannelDelta": 0
+      },
+      "reuse": {
+        "state": "7/silk/grain",
+        "hash": "04d74df0b8d2c22cbaa4306678b999fe63a94ce7c33f6076a98e11e42151ada7",
+        "maxChannelDelta": 0
+      },
+      "reopen": {
+        "state": "7/silk/grain",
+        "hash": "04d74df0b8d2c22cbaa4306678b999fe63a94ce7c33f6076a98e11e42151ada7",
+        "maxChannelDelta": 0
+      },
+      "reset": {
+        "state": "1/silk/silk",
+        "hash": "772d0c810d25a7533786c4d3c79e1e60e1e8cc94381993f16a8608189c3549b2",
+        "maxChannelDelta": 0
+      }
+    },
+    "zipBytes": 1000334,
+    "materials": {
+      "source": "Materials.lua",
+      "compiled": false,
+      "descriptions": 15,
+      "states": 5,
+      "sourceBytes": 1232,
+      "removed": [],
+      "localFiles": 10,
+      "inputRgbaBytes": 53248
+    }
+  },
+  "auto": {
+    "frames": {
+      "initial": {
+        "state": "1/silk/silk",
+        "hash": "ba132a09dffe668be98c797aa1320789844e2bb1584826af87739f694b114b1f",
+        "maxChannelDelta": 1
+      },
+      "hover": {
+        "state": "1/rim/silk",
+        "hash": "af3170b967a17a7e9f79a271de5c4b8855af086ffd64e13b915052a8aa40d92d",
+        "maxChannelDelta": 1
+      },
+      "pressed": {
+        "state": "1/press/silk",
+        "hash": "2162fcea11e38240c67ac951cefe68835a28bbf46acdcaeec569093398d3c1f9",
+        "maxChannelDelta": 1
+      },
+      "theme": {
+        "state": "2/silk/silk",
+        "hash": "39abb6518579adc6a2119d9f619e507ceb5c775c67222e7ed4b185cf4d661236",
+        "maxChannelDelta": 0
+      },
+      "instance": {
+        "state": "2/silk/grain",
+        "hash": "ce74526dad96c791d025aaf6e0a2c9cc0a4549dc9e87f23e2d2006ab9a7c56ed",
+        "maxChannelDelta": 0
+      },
+      "reuse": {
+        "state": "7/silk/grain",
+        "hash": "04d74df0b8d2c22cbaa4306678b999fe63a94ce7c33f6076a98e11e42151ada7",
+        "maxChannelDelta": 0
+      },
+      "reopen": {
+        "state": "7/silk/grain",
+        "hash": "04d74df0b8d2c22cbaa4306678b999fe63a94ce7c33f6076a98e11e42151ada7",
+        "maxChannelDelta": 0
+      },
+      "reset": {
+        "state": "1/silk/silk",
+        "hash": "ba132a09dffe668be98c797aa1320789844e2bb1584826af87739f694b114b1f",
+        "maxChannelDelta": 1
+      }
+    },
+    "zipBytes": 999602,
+    "materials": {
+      "source": "Materials.lua",
+      "compiled": true,
+      "descriptions": 15,
+      "states": 5,
+      "sourceBytes": 1232,
+      "removed": [
+        "Swatches/Satin.tga",
+        "Swatches/Silk.tga",
+        "Swatches/Rim.tga",
+        "Swatches/Press.tga",
+        "Swatches/Grain.tga",
+        "Swatches/Haze.tga",
+        "Swatches/Ink.tga",
+        "Swatches/Rail.tga",
+        "Swatches/Frost.tga"
+      ],
+      "localFiles": 10,
+      "inputRgbaBytes": 53248,
+      "atlas": {
+        "path": "Generated/Materials.tga",
+        "width": 128,
+        "height": 128,
+        "images": 9,
+        "sourceRgbaBytes": 36864,
+        "atlasRgbaBytes": 65536
+      },
+      "pooled": 11,
+      "generatedBytes": 1837
+    }
+  },
+  "static": {
+    "frames": {
+      "initial": {
+        "state": "1/silk/silk",
+        "hash": "ba132a09dffe668be98c797aa1320789844e2bb1584826af87739f694b114b1f",
+        "maxChannelDelta": 1
+      },
+      "hover": {
+        "state": "1/rim/silk",
+        "hash": "af3170b967a17a7e9f79a271de5c4b8855af086ffd64e13b915052a8aa40d92d",
+        "maxChannelDelta": 1
+      },
+      "pressed": {
+        "state": "1/press/silk",
+        "hash": "2162fcea11e38240c67ac951cefe68835a28bbf46acdcaeec569093398d3c1f9",
+        "maxChannelDelta": 1
+      },
+      "theme": {
+        "state": "2/silk/silk",
+        "hash": "39abb6518579adc6a2119d9f619e507ceb5c775c67222e7ed4b185cf4d661236",
+        "maxChannelDelta": 0
+      },
+      "instance": {
+        "state": "2/silk/grain",
+        "hash": "ce74526dad96c791d025aaf6e0a2c9cc0a4549dc9e87f23e2d2006ab9a7c56ed",
+        "maxChannelDelta": 0
+      },
+      "reuse": {
+        "state": "7/silk/grain",
+        "hash": "04d74df0b8d2c22cbaa4306678b999fe63a94ce7c33f6076a98e11e42151ada7",
+        "maxChannelDelta": 0
+      },
+      "reopen": {
+        "state": "7/silk/grain",
+        "hash": "04d74df0b8d2c22cbaa4306678b999fe63a94ce7c33f6076a98e11e42151ada7",
+        "maxChannelDelta": 0
+      },
+      "reset": {
+        "state": "1/silk/silk",
+        "hash": "ba132a09dffe668be98c797aa1320789844e2bb1584826af87739f694b114b1f",
+        "maxChannelDelta": 1
+      }
+    },
+    "zipBytes": 999912,
+    "materials": {
+      "source": "Materials.lua",
+      "compiled": true,
+      "descriptions": 15,
+      "states": 5,
+      "sourceBytes": 1232,
+      "removed": [
+        "Swatches/Satin.tga",
+        "Swatches/Silk.tga",
+        "Swatches/Rim.tga",
+        "Swatches/Press.tga",
+        "Swatches/Grain.tga",
+        "Swatches/Haze.tga",
+        "Swatches/Ink.tga",
+        "Swatches/Rail.tga",
+        "Swatches/Frost.tga"
+      ],
+      "localFiles": 10,
+      "inputRgbaBytes": 53248,
+      "atlas": {
+        "path": "Generated/Materials.tga",
+        "width": 128,
+        "height": 128,
+        "images": 9,
+        "sourceRgbaBytes": 36864,
+        "atlasRgbaBytes": 65536
+      },
+      "pooled": 11,
+      "generatedBytes": 1837
+    }
+  }
+}

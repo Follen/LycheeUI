@@ -1,14 +1,14 @@
 -- Run from LycheeUI: lua tests/layout_measure_records.lua
 local S=dofile('tests/stubs.lua');S.Install()
 local private={}
-for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(file..'.lua'))('LayoutMeasureRecords',private) end
+dofile('tests/load.lua')('LayoutMeasureRecords',private)
 local checks=0
 local function check(value,message) checks=checks+1;assert(value,message) end
 local function count(values) local n=0;for _ in pairs(values) do n=n+1 end;return n end
 local function point(frame) local a,b,c,x,y=frame:GetPoint();return {a,b,c,x,y} end
 local function samePoint(frame,saved) local a,b,c,x,y=frame:GetPoint();return a==saved[1] and b==saved[2] and c==saved[3] and x==saved[4] and y==saved[5] end
 for _,vertical in ipairs({false,true}) do
- local ctx=LycheeUI:CreateContext({reducedMotion=true})
+ local ctx=LycheeUI2:CreateContext({reducedMotion=true})
  local factory=vertical and ctx.C.Column or ctx.C.Row
  local name=vertical and 'Column' or 'Row'
  local parent=CreateFrame('Frame',nil,UIParent);parent:SetSize(300,100)

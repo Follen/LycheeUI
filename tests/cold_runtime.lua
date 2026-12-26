@@ -1,6 +1,6 @@
 local S=dofile("tests/stubs.lua");S.Install()
-local p={};for _,file in ipairs({"Core","Theme","Motion","Styles","Components","Layouts","Responsive","Elements","Native","Menu"}) do assert(loadfile(file..".lua"))("Smoke",p) end
-local ctx=LycheeUI:CreateContext({reducedMotion=true});local C=ctx.C
+local p={};dofile("tests/load.lua")("Smoke",p)
+local ctx=LycheeUI2:CreateContext({reducedMotion=true});local C=ctx.C
 local parent=CreateFrame("Frame",nil,UIParent);parent:SetSize(500,400)
 local text=C.Text(parent,"label","label");local button=C.Button(parent,"button",100);button:Fire("OnEnter");button:Fire("OnLeave")
 C.IconButton(parent,"plus",32);C.Field(parent,100,40);C.Edit(parent,100,40);C.Check(parent,"check");C.Checkbox(parent);C.Navigation(parent,"Navigation",180)

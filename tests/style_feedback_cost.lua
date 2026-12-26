@@ -3,7 +3,7 @@
 local S=dofile('tests/stubs.lua')
 local baseline=arg[1] or '40a900539510fe8af259a90d1e3c328093756fde'
 local function Boot(ref)
- _G.LycheeUI=nil;S.Install()
+ _G.LycheeUI2=nil;S.Install()
  local meta=getmetatable(UIParent);local original=meta.__index
  meta.__index=function(self,key)
   if self._objectType=='Frame' and (key=='GetTextColor' or key=='GetVertexColor') then return nil end
@@ -11,11 +11,15 @@ local function Boot(ref)
   return original[key]
  end
  local p={}
- for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do
-  if ref=='working' then assert(loadfile(file..'.lua'))('FeedbackCost',p)
-  else
-   local h=assert(io.popen('git show '..ref..':'..file..'.lua'));local source=h:read('*a');h:close()
-   assert(loadstring(source,file..'.lua'))('FeedbackCost',p)
+ if ref=='working' then dofile('tests/load.lua')('FeedbackCost',p)
+ else
+  assert(ref:match('^[%w._/-]+$') and not ref:match('^%-'),'invalid git ref')
+  local function read(file)
+   local h=assert(io.popen('git show '..ref..':'..file))
+   local source=h:read('*a');h:close();return source
+  end
+  for file in read('embeds.xml'):gmatch('<Script file="([^"]+)"') do
+   assert(loadstring(read(file),'@'..file))('FeedbackCost',p)
   end
  end
  return p.LycheeUI,meta,original
@@ -47,7 +51,7 @@ local function CheckColor(icon,expected,alpha)
  assert(math.abs(image:GetAlpha()-alpha)<.000001,'alpha changed')
 end
 print('Lua='.._VERSION..'; baseline='..baseline..'; candidate=working; clock=os.clock; native writes normalized for Motion allocation tests')
-for _,file in ipairs({'Components.lua','Styles.lua','Motion.lua'}) do
+for _,file in ipairs({'Runtime/Widgets/Components.lua','Runtime/Styles/Styles.lua','Runtime/Core/Motion.lua'}) do
  local h=assert(io.popen('git hash-object '..file));local hash=h:read('*l');h:close();print('working_blob '..file..' '..hash)
 end
 for _,ref in ipairs({baseline,'working'}) do

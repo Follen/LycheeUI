@@ -4,7 +4,7 @@ local S=dofile("tests/stubs.lua");S.Install()
 local private={}
 local manifest=assert(io.open("embeds.xml"));local xml=manifest:read("*a");manifest:close()
 for file in xml:gmatch('<Script file="([^"]+)"') do assert(loadfile(file))("ResponsiveRules",private) end
-local Library=_G.LycheeUI
+local Library=_G.LycheeUI2
 local assertions=0
 local function check(value,message) assertions=assertions+1;assert(value,message) end
 local function frame(parent,width) local f=CreateFrame("Frame",nil,parent or UIParent);f:SetSize(width or 30,20);return f end

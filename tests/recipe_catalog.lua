@@ -3,12 +3,10 @@
 local checks=0
 local function Check(value,message) checks=checks+1;assert(value,message) end
 local function Fresh()
- local S=dofile('tests/stubs.lua');S.Install();_G.LycheeUI=nil
+ local S=dofile('tests/stubs.lua');S.Install();_G.LycheeUI2=nil
  local private={}
- for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do
-  assert(loadfile(file..'.lua'))('RecipeCatalog',private)
- end
- return LycheeUI,S
+ dofile('tests/load.lua')('RecipeCatalog',private)
+ return LycheeUI2,S
 end
 do
  local L,S=Fresh();local nativeBefore=#S.nodes

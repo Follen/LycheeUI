@@ -6,12 +6,12 @@ local private={}
 local prefix=arg and arg[1]=='embedded' and '../LycheeGroup/addon/LycheeGroup/Libs/LycheeUI/' or arg and arg[1]=='round4' and '../LycheeGroup/.lycheedev/responsive-layout/before-memory-LycheeUI/' or ''
 local useSize=arg and (arg[1]=='size' or arg[2]=='size')
 local legacy=arg and (arg[1]=='legacy' or arg[2]=='legacy' or arg[3]=='legacy')
-for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(prefix..file..'.lua'))('FlexWork',private) end
+dofile('tests/load.lua')('FlexWork',private,prefix)
 local function instructions(fn)
  local ticks=0;debug.sethook(function() ticks=ticks+1 end,'',100);fn();debug.sethook();return ticks*100
 end
 for _,vertical in ipairs({false,true}) do
- local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C
+ local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C
  local parent=CreateFrame('Frame',nil,UIParent);parent:SetSize(720,640)
  if useSize then parent.GetSize=function(self) return self.w,self.h end end
  local items={};local native={reads=0,writes=0,measure=0};local fieldCalls=0

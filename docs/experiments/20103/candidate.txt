@@ -1,0 +1,29 @@
+Version	2.0.0	build	20103	module KiB	1605.4140625
+context            n=25 ms=1.00 retained_KiB=42.88 nodes=0
+button             n=100 ms=2.00 retained_KiB=873.98 nodes=300
+styled_button      n=100 ms=11.00 retained_KiB=1648.15 nodes=500
+hover-out          n=5000 ms=18 rounds=16,18,18,19,17 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+styled-hover       n=5000 ms=80 rounds=90,79,80,74,90 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+styled-press       n=5000 ms=152 rounds=152,166,153,148,149 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+switch-classes     n=1000 ms=20 rounds=13,26,22,20,12 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+scroll-pixel       n=3000 ms=20 rounds=25,23,18,20,20 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+scroll-row         n=2000 ms=108 rounds=118,108,103,108,128 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+dirty-items        n=2000 ms=24 rounds=25,23,24,23,26 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+patch-content      n=20000 ms=10 rounds=9,11,10,13,9 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+recycle-row        n=2000 ms=40 rounds=39,38,41,40,44 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+patch-key          n=20000 ms=8 rounds=8,7,8,8,8 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+ring-change        n=20000 ms=25 rounds=19,52,24,26,25 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+party-change       n=20000 ms=90 rounds=90,101,86,81,93 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+stack-change       n=20000 ms=50 rounds=37,50,51,50,48 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+hide-resume        n=5000 ms=3 rounds=4,2,3,3,2 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+grid-pixel         n=3000 ms=1 rounds=1,1,2,1,1 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+grid-row           n=2000 ms=3 rounds=3,3,3,2,3 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+one-row moves	1000	paints	1000	cells	11
+meter-change       n=20000 ms=22 rounds=20,22,26,22,26 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+meter-same         n=20000 ms=6 rounds=6,5,5,6,6 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+heatmap-1-of-256   n=20000 ms=10 rounds=10,10,10,11,10 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+plot-400-in-40     n=1000 ms=26 rounds=30,26,25,27,25 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+plot-patch         n=10000 ms=24 rounds=45,25,22,21,24 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+slot-change        n=20000 ms=50 rounds=50,51,50,51,48 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+log-batched        n=2000 ms=18 rounds=19,23,17,18,17 paused_KiB=0.000 retained_delta=0.000 nodes_delta=0
+idle	0

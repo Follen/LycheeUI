@@ -2,13 +2,13 @@
 
 本文定义 LycheeUI 公共组件的颜色角色、排版和交互表现。组件签名、参数、返回对象和生命周期见 [API.md](API.md)；嵌入方式见 [README.md](README.md)。消费插件可以组合组件和覆盖主题，但应让产品规则留在产品层，并为自定义尺寸同步调整文字、背景和命中区。
 
-本规范对应 LycheeUI V1.0.0。元素与命名 utility 只改变已明确配置的原生对象或组合槽。没有覆盖时，默认布局、文字、图标素材和状态反馈继续采用本规范。每个产品公开稳定的元素 ID、模板与业务 key；重复行只给实际池对象登记身份，不为完整业务数据创建界面节点。尺寸覆盖先参与文字测量和所属布局，再绘制已有对象；不能仅拉宽外框而沿用旧内容宽度。
+本规范对应 LycheeUI 2.0 候选版。元素与命名 utility 只改变已明确配置的原生对象或组合槽。没有覆盖时，默认布局、文字、图标素材和状态反馈继续采用本规范。每个产品公开稳定的元素 ID、模板与业务 key；重复行只给实际池对象登记身份，不为完整业务数据创建界面节点。尺寸覆盖先参与文字测量和所属布局，再绘制已有对象；不能仅拉宽外框而沿用旧内容宽度。
 
 元素配置可覆盖尺寸、表面、字体、材质、锚点和状态；属性能力取决于已存在的槽对象。不会为缺失的图标、背景或边框自动增建装饰。图标的业务含义、职业色、职责素材和原生输入所有权仍由消费插件明确传入。使用 `elementIcon` 暴露纯展示 glyph 可避免把它接入 Button 原有的 `.icon` 选择着色行为。固定规则示例、优先级、测量读取、业务重绑和租约边界见 [API 的元素与命名类合同](API.md#elements-instances-and-named-classes)。
 
 同一对象可以同时保留通用行 ID 和当前业务模板，覆盖按模板、ID、模板业务 key、ID 业务 key 的顺序合并。父元素槽和子元素根指向同一原生对象时，子元素根提供的属性优先，父槽的其他属性继续生效；测量和绘制采用相同结果，不依赖登记或遍历顺序。
 
-Theme、recipe、元素和命名类在启动时固定；导入或切换主题在 /reload 后生效。会话内保留窗口与列宽拖动、界面缩放、字体大小调整和正常交互。字体变化重算现有文字、所属布局与打开菜单；产品负责显式重排专属页面，不通过通用外观刷新回调传播。
+主题默认值、配方、元素与命名类在构造时确定。需要实时换色时显式启用 `liveColors=true`，用 `ctx:SetColors` 或 `ctx:ResetColors`。只订阅实际使用的颜色。字体变化重算现有文字、所属布局和打开菜单。产品负责专属页面的重排。
 
 声明式排版复用当前原生对象，不因使用 Box、条件类或增强 Row/Column 自动增加表面、边框、阴影或代理 Frame。容器条件只改变预先声明的属性；条件退出后恢复当前剩余规则。普通状态顺序保持不变，文字换行与控件换行分别声明。排版只处理自己持有的宽、高与锚点，原生文字、输入光标和选择内容不因容器宽度变化被重建。
 
@@ -16,23 +16,28 @@ Theme、recipe、元素和命名类在启动时固定；导入或切换主题在
 
 ## 1. 颜色体系
 
-主题的五种常态中性色底构成表面层级。派生 hover／pressed 色是短暂交互反馈，不是新增常态底色。
+窗口、导航和内容共用近黑底。按功能选择表面，嵌套的布局容器默认透明。
 
 | Token | 默认色 | 用途 |
 | --- | --- | --- |
-| `surface` | `#181818` | 最深容器、背景 |
-| `surfaceLow` | `#242424` | 普通卡片、低层字段 |
-| `surfaceContainer` | `#2C2C2C` | 嵌套卡片、分段容器 |
-| `surfaceHigh` | `#343434` | 输入字段、raised 控件、Tooltip、Modal |
-| `secondaryContainer` | `#444444` | 已选择项、tonal 操作 |
+| `surface` | `#0E0E10` | 最深容器、背景 |
+| `surfaceLow` | `#131416` | 普通卡片、低层字段 |
+| `surfaceContainer` | `#0E0E10` | 嵌套卡片、分段容器 |
+| `surfaceHigh` | `#161618` | 输入字段、raised 控件、Tooltip、Modal |
+| `control` | `#25252A` | 普通操作按钮 |
+| `secondaryContainer` | `#291E23` | tonal 操作 |
+| `selected` | `#512127` | 选中底，默认文字为 `selectedText` |
+| `selectedHover`、`selectedPressed` | `#5A2C32`、`#694045` | 选中态上叠加悬停与按压 |
 
-白色文字角色为 `text #F0F0F0`、`muted #C4C4C4`、`dim #A6A6A6`；品牌提示为 `brand #E87983`。主要动作使用 `primary #C84353`，hover `primaryHover` 由 primary 叠加 rowHover 白层，pressed `primaryPressed` 由 primary 叠加 pressed 黑层，其前景为 `onPrimary #FFFFFF`。正向、警告、链接蓝色分别为 `good #A8D5BA`、`warning #E6C48B`、`blue #AAC7FF`，只在确有对应语义时使用。
+正文 `text #F0EEE8`、辅助文字 `muted #B5B4B0` 和 `dim #969496` 沿用启动器。主操作 `primary #D53C49` 配 `onPrimary #FFFFFF`，小面积强调 `brand #F25966`。匹配文字使用 `match #FF9AA2`。状态、职业、物品品质和自定义图标各自保留颜色。
 
-通用白色交互层按 alpha 叠加：行 hover `rowHover` 为 13/255，pressed 为 20/255，交替行 `rowAlternate` 为 3/255。`surfaceHighest`、`surfaceLowHover`、`surfaceLowPressed`、`refreshHover`、`secondaryPressed` 是由所属底色与交互层合成的结果；它们用于交互状态，不能用作额外常态面板底色。`selectHover`／`selectPressed` 是 Choice 浅底上的黑色状态层。深底字段与菜单由 `Choice:SetSurfaceVariant("dark")` 采用白色反馈。
+通用反馈层 `rowHover` 为白色 13/255，`pressed` 为白色 20/255，`rowAlternate` 为白色 3/255。独立的实色悬停底为 `rowHighlight #171717`。默认 Choice 采用独立的浅色反馈层 `selectHover` 和 `selectPressed`，深色字段可复用行反馈。主操作在自身底色上提亮和压暗。
 
 `C.Surface(parent,{variant="floating"})` 专用于透明游戏场景：常态 `floatingSurface` 为黑色 alpha .60，hover `floatingHover` 的 RGB 为 rowHover 白层叠加结果（默认约 .051），alpha 为 baseAlpha+(1-baseAlpha)×actionHoverAlpha（默认 .656），默认圆角16。正向动作取 good 的 RGB，负向动作取 primary 的 RGB，hover／pressed 分别取 actionHoverAlpha=.14／actionPressedAlpha=.22；显式颜色覆盖优先。只在材质底面使用这些透明度，不能降低整个 Frame 的 alpha 来代替，否则文字也会变淡。透明背景需结合明亮游戏画面检查文字清晰度。
 
 颜色目录按 palette／text／semantic／state 分组；GetColorSchema 标明别名来源和派生来源，GetTypographySchema 返回五套文字规范，详见 [API](API.md#five-text-roles-and-compatibility-aliases)。Theme 覆盖应替换颜色 token 数组，不原地修改共享数组。`ResolveTheme(overrides)` 会根据覆盖的底色及状态层重新计算派生值，并更新默认别名；显式传入的 token 优先。应用需要改变派生反馈时，应同时覆盖派生 token 或其来源。
+
+[徽章](docs/badges.md)优先用柔和底，计数用实色，小面积提示可用描边。仅在状态发生变化且值得提醒时使用[发光](docs/glow.md)。常规轮廓与图标边缘统一。示例不向库注入游戏内容或品牌资源。
 
 ### 常用尺寸 token
 
@@ -93,6 +98,8 @@ Theme、recipe、元素和命名类在启动时固定；导入或切换主题在
 
 ### Button 与选择
 
+所有按钮共用四种交互阶段，优先级为禁用、按下、悬停、静止。选中、勾选和展开独立保存。选中项仍能反馈按压，松开后回到悬停，移出后仍保持选中。普通选中按钮默认无点，只有显式 `selectionMark=true` 才添加，导航用左侧短标记，分段控件沿用移动选中底。文字、页签和链接均不使用下划线。禁止为文字宽度额外创建装饰线。
+
 | Variant／组件 | 常态与反馈 |
 | --- | --- |
 | `ghost`（默认） | 透明常态；hover／pressed 显示所属背景内的白色状态层 |
@@ -100,7 +107,7 @@ Theme、recipe、元素和命名类在启动时固定；导入或切换主题在
 | `tonal` | `secondaryContainer` 常态，使用派生的浅色 hover／pressed |
 | `compact` | 圆角8、高30、14／20标签；以短标签选项为主 |
 | `text` | 表面始终透明；muted 常态、品牌色 hover／pressed，active/selected 也保持品牌色 |
-| `Choice` | 浅面用 select 背景及黑色状态层；深面使用 `surfaceLow` 与白色状态层。展开时显示聚焦内线，菜单选中单独显示 |
+| `Choice` | 默认与深色字段都在自己的底色上呈现浅色反馈。展开时显示聚焦内线，菜单选中单独显示 |
 | `IconButton` | 按钮状态仍由 Button variant 控制；Glyph 或 Texture 图标不改变命中区，图标维持自身颜色和 alpha，不随按钮 active 状态灰化 |
 | `Segmented` | 单一范围内少数互斥选项；完整 tonal 选中底在固定按钮下方连续移动，hover 不代替选择 |
 | `Navigation` | 胶囊底和左侧固定选中标记；hover 不移动选中项 |
@@ -122,7 +129,7 @@ Theme、recipe、元素和命名类在启动时固定；导入或切换主题在
 
 ### List
 
-List 使用可见行池加两行余量。默认双行64高：主项18/24，次级14/20；滚动条为荔枝红6px thumb + 12px gutter。选中填充为 `secondaryContainer`，hover／pressed 为轻量状态层，交替行 alpha 3/255。可通过 `SetStyle` 关闭任意背景/标记，同时保留文字状态和行回调。部分可见行会裁切命中区；换绑后旧按压不得提交到新项目。
+List 使用可见行池加两行余量。默认双行64高：主项18/24，次级14/20；滚动条为荔枝红6px thumb + 12px gutter。选中填充为 `selected`，双行默认短条高 30、宽 3，条与文字间距 11，单行默认高 18，hover／pressed 为轻量状态层，交替行 alpha 3/255。可通过 `SetStyle` 关闭任意背景/标记，同时保留文字状态和行回调。部分可见行会裁切命中区；换绑后旧按压不得提交到新项目。
 
 可调整大小的页面应先设置列表宽度，再更新视口；自定义行通过 `SetRowInitializer` 统一创建，新增行与原行保持相同样式和交互。列表按实际可见需求增加行池，缩小后复用已有对象；页面负责重新定位自定义列，表头与数据继续共享边界。接口与扩容条件见 [API](API.md#lists-columns-and-numeric-controls)。
 
@@ -132,7 +139,7 @@ List 使用可见行池加两行余量。默认双行64高：主项18/24，次�
 
 ### 图像
 
-`Icon` 使用完整UV，显示消费插件明确提供的图片。`GameIcon` 使用圆角22%遮罩；`SetGameTexture` 和 `SetGameAtlas` 在真实子区域内裁边6%。`Glyph` 使用库内通用素材，并可按选择状态变灰：未选中alpha72%，hover90%，选中保持原色和alpha100%。普通动作图标不应误用选择状态。数据图像的解析、占位和语义由消费插件提供。
+`Icon` 使用完整UV，显示消费插件明确提供的图片。`GameIcon` 依据 iconRadius 选取最接近的 10%、22%、33% 或 50% 遮罩，默认 22%。0 直接跳过遮罩；`SetGameTexture` 和 `SetGameAtlas` 在真实子区域内裁边6%。`Glyph` 支持具名图集和原有独立文件，并可按选择状态变灰：未选中alpha72%，hover90%，选中保持原色和alpha100%。普通动作图标不应误用选择状态。数据图像的解析、占位和语义由消费插件提供。
 
 ### Menu、Tooltip、Modal
 

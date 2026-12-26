@@ -2,7 +2,7 @@
 -- Run from LycheeUI: lua tests/layout_unbounded.lua
 local S=dofile('tests/stubs.lua');S.Install()
 local private={}
-for _,file in ipairs({'Core','Theme','Motion','Styles','Components','Layouts','Responsive','Elements','Native','Menu'}) do assert(loadfile(file..'.lua'))('LayoutUnbounded',private) end
+dofile('tests/load.lua')('LayoutUnbounded',private)
 local checks=0
 local function check(value,message) checks=checks+1;assert(value,message) end
 local function frame(parent,w,h) local f=CreateFrame('Frame',nil,parent or UIParent);f:SetSize(w or 40,h or 30);f.GetStringWidth=false;f.GetStringHeight=false;return f end
@@ -13,7 +13,7 @@ local function same(C,target,message)
 end
 for _,vertical in ipairs({false,true}) do
  for _,condition in ipairs({false,true}) do
-  local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C
+  local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C
   local outer=frame(nil,400,100);C.Container(outer,'unbounded');local host=frame(outer,300,100);local child=frame(host)
   local classes={base={root={width=40,height=30}}}
   if condition then classes.conditions={{container='unbounded',minWidth=500,base={root={maxWidth=20,maxHeight=15}}}}
@@ -35,7 +35,7 @@ for _,vertical in ipairs({false,true}) do
 end
 for _,vertical in ipairs({false,true}) do
  for _,condition in ipairs({false,true}) do
-  local ui=LycheeUI:CreateContext({reducedMotion=true});local C=ui.C
+  local ui=LycheeUI2:CreateContext({reducedMotion=true});local C=ui.C
   local outer=frame(nil,400,100);C.Container(outer,'box-limit');local box=frame(outer);local child=frame(box)
   local classes
   if condition then classes={conditions={{container='box-limit',minWidth=500,base={root={maxWidth=20,maxHeight=15}}}}}
@@ -51,7 +51,7 @@ for _,vertical in ipairs({false,true}) do
  end
 end
 do
- local ui=LycheeUI:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root='box'}}},elements={row={instances={finite={base={root={maxWidth=70,maxHeight=60}},states={disabled={root={maxWidth=20,maxHeight=15}}}}}}}})
+ local ui=LycheeUI2:CreateContext({reducedMotion=true,elementDefaults={row={template=true,slotKinds={root='box'}}},elements={row={instances={finite={base={root={maxWidth=70,maxHeight=60}},states={disabled={root={maxWidth=20,maxHeight=15}}}}}}}})
  local C=ui.C;local host=frame(nil,300,100)
  for _,instance in ipairs({false,true}) do
   local child=frame(host);local layout

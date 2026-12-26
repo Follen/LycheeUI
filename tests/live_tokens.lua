@@ -1,0 +1,107 @@
+local S=dofile("tests/stubs.lua");S.Install()
+local ns={};dofile("tests/load.lua")("Live",ns)
+local L=ns.LycheeUI
+local ui=L:CreateContext({liveTokens=true,reducedMotion=true})
+local C,T=ui.C,ui.Theme
+local host=CreateFrame("Frame",nil,UIParent);host:SetSize(440,300)
+
+local cold=L:CreateContext()
+assert(not cold._tokenLive and not cold._materials)
+local plain=cold.C.Button(host,"idle",100)
+assert(not plain._lycheeTokenLinks and not plain.label._lycheeTokenLinks)
+assert(not pcall(cold.SetTokens,cold,{buttonRadius=2}))
+local groups={}
+for _,field in pairs(L:GetThemeSchema()) do groups[field.category]=true end
+for _,group in ipairs({"color","typography","spacing","radius","border","elevation","motion","glow"}) do assert(groups[group],group) end
+local b=C.Button(host,"text")
+local action=C.Button(host,"shadow",140,nil,{classes="rounded-lg border shadow-sm hover:rounded-full"})
+local box=CreateFrame("Frame",nil,host)
+C.Box(box,{width="buttonWidth",height="buttonHeight"})
+local list=C.VirtualList(host,200,150)
+local tag=C.Tag(host,"test",{icon="find"})
+local group=C.BadgeGroup(host,{"One","Two","Three"})
+local a=C.Row(host,{b,action},{gap="controlGap",mode="flex"})
+local unrelated=C.Row(host,{C.Button(host,"Private",70,nil,{height=31,fontSize="titleFontSize",lineHeight="titleLineHeight"})},{gap=5})
+a:Layout();unrelated:Layout()
+local cnt,ignored=0,0
+local layout=a.Layout
+function a:Layout(...) cnt=cnt+1;return layout(self,...) end
+function unrelated:Layout() ignored=ignored+1 end
+local writes=0
+ui:BindTokens(host,{"controlGap","buttonWidth"},function(target,context,dirty)
+ assert(target==host and context==ui)
+ writes=writes+1
+end)
+local r=T.primary[1]
+assert(not pcall(ui.SetTokens,ui,{primary={1,1,1},controlGap=30,glowSpeed=-1}))
+assert(T.primary[1]==r and writes==1)
+local oldPositive=T.positiveHover[4]
+local _,changed,n=ui:SetTokens({controlGap=19,buttonWidth=142,buttonHeight=54,listRadius=7,listRowHeight=48,buttonRadius=10,buttonFontSize=17,shadowSmallAlpha=.69,shadowExtent=28,borderWidth=3,primary={.8,.9,.1},actionHoverAlpha=.46})
+assert(changed>=12 and writes==2 and cnt==1 and n==1 and ignored==0,table.concat({changed,writes,cnt,n,ignored},","))
+assert(T.positiveHover[4]==.46)
+assert(action.radius==7 and action._lycheeBorder.width==3 and action._lycheeShadow.alpha==.69 and action._lycheeShadow.extent==28)
+assert(list.rowHeight==48 and b.label.font[2]==17 and b.radius==10)
+assert(box:GetWidth()==142 and box:GetHeight()==54)
+assert(b:GetWidth()==142 and b:GetHeight()==54 and action:GetWidth()==140,"intrinsic flex axes")
+assert(plain.label.font[2]==14 and cold.Theme.controlGap~=19)
+local before=#S.nodes
+for i=1,250 do assert(ui:SetTokens({controlGap=19,buttonWidth=142})==0) end
+assert(writes==2 and cnt==1 and #S.nodes==before)
+action:Fire("OnEnter")
+local held=action.radius
+ui:SetTokens({listRadius=10})
+assert(action.radius==held)
+action:Fire("OnLeave")
+assert(action.radius==10)
+ui:SetTokens({badgeHeight=26,badgeInset=13,badgeIconSize=18,badgeRadius=8})
+assert(tag.fill.radius==8 and tag.icon:GetWidth()==18 and tag:GetHeight()==26 and group.rowHeight==26)
+ui:SetTokens({primary={.1,.1,.4}})
+assert(writes==2)
+ui:UnbindTokens(host);a:Release();unrelated:Release();C.ReleaseBox(box)
+local called=cnt
+ui:SetTokens({buttonWidth=158,buttonHeight=43})
+assert(b:GetWidth()==158 and b:GetHeight()==43)
+ui:ResetTokens()
+local c=L:CreateContext({liveTokens=true,reducedMotion=true})
+local outer=CreateFrame("Frame",nil,UIParent);outer:SetSize(380,160)
+c.C.Container(outer,"card")
+local item=CreateFrame("Frame",nil,outer)
+c.C.Classes(item,"w-50 @sm/card:w-200")
+assert(item:GetWidth()==50)
+c:SetTokens({breakSm=350})
+c:FlushLayouts()
+assert(item:GetWidth()==200,"reactive container breakpoint")
+c:SetTokens({breakSm=false});c:FlushLayouts()
+assert(item:GetWidth()==50)
+assert(T.positiveHover[4]==oldPositive and T.primary[1]==r)
+assert(writes==2 and cnt==called and ignored==0 and box:GetWidth()==142)
+local N=dofile("tests/fixtures/animation.lua")(S)
+local u=L:CreateContext({liveTokens=true})
+local g=u.C.Glow(host,{preset="halo"})
+local native=g.layer.running
+assert(native and native.plays==1)
+local icon=u.C.Sprite(host,"find",18)
+u.Motion:Spin(icon,true)
+local track=u.Motion.tracks[icon].group
+local fixed=u.C.Sprite(host,"pin",20)
+u.Motion:Spin(fixed,true,1.31)
+u:SetTokens({spinPeriod=.45,glowSpeed=2,glowIntensity=.46})
+assert(g:IsPlaying() and native.plays==1 and native.speed==2 and g.layer:GetAlpha()==.46)
+assert(track.speed==2 and track.plays==1 and u.Motion.tracks[fixed].group.speed==nil)
+u:ResetTokens()
+assert(native.speed==1 and track.speed==1)
+g:Stop();u:SetTokens({glowIntensity=.5});assert(not g.active)
+g:Release()
+u.Motion:StopAll()
+assert(u.Motion:Count()==0)
+local other=L:CreateContext({liveTokens=true,nativeMotion=false})
+local mark=other.C.Sprite(host,"find",24)
+other.Motion:Alpha(mark,0,"feedbackDuration")
+other.Motion:Tick(.04)
+local from=mark:GetAlpha()
+other:SetTokens({feedbackDuration=.36})
+assert(mark:GetAlpha()==from)
+other.Motion:Tick(.01);assert(mark:GetAlpha()>0 and mark:GetAlpha()<from)
+other:SetTokens({feedbackDuration=0})
+other.Motion:Tick(.04);assert(mark:GetAlpha()==0)
+print("8 groups: selective batches, live classes, scaled clocks, release and isolation passed")
